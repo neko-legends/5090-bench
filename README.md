@@ -65,7 +65,14 @@ We ran a controlled **same-binary, two-boot** comparison on the same 400 W RTX 5
 - **Fair scope:** All three arms missed the same disputed OCR gold item on vision; the 20-prompt refusal check used benign prompts only (no evidence of broad refusal, not an adversarial eval); tested at 3 passes only.
 - **Follow-ups after this table:** the larger-budget rerun (same prompt at 16k / 32.8k / 65.5k output) **saturated at 21/25 facts on every budget** with outputs as strict prefixes — the extra budget is eaten by a ticket-number loop, so the benchmark budget stays 16,000. Default thinking and multi-turn `reasoning_content` replay were verified on the live endpoint, vision was re-proven live at **8/8 with zero fallback**, and the Combined arm was **cut over** with a verified rollback snapshot. Same binary, same flags, same 400 W cap, same served model id. `max_tokens` is a ceiling, not a cap: the engine clamps to the room left in the shared window.
 - **Live limits measured:** context 262,144 shared (input + thinking + answer); max input 262,135 at minimum output; max output at the 51k prompt 211,146; oversized requests clamped, never rejected.
-- **Still open:** 400,000-token context qualification on this card and on our AMD card, an adversarial refusal comparison, and 4-pass loop depth.
+- **400K context qualified on this card (2026-11-28):** `368,195` and `394,673`-token prompts served, an
+  oversize prompt refused with an explicit `400` and the real counts (never silently truncated), and three
+  unique needles at 5/50/95 % of a `394,022`-token document all retrieved. Receipts:
+  [`results/inkling-2-mini-20261128-400k/`](results/inkling-2-mini-20261128-400k/). Found while proving it:
+  `enable_thinking:false` emits reasoning anyway on ~1 in 3 list prompts and then **doubles the answer text**
+(4/12 probes); thinking ON is clean every time.
+- **Still open:** 400,000-token context qualification on our AMD card, an adversarial refusal comparison,
+  the `enable_thinking:false` engine bug, and 4-pass loop depth.
 
 Full report: **[`models/inkblot-2-mini/README.md`](models/inkblot-2-mini/README.md)** · Aggregates: **[`results/inkblot-2-mini-20261127/summary.json`](results/inkblot-2-mini-20261127/summary.json)**
 

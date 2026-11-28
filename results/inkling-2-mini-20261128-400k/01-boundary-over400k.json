@@ -1,0 +1,6 @@
+{
+  "ok": false,
+  "status": 400,
+  "body": "{\"error\":{\"message\":\"prompt has 417691 tokens; the model context is 400000\",\"type\":\"invalid_request_error\",\"param\":\"messages\",\"code\":400}}",
+  "wall_s": 0.136
+}

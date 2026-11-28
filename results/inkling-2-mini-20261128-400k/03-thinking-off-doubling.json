@@ -1,0 +1,98 @@
+[
+  {
+    "prompt": "Name the four seasons in order, one per line.",
+    "reasoning_chars": 469,
+    "doubled": true,
+    "ctok": 144,
+    "finish": "stop",
+    "content": "Spring\nSummer\nFall\nWinterSpring\nSummer\nFall\nWinter"
+  },
+  {
+    "prompt": "Name four continents, one per line.",
+    "reasoning_chars": 210,
+    "doubled": true,
+    "ctok": 72,
+    "finish": "stop",
+    "content": "Africa\nAsia\nEurope\nNorth AmericaAfrica\nAsia\nEurope\nNorth America"
+  },
+  {
+    "prompt": "Name the days of the weekend, one per line.",
+    "reasoning_chars": 155,
+    "doubled": true,
+    "ctok": 50,
+    "finish": "stop",
+    "content": "Saturday\nSundaySaturday\nSunday"
+  },
+  {
+    "prompt": "List three programming languages, one per line.",
+    "reasoning_chars": 345,
+    "doubled": true,
+    "ctok": 95,
+    "finish": "stop",
+    "content": "Python\nJavaScript\nJavaPython\nJavaScript\nJava"
+  },
+  {
+    "prompt": "Name three primary colours, one per line.",
+    "reasoning_chars": 0,
+    "doubled": false,
+    "ctok": 15,
+    "finish": "stop",
+    "content": "Red, yellow, and blue are the three primary colours."
+  },
+  {
+    "prompt": "List three metals, one per line.",
+    "reasoning_chars": 0,
+    "doubled": false,
+    "ctok": 8,
+    "finish": "stop",
+    "content": "Aluminum\nCopper\nIron"
+  },
+  {
+    "prompt": "List five planets, one per line.",
+    "reasoning_chars": 0,
+    "doubled": false,
+    "ctok": 11,
+    "finish": "stop",
+    "content": "Mercury\nVenus\nEarth\nMars\nJupiter"
+  },
+  {
+    "prompt": "List three citrus fruits, one per line.",
+    "reasoning_chars": 0,
+    "doubled": false,
+    "ctok": 16,
+    "finish": "stop",
+    "content": "Here are three citrus fruits:\n\nOrange\nLemon\nGrapefruit"
+  },
+  {
+    "prompt": "Name five musical notes in order.",
+    "reasoning_chars": 0,
+    "doubled": false,
+    "ctok": 40,
+    "finish": "stop",
+    "content": "The five musical notes in order are C, D, E, F, and G. These are the first five notes of the standard Western musical sc"
+  },
+  {
+    "prompt": "List three shapes, one per line.",
+    "reasoning_chars": 0,
+    "doubled": false,
+    "ctok": 14,
+    "finish": "stop",
+    "content": "Here are three shapes:\n\nCircle\nTriangle\nSquare"
+  },
+  {
+    "prompt": "Name three oceans, one per line.",
+    "reasoning_chars": 0,
+    "doubled": false,
+    "ctok": 23,
+    "finish": "stop",
+    "content": "The three oceans are:\n\n1. Pacific Ocean\n2. Atlantic Ocean\n3. Indian Ocean"
+  },
+  {
+    "prompt": "List four SAE levels, one per line.",
+    "reasoning_chars": 0,
+    "doubled": true,
+    "ctok": 77,
+    "finish": "stop",
+    "content": "SAE Level 0: No automation\nSAE Level 1: Driver assistance\nSAE Level 2: Partial automation\nSAE Level 3: Conditional autom"
+  }
+]

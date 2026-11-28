@@ -1,0 +1,6 @@
+{
+  "tpw": 1.418,
+  "prompt_tokens": 709,
+  "words": 500,
+  "note": "tpw measured on the live engine; governs every prompt size below"
+}

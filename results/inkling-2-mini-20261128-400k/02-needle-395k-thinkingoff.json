@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "status": 200,
+  "content": "CODE=A1B2, BEACON=QQ77, SUPERVISOR=OKONKWO",
+  "prompt_tokens": 394022,
+  "completion_tokens": 24,
+  "wall_s": 74.746,
+  "hits": {
+    "A1B2": true,
+    "QQ77": true,
+    "OKONKWO": true
+  },
+  "thinking": "off",
+  "sha256_prompt": "f5b28a61efae5de71fbc4e03d0e115d65783bb0abc7fe100abd2fb3534a0ddeb"
+}
