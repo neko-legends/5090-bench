@@ -1,18 +1,17 @@
 # 400,000-token context on the 5090 lane — qualification receipts (2026-11-28)
 
 Durable copy of the boundary and needle proof for `ingine` at `INGINE_CTX=400000`.
-The 2026-11-27 context run did this in-memory and the receipts were lost with the
-worker's scratch; these were re-measured on the live lane from the nest host and are
-filed here so the claim is checkable.
+The 2026-11-27 run did this in memory and those receipts died with the worker's scratch,
+so these were re-measured on the live lane from the nest host and filed here.
 
-Engine state during the run (unchanged, 400 W cap untouched):
+Engine state during the run (unchanged; 400 W cap untouched):
 
 ```
 GET /v1/models  ->  {"id":"inkling-2-mini-abliterated","max_model_len":400000,"input_modalities":["text","image"]}
-nvidia-smi -i 0 ->  28377 MiB used / 32607 MiB total, power.limit 400.00 W
+nvidia-smi -i 0 ->  28379 MiB used / 32607 MiB total, power.limit 400.00 W, 42 C
 ```
 
-## Boundary — refuses over, serves under, never truncates silent
+## Boundary — refuses over, serves under, never truncates silently
 
 | prompt | measured prompt tokens | result |
 |---|---:|---|
@@ -20,34 +19,57 @@ nvidia-smi -i 0 ->  28377 MiB used / 32607 MiB total, power.limit 400.00 W
 | filler, mid | 394,673 | `200`, 74.8 s |
 | filler, oversize | — | **`400`** `"prompt has 417691 tokens; the model context is 400000"` |
 
-The refusal is an explicit 400 with the real counts, not a truncated prompt. Receipts:
-`01-boundary-*.json`.
+The refusal is an explicit 400 carrying the real counts, not a truncated prompt.
+Receipts: `01-boundary-*.json`.
 
-## Needle recall at 394K
+## Needle recall
 
-Three unique needles at 5 % / 50 % / 95 % of a filler document.
+Three unique needles at 5 % / 50 % / 95 % of a filler document. Two prompt variants
+were needed, and the difference between them is the real finding below.
 
-| thinking | prompt tokens | completion tokens | wall | hits |
-|---|---:|---:|---:|---:|
-| on (default) | 387,835 | 256 (`finish_reason: stop`, **empty content**) | 73.9 s | **0/3** |
-| **off** (`enable_thinking: false`) | 394,022 | 24 | 74.7 s | **3/3** |
+| variant | thinking | prompt tokens | room left | completion | finish | exact 3/3 |
+|---|---|---:|---:|---:|---|---:|
+| seed 7, budget 256 → 16384 | on | 394,020 | ~5,980 | 256, 1024, 3000, 5972, 5972 | `length` every time | **0/5** |
+| seed 11 | on | 393,545 | ~6,455 | 95 | `stop` | **6/6 reps** |
+| seed 11 (control) | on | 118,494 | ~281,506 | 95 | `stop` | **6/6 reps** |
+| seed 11 | **off** | 394,022 | — | 24 | — | 3/3 (single run) |
 
-Answer, verbatim: `CODE=A1B2, BEACON=QQ77, SUPERVISOR=OKONKWO`
+Verbatim answers:
 
-Receipts: `02-needle-395k.json` (the 0/3) and `02-needle-395k-thinkingoff.json` (the 3/3).
-The 0/3 is not a recall loss — it is the empty-answer class below.
+```
+CODE=ZZ91\nBEACON=MM44\nSUPERVISOR=ADEOLA     (seed 11, all 12 runs, 394K and 118K)
+CODE=A1B2, BEACON=QQ77, SUPERVISOR=OKONKWO    (seed 11 prompt, thinking off)
+```
 
-## Finding: thinking-off output can carry reasoning *and* then double the answer
+Receipts: `02-needle-395k*.json`, `04-needle-replicates.json`.
 
-Isolated while chasing the 0/3. It reproduced 2/2 with the same 129/23-token signature
-on an image probe (thinking ON read nine dots correctly, thinking OFF answered "6 dark
-dots on a light grey background." twice).
+## Finding 1: at 394K there is only ~6K of completion room, so a long-thinking prompt returns empty content
+
+The 5090 shares one 400,000-token window between prompt, thinking and answer. At a
+394,020-token prompt only 5,980 tokens remain, and `max_tokens` is clamped to that room
+(a `16384` request still returned `5972`). The seed-7 variant reasoned for 28,650
+characters and never reached its answer, so `content` was `""` and `finish_reason` was
+`length` at every budget from 256 to 16,384 — the larger budget could not help because
+there was no room for it.
+
+Its reasoning did contain `A1B2` and had clearly reached the text, so this is **not** a
+recall failure. The seed-11 variant proves the same length at 118K and 394K answers
+identically and correctly, 6/6 each.
+
+Operational rule: near the ceiling, either raise the answer share by shrinking the
+prompt, or run thinking off. Thinking off answered at 394,022 tokens in 24 output tokens.
+
+## Finding 2: `enable_thinking:false` can emit reasoning *and* then double the answer
+
+Found while chasing Finding 1. It reproduced 2/2 with an identical 129/23-token
+signature on an image probe (thinking ON read nine dots correctly; thinking OFF answered
+"6 dark dots on a light grey background." twice).
 
 12 one-line list probes, `enable_thinking: false`, temperature 0, seed 42
 (`03-thinking-off-doubling.json`):
 
 - **4 / 12 still emitted reasoning** (`reasoning_chars` 155–469) with thinking disabled.
-- **4 / 12 doubled the answer text**; every doubled one is a case where reasoning still
+- **4 / 12 doubled the answer text**, and every doubled case is one where reasoning still
   came out. The other 8 emitted no reasoning and were clean.
 
 ```
@@ -56,27 +78,24 @@ dots on a light grey background." twice).
 'Python\nJavaScript\nJavaPython\nJavaScript\nJava'
 ```
 
-Same prompt, thinking ON: single answer every time. Not temperature-dependent (0 and 0.6
-both reproduce), not truncation (`finish_reason: stop`; also doubles when capped at 20 or
-60 tokens).
+Same prompt, thinking ON: a single answer every time. Not temperature-dependent (0 and
+0.6 both reproduce) and not truncation (`finish_reason: stop`; also doubles when capped
+at 20 or 60 tokens). Thinking ON is the safe default and what the live adapter uses.
 
-**Operational consequence.** Any client on this lane that sets `enable_thinking: false`
-(cold vision probes, eval harnesses, our own `take` calls) can get reasoning text plus a
-doubled answer. Thinking ON is the safe default and what the live adapter uses.
+In the Studio/ingine chat UI the doubling is invisible, because the UI renders reasoning
+and the answer in separate panes. On the raw API both land in `content`, run together.
 
-## Web UI nuance
+## Not established
 
-Unchecked "thinking" in the Studio/ingine chat UI is not the same as `enable_thinking:
-false` on the API: the UI shows reasoning and the answer separately, so the doubling is
-invisible there. On the raw API it lands in `content`, run together.
+- The 394K runs used a byte-identical prompt per variant, so only the first call in each
+  variant paid prefill; later reps were prefix-cached. Prefill cost at 394K is the
+  boundary rows above (66.8–75.3 s), not the replicate wall times.
+- Single-slot, single-turn, English, temperature 0. No multi-image prompt at 394K, no
+  concurrent slots (the lane runs `--parallel 1`), no prompt above 394K with thinking off.
+- Exactly one of two needle variants failed at 394K. Two variants is not a rate.
 
 ## Reproduce
 
-`python3 /tmp/5090-400k-receipt.py` (writes `00`–`02`); the doubling sweep is the inline
-probe in this file's history, stored as `03-thinking-off-doubling.json`.
-
-## Not measured
-
-Multi-image prompts at 394K, concurrent slots (the lane runs `--parallel 1`), and whether
-the doubling appears over ~400K prompt tokens. All runs are single-slot, single-turn,
-English, temperature 0.
+`python3 /tmp/5090-400k-receipt.py` writes `00`–`02`; the doubling sweep is
+`03-thinking-off-doubling.json`; the replicate table is regenerated by re-running the
+seed-11 body in `04-needle-replicates.json`.
