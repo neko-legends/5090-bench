@@ -1,0 +1,112 @@
+{
+  "394k": {
+    "prompt_tokens": null,
+    "reps": [
+      {
+        "hits": 3,
+        "finish_reason": "stop",
+        "content": "CODE=ZZ91\nBEACON=MM44\nSUPERVISOR=ADEOLA",
+        "reasoning_chars": 235,
+        "completion_tokens": 95,
+        "wall_s": 74.956
+      },
+      {
+        "hits": 3,
+        "finish_reason": "stop",
+        "content": "CODE=ZZ91\nBEACON=MM44\nSUPERVISOR=ADEOLA",
+        "reasoning_chars": 235,
+        "completion_tokens": 95,
+        "wall_s": 0.385
+      },
+      {
+        "hits": 3,
+        "finish_reason": "stop",
+        "content": "CODE=ZZ91\nBEACON=MM44\nSUPERVISOR=ADEOLA",
+        "reasoning_chars": 235,
+        "completion_tokens": 95,
+        "wall_s": 0.384
+      },
+      {
+        "hits": 3,
+        "finish_reason": "stop",
+        "content": "CODE=ZZ91\nBEACON=MM44\nSUPERVISOR=ADEOLA",
+        "reasoning_chars": 235,
+        "completion_tokens": 95,
+        "wall_s": 0.385
+      },
+      {
+        "hits": 3,
+        "finish_reason": "stop",
+        "content": "CODE=ZZ91\nBEACON=MM44\nSUPERVISOR=ADEOLA",
+        "reasoning_chars": 235,
+        "completion_tokens": 95,
+        "wall_s": 0.386
+      },
+      {
+        "hits": 3,
+        "finish_reason": "stop",
+        "content": "CODE=ZZ91\nBEACON=MM44\nSUPERVISOR=ADEOLA",
+        "reasoning_chars": 235,
+        "completion_tokens": 95,
+        "wall_s": 0.384
+      }
+    ],
+    "sha256_prompt": "95dc93bcca4ce83a888417aac740630cfe4a066f1009f5e7457c00cd3f132fce",
+    "exact_3of3": 6
+  },
+  "118k-control": {
+    "prompt_tokens": null,
+    "reps": [
+      {
+        "hits": 3,
+        "finish_reason": "stop",
+        "content": "CODE=ZZ91\nBEACON=MM44\nSUPERVISOR=ADEOLA",
+        "reasoning_chars": 235,
+        "completion_tokens": 95,
+        "wall_s": 13.929
+      },
+      {
+        "hits": 3,
+        "finish_reason": "stop",
+        "content": "CODE=ZZ91\nBEACON=MM44\nSUPERVISOR=ADEOLA",
+        "reasoning_chars": 235,
+        "completion_tokens": 95,
+        "wall_s": 0.239
+      },
+      {
+        "hits": 3,
+        "finish_reason": "stop",
+        "content": "CODE=ZZ91\nBEACON=MM44\nSUPERVISOR=ADEOLA",
+        "reasoning_chars": 235,
+        "completion_tokens": 95,
+        "wall_s": 0.239
+      },
+      {
+        "hits": 3,
+        "finish_reason": "stop",
+        "content": "CODE=ZZ91\nBEACON=MM44\nSUPERVISOR=ADEOLA",
+        "reasoning_chars": 235,
+        "completion_tokens": 95,
+        "wall_s": 0.239
+      },
+      {
+        "hits": 3,
+        "finish_reason": "stop",
+        "content": "CODE=ZZ91\nBEACON=MM44\nSUPERVISOR=ADEOLA",
+        "reasoning_chars": 235,
+        "completion_tokens": 95,
+        "wall_s": 0.239
+      },
+      {
+        "hits": 3,
+        "finish_reason": "stop",
+        "content": "CODE=ZZ91\nBEACON=MM44\nSUPERVISOR=ADEOLA",
+        "reasoning_chars": 235,
+        "completion_tokens": 95,
+        "wall_s": 0.239
+      }
+    ],
+    "sha256_prompt": "aa128b664fa657e4a5a749ef6b957605a849f5015028e589733a0d348594339c",
+    "exact_3of3": 6
+  }
+}

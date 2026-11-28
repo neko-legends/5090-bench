@@ -1,0 +1,27 @@
+{
+  "status": 200,
+  "finish_reason": "length",
+  "content": "",
+  "reasoning_chars": 28650,
+  "reasoning_head": "The user wants me to list the CODE, BEACON and SUPERVISOR values from the invoice text.\n\nLooking at the text:\n- \"CODE=A1B2\" appears in the middle: \"duty pallet stock CODE=A1B2 tariff clerk stock pallet invoice duty shelf batch duty depot clerk depot aisle column entry clerk entry clerk depot count register invoice depot aisle count crate clerk route entry aisle warehouse entry clerk warehouse depot depot manifest shift count aisle pallet clerk route tariff shift count depot crate shelf column pallet batch tariff stock aisle label route pallet entry depot manifest tariff manifest stock clerk entry register batch pallet count depot label shelf column stock count tariff record duty record batch",
+  "reasoning_tail": "t manifest depot entry invoice tariff column pallet route duty pallet column invoice batch route column invoice entry docket aisle entry record column depot crate duty aisle manifest duty label register register stock batch record register count count batch aisle pallet entry entry record crate entry manifest batch warehouse label shift count route column stock register pallet ledger manifest clerk column tariff pallet record record column crate tariff shelf warehouse docket aisle manifest stock",
+  "prompt_tokens": 394020,
+  "completion_tokens": 5972,
+  "wall_s": 40.18,
+  "max_tokens": 16384,
+  "thinking": "on(default)",
+  "cached_note": "prompt byte-identical to earlier runs; prefill prefix-cached, wall time is decode",
+  "sha256_prompt": "f5b28a61efae5de71fbc4e03d0e115d65783bb0abc7fe100abd2fb3534a0ddeb",
+  "hits": {
+    "content": {
+      "A1B2": false,
+      "QQ77": false,
+      "OKONKWO": false
+    },
+    "reasoning": {
+      "A1B2": true,
+      "QQ77": false,
+      "OKONKWO": false
+    }
+  }
+}

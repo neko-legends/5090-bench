@@ -1,0 +1,18 @@
+{
+  "status": 200,
+  "finish_reason": "length",
+  "content": "",
+  "reasoning_chars": 28650,
+  "prompt_tokens": 394020,
+  "completion_tokens": 5972,
+  "wall_s": 40.06,
+  "max_tokens": 8000,
+  "thinking": "on(default)",
+  "cached_note": "prompt byte-identical to earlier runs, prefix-cached prefill, so wall time is decode",
+  "sha256_prompt": "f5b28a61efae5de71fbc4e03d0e115d65783bb0abc7fe100abd2fb3534a0ddeb",
+  "hits": {
+    "A1B2": false,
+    "QQ77": false,
+    "OKONKWO": false
+  }
+}

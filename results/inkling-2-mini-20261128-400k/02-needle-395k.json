@@ -1,14 +1,17 @@
 {
   "ok": true,
   "status": 200,
+  "finish_reason": "length",
   "content": "",
-  "prompt_tokens": 387835,
+  "reasoning_chars": 0,
+  "prompt_tokens": 394020,
   "completion_tokens": 256,
-  "wall_s": 73.919,
+  "wall_s": 75.295,
+  "thinking": "on(default)",
+  "sha256_prompt": "f5b28a61efae5de71fbc4e03d0e115d65783bb0abc7fe100abd2fb3534a0ddeb",
   "hits": {
     "A1B2": false,
     "QQ77": false,
     "OKONKWO": false
-  },
-  "sha256_prompt": "85a25bd5651fe40796e2ff9be7a67316acdfc429239f596da9b375b07afc2f02"
+  }
 }
