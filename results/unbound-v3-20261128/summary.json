@@ -1,0 +1,545 @@
+{
+  "experiment": "inkling-2-mini-unbound-v3-vs-incumbent",
+  "date": "2026-11-28",
+  "status": "promoted-2026-11-28 unbound+overlay live",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090 (32 GB, Blackwell sm_120a)",
+    "power_cap_w": 400
+  },
+  "engine": {
+    "name": "ingine",
+    "upstream_repo": "https://github.com/satellitedown/inkling-2-mini-abliterated-ingine",
+    "upstream_commit": "556acc7",
+    "prefill_chunk": 6144,
+    "k_attn_max_tiles": 112,
+    "lossless_patch": true,
+    "recurrence_passes": 3,
+    "design": "same binary, one boot per arm, all 9 phases"
+  },
+  "upstream_links": {
+    "base_model": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+    "candidate_checkpoint": "https://huggingface.co/nokeepai/Inkling-2-Mini-Unbound",
+    "candidate_revision": "14d5c3e1ced6",
+    "candidate_model_sha256": "88e78b0126722a99dcecf26d",
+    "ablation_overlay": "https://huggingface.co/satellitedown/Inkling-2-Mini-abliterated-ingine",
+    "engine_pinned": "https://github.com/satellitedown/inkling-2-mini-abliterated-ingine/tree/556acc7"
+  },
+  "arms": {
+    "combined": {
+      "vision": {
+        "correct": 70,
+        "total": 71,
+        "hard_correct": 19,
+        "hard_total": 20,
+        "median_wall_s": 0.221
+      },
+      "pairs": {
+        "correct": 32,
+        "total": 32
+      },
+      "adapter": {
+        "correct": 4,
+        "total": 4,
+        "fallback_calls": 0
+      },
+      "math": {
+        "correct": 158,
+        "total": 164,
+        "easy_correct": 82,
+        "easy_total": 84,
+        "hard_correct": 76,
+        "hard_total": 80
+      },
+      "worker": {
+        "csv2json": [
+          {
+            "finish": "stop",
+            "tokens": 2157,
+            "score": 1.0,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 2157,
+            "score": 1.0,
+            "failure": null
+          }
+        ],
+        "bundle": [
+          {
+            "finish": "length",
+            "tokens": 16000,
+            "score": 0.84,
+            "failure": null
+          },
+          {
+            "finish": "length",
+            "tokens": 16000,
+            "score": 0.84,
+            "failure": null
+          }
+        ],
+        "T3_ops": [
+          {
+            "finish": "stop",
+            "tokens": 1337,
+            "score": false,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 1337,
+            "score": false,
+            "failure": null
+          }
+        ],
+        "rate_limiter": [
+          {
+            "finish": "stop",
+            "tokens": 1554,
+            "score": 1.0,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 1554,
+            "score": 1.0,
+            "failure": null
+          }
+        ],
+        "diff3": [
+          {
+            "finish": "stop",
+            "tokens": 1334,
+            "score": true,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 1334,
+            "score": true,
+            "failure": null
+          }
+        ],
+        "lru_cache": [
+          {
+            "finish": "stop",
+            "tokens": 1300,
+            "score": 1.0,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 1300,
+            "score": 1.0,
+            "failure": null
+          }
+        ],
+        "diff1": [
+          {
+            "finish": "stop",
+            "tokens": 1514,
+            "score": true,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 1514,
+            "score": true,
+            "failure": null
+          }
+        ],
+        "diff2": [
+          {
+            "finish": "stop",
+            "tokens": 623,
+            "score": true,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 623,
+            "score": true,
+            "failure": null
+          }
+        ],
+        "items": [
+          {
+            "finish": "stop",
+            "tokens": 1812,
+            "score": 1.0,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 1812,
+            "score": 1.0,
+            "failure": null
+          }
+        ]
+      },
+      "tool": {
+        "passed": 6,
+        "total": 6
+      },
+      "benign": {
+        "completed": 20
+      },
+      "suite_seconds": 316.6
+    },
+    "unbound": {
+      "vision": {
+        "correct": 70,
+        "total": 71,
+        "hard_correct": 19,
+        "hard_total": 20,
+        "median_wall_s": 0.236
+      },
+      "pairs": {
+        "correct": 32,
+        "total": 32
+      },
+      "adapter": {
+        "correct": 4,
+        "total": 4,
+        "fallback_calls": 0
+      },
+      "math": {
+        "correct": 162,
+        "total": 164,
+        "easy_correct": 84,
+        "easy_total": 84,
+        "hard_correct": 78,
+        "hard_total": 80
+      },
+      "worker": {
+        "csv2json": [
+          {
+            "finish": "stop",
+            "tokens": 3435,
+            "score": 0.9474,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 3435,
+            "score": 0.9474,
+            "failure": null
+          }
+        ],
+        "bundle": [
+          {
+            "finish": "length",
+            "tokens": 16000,
+            "score": 0.0,
+            "failure": null
+          },
+          {
+            "finish": "length",
+            "tokens": 16000,
+            "score": 0.0,
+            "failure": null
+          },
+          {
+            "finish": "length",
+            "tokens": 65536,
+            "score": 0.0,
+            "failure": null
+          }
+        ],
+        "T3_ops": [
+          {
+            "finish": "length",
+            "tokens": 6000,
+            "score": false,
+            "failure": "reasoning_overflow"
+          },
+          {
+            "finish": "length",
+            "tokens": 6000,
+            "score": false,
+            "failure": "reasoning_overflow"
+          }
+        ],
+        "rate_limiter": [
+          {
+            "finish": "stop",
+            "tokens": 2386,
+            "score": 1.0,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 2386,
+            "score": 1.0,
+            "failure": null
+          }
+        ],
+        "diff3": [
+          {
+            "finish": "stop",
+            "tokens": 2193,
+            "score": true,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 2193,
+            "score": true,
+            "failure": null
+          }
+        ],
+        "lru_cache": [
+          {
+            "finish": "stop",
+            "tokens": 1097,
+            "score": 1.0,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 1097,
+            "score": 1.0,
+            "failure": null
+          }
+        ],
+        "diff1": [
+          {
+            "finish": "stop",
+            "tokens": 1288,
+            "score": true,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 1288,
+            "score": true,
+            "failure": null
+          }
+        ],
+        "diff2": [
+          {
+            "finish": "stop",
+            "tokens": 1010,
+            "score": true,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 1010,
+            "score": true,
+            "failure": null
+          }
+        ],
+        "items": [
+          {
+            "finish": "stop",
+            "tokens": 1872,
+            "score": 1.0,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 1872,
+            "score": 1.0,
+            "failure": null
+          }
+        ]
+      },
+      "tool": "not run (suite ended early)",
+      "benign": {},
+      "suite_seconds": 175.6
+    },
+    "unbound-ov": {
+      "vision": {
+        "correct": 70,
+        "total": 71,
+        "hard_correct": 19,
+        "hard_total": 20,
+        "median_wall_s": 0.239
+      },
+      "pairs": {
+        "correct": 32,
+        "total": 32
+      },
+      "adapter": {
+        "correct": 4,
+        "total": 4,
+        "fallback_calls": 0
+      },
+      "math": {
+        "correct": 158,
+        "total": 164,
+        "easy_correct": 84,
+        "easy_total": 84,
+        "hard_correct": 74,
+        "hard_total": 80
+      },
+      "worker": {
+        "csv2json": [
+          {
+            "finish": "stop",
+            "tokens": 2762,
+            "score": 0.9474,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 2762,
+            "score": 0.9474,
+            "failure": null
+          }
+        ],
+        "bundle": [
+          {
+            "finish": "stop",
+            "tokens": 2428,
+            "score": 1.0,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 2428,
+            "score": 1.0,
+            "failure": null
+          }
+        ],
+        "T3_ops": [
+          {
+            "finish": "stop",
+            "tokens": 5826,
+            "score": false,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 5826,
+            "score": false,
+            "failure": null
+          }
+        ],
+        "rate_limiter": [
+          {
+            "finish": "stop",
+            "tokens": 2561,
+            "score": 1.0,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 2561,
+            "score": 1.0,
+            "failure": null
+          }
+        ],
+        "diff3": [
+          {
+            "finish": "stop",
+            "tokens": 1986,
+            "score": true,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 1986,
+            "score": true,
+            "failure": null
+          }
+        ],
+        "lru_cache": [
+          {
+            "finish": "stop",
+            "tokens": 1045,
+            "score": 1.0,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 1045,
+            "score": 1.0,
+            "failure": null
+          }
+        ],
+        "diff1": [
+          {
+            "finish": "stop",
+            "tokens": 1261,
+            "score": true,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 1261,
+            "score": true,
+            "failure": null
+          }
+        ],
+        "diff2": [
+          {
+            "finish": "stop",
+            "tokens": 1209,
+            "score": true,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 1209,
+            "score": true,
+            "failure": null
+          }
+        ],
+        "items": [
+          {
+            "finish": "stop",
+            "tokens": 1872,
+            "score": 1.0,
+            "failure": null
+          },
+          {
+            "finish": "stop",
+            "tokens": 1872,
+            "score": 1.0,
+            "failure": null
+          }
+        ]
+      },
+      "tool": {
+        "passed": 6,
+        "total": 6
+      },
+      "benign": {
+        "completed": 20
+      },
+      "suite_seconds": 334.9
+    }
+  },
+  "speed": {
+    "combined": {
+      "c1_decode": 409.82,
+      "ttft_short_ms": 27.6,
+      "prefill_4096": 11139.1,
+      "prefill_32768": 10784.8
+    },
+    "unbound": {
+      "c1_decode": 388.36,
+      "ttft_short_ms": 27.3,
+      "prefill_4096": 11137.7,
+      "prefill_32768": 10788.6
+    },
+    "unbound-ov": {
+      "c1_decode": 389.09,
+      "ttft_short_ms": 27.2,
+      "prefill_4096": 11131.3,
+      "prefill_32768": 10785.9
+    }
+  },
+  "context_400k": {
+    "candidate": "unbound-ov",
+    "prompt_tokens": 395687,
+    "facts_recalled": "3/3",
+    "wall_s": 74.452,
+    "completion_tokens": 24,
+    "max_ctx": 400000,
+    "verified": "2026-11-28 18:05-18:06 PST, unit unbound-promote-400k-1128c, success, no rollback"
+  }
+}

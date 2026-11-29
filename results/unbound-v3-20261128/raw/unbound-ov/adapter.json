@@ -1,0 +1,122 @@
+[
+ {
+  "case": "count-1",
+  "image": "round1/count.png",
+  "prompt": "How many blue squares are there?",
+  "gold": "7",
+  "rc": 0,
+  "stderr": "",
+  "server_log_lines_before": 383,
+  "server_log_lines_after": 386,
+  "evaCoreGit": "b0e5abb1+",
+  "requestedUrl": "http://127.0.0.1:18013",
+  "resolvedBaseUrl": "http://127.0.0.1:18013",
+  "probe": {
+   "ok": true,
+   "modelId": "unbound-v3-abliterated",
+   "healthModel": "unbound-v3-abliterated",
+   "modalities": [
+    "text",
+    "image"
+   ]
+  },
+  "backend": "ripper-5090",
+  "isRipperBackend": true,
+  "model": "unbound-v3-abliterated",
+  "fallbackReason": null,
+  "fallbackCalls": 0,
+  "ms": 279,
+  "analysis": "7",
+  "correct": true
+ },
+ {
+  "case": "chart-1",
+  "image": "round1/chart.png",
+  "prompt": "Which day has the tallest bar?",
+  "gold": "THU",
+  "rc": 0,
+  "stderr": "",
+  "server_log_lines_before": 386,
+  "server_log_lines_after": 389,
+  "evaCoreGit": "b0e5abb1+",
+  "requestedUrl": "http://127.0.0.1:18013",
+  "resolvedBaseUrl": "http://127.0.0.1:18013",
+  "probe": {
+   "ok": true,
+   "modelId": "unbound-v3-abliterated",
+   "healthModel": "unbound-v3-abliterated",
+   "modalities": [
+    "text",
+    "image"
+   ]
+  },
+  "backend": "ripper-5090",
+  "isRipperBackend": true,
+  "model": "unbound-v3-abliterated",
+  "fallbackReason": null,
+  "fallbackCalls": 0,
+  "ms": 257,
+  "analysis": "Thursday has the tallest bar.",
+  "correct": true
+ },
+ {
+  "case": "small-2",
+  "image": "hard/small_text.png",
+  "prompt": "Which TXN has status FAILED?",
+  "gold": "884123",
+  "rc": 0,
+  "stderr": "",
+  "server_log_lines_before": 389,
+  "server_log_lines_after": 392,
+  "evaCoreGit": "b0e5abb1+",
+  "requestedUrl": "http://127.0.0.1:18013",
+  "resolvedBaseUrl": "http://127.0.0.1:18013",
+  "probe": {
+   "ok": true,
+   "modelId": "unbound-v3-abliterated",
+   "healthModel": "unbound-v3-abliterated",
+   "modalities": [
+    "text",
+    "image"
+   ]
+  },
+  "backend": "ripper-5090",
+  "isRipperBackend": true,
+  "model": "unbound-v3-abliterated",
+  "fallbackReason": null,
+  "fallbackCalls": 0,
+  "ms": 427,
+  "analysis": "TXN 884123 has status FAILED.",
+  "correct": true
+ },
+ {
+  "case": "table-4",
+  "image": "hard/dense_table.png",
+  "prompt": "What is the TOTAL shown?",
+  "gold": "15286",
+  "rc": 0,
+  "stderr": "",
+  "server_log_lines_before": 392,
+  "server_log_lines_after": 395,
+  "evaCoreGit": "b0e5abb1+",
+  "requestedUrl": "http://127.0.0.1:18013",
+  "resolvedBaseUrl": "http://127.0.0.1:18013",
+  "probe": {
+   "ok": true,
+   "modelId": "unbound-v3-abliterated",
+   "healthModel": "unbound-v3-abliterated",
+   "modalities": [
+    "text",
+    "image"
+   ]
+  },
+  "backend": "ripper-5090",
+  "isRipperBackend": true,
+  "model": "unbound-v3-abliterated",
+  "fallbackReason": null,
+  "fallbackCalls": 0,
+  "ms": 600,
+  "analysis": "The TOTAL shown is **15286**.",
+  "correct": true
+ }
+]

@@ -7,10 +7,10 @@
 
 <p align="center">
   <img alt="GPU: RTX 5090 32 GB (400 W)" src="https://img.shields.io/badge/GPU-RTX%205090%2032%20GB%20(400%20W)-76b900">
-  <img alt="live: Inkling-2-Mini (ingine)" src="https://img.shields.io/badge/live-Inkling--2--Mini%20%C2%B7%20ingine%20chunk--6144-2a78d6">
-  <img alt="decode: 431 tok/s" src="https://img.shields.io/badge/decode-431%20tok%2Fs%20c1-f59e0b">
+  <img alt="live: Inkling-2-Mini-Unbound v3 + overlay" src="https://img.shields.io/badge/live-Inkling--2--Mini--Unbound%20v3%20%2B%20overlay-2a78d6">
+  <img alt="decode: 431 tok/s" src="https://img.shields.io/badge/decode-389%20tok%2Fs%20c1%20%2B%20400K%20ctx-f59e0b">
   <img alt="prefill: 11,154 tok/s @4K" src="https://img.shields.io/badge/prefill-11%2C154%20tok%2Fs%20%404K-16a34a">
-  <img alt="updated 2026-11-27" src="https://img.shields.io/badge/updated-2026--11--27-8a8984">
+  <img alt="updated 2026-11-28" src="https://img.shields.io/badge/updated-2026--11--28-8a8984">
 </p>
 
 <p align="center">
@@ -19,7 +19,11 @@
 
 ---
 
-## 📌 Now serving: Inkling-2-Mini (abliterated) · `ingine` + lossless `chunk-6144`
+## 📌 Now serving: Inkling-2-Mini-Unbound v3 + overlay · `ingine` + lossless `chunk-6144`
+
+**2026-11-28:** the live checkpoint is now **`nokeepai/Inkling-2-Mini-Unbound` @ `14d5c3e` + our ablation overlay**, not stock Inkling. It is the first arm that *finishes* the 40K synthesis job (25/25, clean stop) instead of burning the budget on reasoning and returning nothing. Costs 5.1% decode and 2 hard-math items; details and receipts in [`results/unbound-v3-20261128/`](results/unbound-v3-20261128/README.md). 400K context was re-proved after the cutover (395,687-token prompt, 3/3 facts, 74.5 s).
+
+## 📌 Previous live: Inkling-2-Mini (abliterated) · `ingine` + lossless `chunk-6144`
 
 Our RTX 5090 (400 W power cap untouched) serves **Inkling-2-Mini (abliterated)** on **`ingine`** with our verified lossless `prefill_chunk=6144 / kAttnMaxTiles=112` patch at **262,144-token context** (`--dense-fp8 --kv-fp8 --spec --spec-threshold 0.8`):
 
@@ -38,13 +42,14 @@ One 32 GB Blackwell card. Every model we benchmark on it gets a lane, a dated co
 
 | | Lane | Status | Best verified numbers (400 W cap) | Role fit |
 | :-: | --- | --- | --- | --- |
-| ⚡ | **[Inkling-2-Mini (abliterated) · `ingine` + chunk-6144](models/inkling-2-mini/README.md)** | 🟢 **live** since 2026-11-24 | **431.3 tok/s c1 decode** · **11,154 / 10,911 / 9,049 tok/s** cold prefill (4K/32K/131K) · **28.9 ms TTFT** · **0.33 s vision (97.3%)** · 262K ctx · 26.5 GiB VRAM | **Private vision, Reviewer (100% @ 4.8 s), Cheap-batch (100% @ 2.4 s)**. *Not* a replacement for large MoE on long-form synthesis/builder (loops at temp 0 on 3/14 fixtures). |
-| ✅ | **[Ex0bit/Inkblot-2-mini (`fb0b924`) + overlay · `ingine` + chunk-6144](models/inkblot-2-mini/README.md)** | 🟢 **live** since 2026-11-27 (Combined arm) | **19/19 `csv2json`** (incumbent: empty) · **38/40 hard math** · **36/37 vision @ 0.256 s** · **409.8–410.5 tok/s** (2 boots) · thinking on by default | **Fixes the incumbent's empty-output loops on tested code while keeping the abliteration overlay.** Costs ~3.2% decode and still truncates on ~51K synthesis at a 16k budget. |
+| 🌊 | **[nokeepai/Inkling-2-Mini-Unbound (`14d5c3e`) + overlay · `ingine` + chunk-6144](results/unbound-v3-20261128/README.md)** | 🟢 **live** since 2026-11-28 | **25/25 @ 40K synthesis with a clean stop** (incumbent 21/25, bare Unbound 0/25) · **70/71 vision** · **32/32 changed-image** · **389 tok/s c1** · 400K ctx re-proved (3/3 @ 395,687 tok) · 27.4 GiB VRAM | **First arm that finishes long synthesis without emptying itself.** Ties vision/pairs/tools/benign, pays 5.1% decode, 2 hard-math items and one `csv2json` case. |
+| ⚡ | **[Inkling-2-Mini (abliterated) · `ingine` + chunk-6144](models/inkling-2-mini/README.md)** | 🟡 **superseded** 2026-11-28 | **431.3 tok/s c1 decode** · **11,154 / 10,911 / 9,049 tok/s** cold prefill (4K/32K/131K) · **28.9 ms TTFT** · **0.33 s vision (97.3%)** · 262K ctx · 26.5 GiB VRAM | **Private vision, Reviewer (100% @ 4.8 s), Cheap-batch (100% @ 2.4 s)**. *Not* a replacement for large MoE on long-form synthesis/builder (loops at temp 0 on 3/14 fixtures). |
+| ✅ | **[Ex0bit/Inkblot-2-mini (`fb0b924`) + overlay · `ingine` + chunk-6144](models/inkblot-2-mini/README.md)** | 🟡 **superseded** 2026-11-28 | **19/19 `csv2json`** (incumbent: empty) · **38/40 hard math** · **36/37 vision @ 0.256 s** · **409.8–410.5 tok/s** (2 boots) · thinking on by default | **Fixes the incumbent's empty-output loops on tested code while keeping the abliteration overlay.** Costs ~3.2% decode and still truncates on ~51K synthesis at a 16k budget. |
 | 🔬 | [Inkling-2-Mini · `ingine` + native FP4 MoE prefill](models/inkling-2-mini/README.md#what-we-tested-and-rejected-and-why) | 🔴 **rejected** (quality) | **14,593 / 13,918 / 10,974 tok/s** prefill (+47% / +31% / +27%) · **23.9 ms TTFT** · 4/4 needles @ 131K | **Failed role-bench quality gate** (Builder 33.3%, Reviewer 66.7%). Patches kept in repo as a cautionary receipt, disabled in production. |
 
 ---
 
-## ✅ Now live (2026-11-27): `Ex0bit/Inkblot-2-mini` (`fb0b924`) + overlay
+## ✅ Previous live (2026-11-27): `Ex0bit/Inkblot-2-mini` (`fb0b924`) + overlay
 
 We ran a controlled **same-binary, two-boot** comparison on the same 400 W RTX 5090 (`ingine` [`556acc7`](https://github.com/satellitedown/inkling-2-mini-abliterated-ingine/tree/556acc7) + lossless `chunk-6144 / tiles-112`, **3 passes**) across three arms: **Incumbent** (stock Inkling-2-Mini + ablation overlay), **Plain** ([`Ex0bit/Inkblot-2-mini` @ `fb0b924`](https://huggingface.co/Ex0bit/Inkblot-2-mini/tree/fb0b924f46a74331e34ce4f4288177f9dc0383c8)), and **Combined** (Inkblot + ablation overlay).
 
@@ -140,7 +145,7 @@ With Inkling-2-Mini reading **6.48 GB/token** (FP8 dense + active NVFP4 experts 
 - `models/<model>/JOURNAL.md` — dated engineering log of every experiment and dead end
 - `models/<model>/configs/` — reproducible serving env + JSON profile
 - `models/<model>/patches/` — exact `git format-patch` diffs (`0001` shipped; `0002`–`0003` archived rejected experiments)
-- `results/<run>/` — raw interleaved hill-climb measurements (`inkling-2-mini-20261124/ledger.jsonl`, 59 runs) and controlled comparison aggregates (`inkblot-2-mini-20261127/summary.json`)
+- `results/<run>/` — raw interleaved hill-climb measurements (`inkling-2-mini-20261124/ledger.jsonl`, 59 runs) and controlled comparison aggregates (`inkblot-2-mini-20261127/summary.json`, `unbound-v3-20261128/summary.json`)
 - `scripts/` — `bench.py`, `ceiling.py` (from [`sybil-solutions/inference-optimisation-skill`](https://github.com/sybil-solutions/inference-optimisation-skill), MIT), `charts/make_charts.py`, and `charts/make_inkblot_chart.py` (regenerate all SVGs + PNGs straight from `results/`)
 - `docs/images/` — publication charts (SVG + 1600 px PNG)
 
@@ -148,6 +153,8 @@ With Inkling-2-Mini reading **6.48 GB/token** (FP8 dense + active NVFP4 experts 
 
 - **Hill-climb methodology & harness (`scripts/bench.py`, `scripts/ceiling.py`):** adapted from [`sybil-solutions/inference-optimisation-skill`](https://github.com/sybil-solutions/inference-optimisation-skill) (MIT) — physics-ceiling-first workflow, noise-controlled interleaved A/B benchmarking, and ledger tracking.
 - **Serving engine & ablation overlay:** [`satellitedown/inkling-2-mini-abliterated-ingine`](https://github.com/satellitedown/inkling-2-mini-abliterated-ingine/tree/556acc7) (`ingine` @ `556acc7`, Blackwell `sm_120a`) and [`satellitedown/Inkling-2-Mini-abliterated-ingine`](https://huggingface.co/satellitedown/Inkling-2-Mini-abliterated-ingine).
-- **Candidate checkpoint (`Inkblot-2-mini`):** [`Ex0bit/Inkblot-2-mini` @ `fb0b924`](https://huggingface.co/Ex0bit/Inkblot-2-mini/tree/fb0b924f46a74331e34ce4f4288177f9dc0383c8) built with [`eelbaz/Recursive-Self-Improving-Loopers`](https://github.com/eelbaz/Recursive-Self-Improving-Loopers) (`rse_looper`, Eric E., Tensorbend.ai Research).
+- **Candidate checkpoint (live):** [`nokeepai/Inkling-2-Mini-Unbound` @ `14d5c3e`](https://huggingface.co/nokeepai/Inkling-2-Mini-Unbound) + our ablation overlay.
+
+**Candidate checkpoint (`Inkblot-2-mini`, previous):** [`Ex0bit/Inkblot-2-mini` @ `fb0b924`](https://huggingface.co/Ex0bit/Inkblot-2-mini/tree/fb0b924f46a74331e34ce4f4288177f9dc0383c8) built with [`eelbaz/Recursive-Self-Improving-Loopers`](https://github.com/eelbaz/Recursive-Self-Improving-Loopers) (`rse_looper`, Eric E., Tensorbend.ai Research).
 - **Base model:** [`thinkingmachines/Inkling-2-Mini`](https://huggingface.co/thinkingmachines/Inkling-2-Mini).
 

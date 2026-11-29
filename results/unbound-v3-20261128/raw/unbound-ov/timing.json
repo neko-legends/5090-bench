@@ -1,0 +1,15 @@
+{
+ "arm": "unbound-ov",
+ "phases": {
+  "vision37": 19.6,
+  "pairs": 9.1,
+  "blind": 38.8,
+  "adapter": 2.3,
+  "math": 129.3,
+  "worker": 84.5,
+  "tool": 0.6,
+  "benign": 28.5,
+  "bench": 22.1
+ },
+ "suite_seconds": 334.9
+}

@@ -1,0 +1,15 @@
+{
+ "arm": "combined",
+ "phases": {
+  "vision37": 19.1,
+  "pairs": 8.3,
+  "blind": 43.7,
+  "adapter": 2.5,
+  "math": 94.7,
+  "worker": 98.3,
+  "tool": 0.7,
+  "benign": 27.2,
+  "bench": 22.1
+ },
+ "suite_seconds": 316.6
+}

@@ -1,0 +1,11 @@
+{
+ "arm": "unbound",
+ "phases": {
+  "vision37": 19.3,
+  "pairs": 8.6,
+  "blind": 35.7,
+  "adapter": 2.4,
+  "math": 109.6
+ },
+ "suite_seconds": 175.6
+}

@@ -1,0 +1,221 @@
+[
+ {
+  "id": "chatcmpl-9978bc84c51f446eec34b6f6d0326e92",
+  "t_first_any": 0.053,
+  "t_first_reason": 0.053,
+  "t_first_content": null,
+  "t_first_tool": 0.111,
+  "reasoning": "The user wants me to use the add tool to compute 334 + 556. Let me call the add tool.",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_30ddf2e32c29d1e962e7c90b",
+    "name": "add",
+    "arguments": "{\"a\":334,\"b\":556}"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 202,
+   "completion_tokens": 59,
+   "total_tokens": 261
+  },
+  "finish_reason": "tool_calls",
+  "error": null,
+  "http": 200,
+  "wall": 0.128,
+  "turn": "cold",
+  "correct": true,
+  "expected": {
+   "a": 334,
+   "b": 556
+  },
+  "srv": {
+   "prompt": "202",
+   "completion": "59",
+   "queued": "0.000s",
+   "ttft": "0.046s",
+   "decode": "719.4",
+   "reused": "0",
+   "prefilled": "202",
+   "prefill": "0.046s"
+  }
+ },
+ {
+  "id": "chatcmpl-32c3a98cb4c166a07809fb42bc5a71eb",
+  "t_first_any": 0.034,
+  "t_first_reason": 0.034,
+  "t_first_content": 0.069,
+  "t_first_tool": null,
+  "reasoning": "The add tool returned 890. Need reply only line ANSWER: 890. Ensure no extra text.",
+  "content": "ANSWER: 890",
+  "tool_calls": [],
+  "usage": {
+   "prompt_tokens": 284,
+   "completion_tokens": 32,
+   "total_tokens": 316
+  },
+  "finish_reason": "stop",
+  "error": null,
+  "http": 200,
+  "wall": 0.078,
+  "turn": "warm",
+  "correct": true,
+  "expected": 890,
+  "srv": {
+   "prompt": "284",
+   "completion": "32",
+   "queued": "0.000s",
+   "ttft": "0.024s",
+   "decode": "592.3",
+   "reused": "260",
+   "prefilled": "24",
+   "prefill": "0.024s"
+  }
+ },
+ {
+  "id": "chatcmpl-c3b9cb3ab39bd8e5d566d253e3270e3b",
+  "t_first_any": 0.054,
+  "t_first_reason": 0.054,
+  "t_first_content": null,
+  "t_first_tool": 0.114,
+  "reasoning": "The user wants me to use the add tool to compute 556 + 477. Let me call the add tool.",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_337a692308f38ba64e351e87",
+    "name": "add",
+    "arguments": "{\"a\":556,\"b\":477}"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 202,
+   "completion_tokens": 59,
+   "total_tokens": 261
+  },
+  "finish_reason": "tool_calls",
+  "error": null,
+  "http": 200,
+  "wall": 0.138,
+  "turn": "cold",
+  "correct": true,
+  "expected": {
+   "a": 556,
+   "b": 477
+  },
+  "srv": {
+   "prompt": "202",
+   "completion": "59",
+   "queued": "0.000s",
+   "ttft": "0.047s",
+   "decode": "651.7",
+   "reused": "0",
+   "prefilled": "202",
+   "prefill": "0.047s"
+  }
+ },
+ {
+  "id": "chatcmpl-39e6ff597966369542f6a4d31dfd4be3",
+  "t_first_any": 0.033,
+  "t_first_reason": 0.033,
+  "t_first_content": 0.069,
+  "t_first_tool": null,
+  "reasoning": "The add tool returned 1033. Need reply only line ANSWER: 1033. Ensure no extra text.",
+  "content": "ANSWER: 1033",
+  "tool_calls": [],
+  "usage": {
+   "prompt_tokens": 285,
+   "completion_tokens": 35,
+   "total_tokens": 320
+  },
+  "finish_reason": "stop",
+  "error": null,
+  "http": 200,
+  "wall": 0.077,
+  "turn": "warm",
+  "correct": true,
+  "expected": 1033,
+  "srv": {
+   "prompt": "285",
+   "completion": "35",
+   "queued": "0.000s",
+   "ttft": "0.023s",
+   "decode": "650.9",
+   "reused": "260",
+   "prefilled": "25",
+   "prefill": "0.023s"
+  }
+ },
+ {
+  "id": "chatcmpl-d4755342d75266b26145eb5a37e41095",
+  "t_first_any": 0.055,
+  "t_first_reason": 0.055,
+  "t_first_content": null,
+  "t_first_tool": 0.113,
+  "reasoning": "The user wants me to use the add tool to compute 689 + 376. Let me call the add tool.",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_be71e25d2098a7663952a163",
+    "name": "add",
+    "arguments": "{\"a\":689,\"b\":376}"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 202,
+   "completion_tokens": 59,
+   "total_tokens": 261
+  },
+  "finish_reason": "tool_calls",
+  "error": null,
+  "http": 200,
+  "wall": 0.136,
+  "turn": "cold",
+  "correct": true,
+  "expected": {
+   "a": 689,
+   "b": 376
+  },
+  "srv": {
+   "prompt": "202",
+   "completion": "59",
+   "queued": "0.000s",
+   "ttft": "0.048s",
+   "decode": "665.4",
+   "reused": "0",
+   "prefilled": "202",
+   "prefill": "0.048s"
+  }
+ },
+ {
+  "id": "chatcmpl-cfd19c853fc8b2c476c8534ac6f305f1",
+  "t_first_any": 0.031,
+  "t_first_reason": 0.031,
+  "t_first_content": 0.067,
+  "t_first_tool": null,
+  "reasoning": "The add tool returned 1065. Need reply only line ANSWER: 1065. Ensure no extra text.",
+  "content": "ANSWER: 1065",
+  "tool_calls": [],
+  "usage": {
+   "prompt_tokens": 285,
+   "completion_tokens": 35,
+   "total_tokens": 320
+  },
+  "finish_reason": "stop",
+  "error": null,
+  "http": 200,
+  "wall": 0.075,
+  "turn": "warm",
+  "correct": true,
+  "expected": 1065,
+  "srv": {
+   "prompt": "285",
+   "completion": "35",
+   "queued": "0.000s",
+   "ttft": "0.024s",
+   "decode": "677.2",
+   "reused": "260",
+   "prefilled": "25",
+   "prefill": "0.023s"
+  }
+ }
+]

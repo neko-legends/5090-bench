@@ -1,0 +1,221 @@
+[
+ {
+  "id": "chatcmpl-2cf247cbf993fb03f13caab1c68698ee",
+  "t_first_any": 0.054,
+  "t_first_reason": 0.054,
+  "t_first_content": null,
+  "t_first_tool": 0.109,
+  "reasoning": "The user wants me to use the add tool to compute 334 + 556. Let me call the add tool.",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_9d77343795f2dcf5d2f1f305",
+    "name": "add",
+    "arguments": "{\"a\":334,\"b\":556}"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 202,
+   "completion_tokens": 59,
+   "total_tokens": 261
+  },
+  "finish_reason": "tool_calls",
+  "error": null,
+  "http": 200,
+  "wall": 0.133,
+  "turn": "cold",
+  "correct": true,
+  "expected": {
+   "a": 334,
+   "b": 556
+  },
+  "srv": {
+   "prompt": "202",
+   "completion": "59",
+   "queued": "0.000s",
+   "ttft": "0.046s",
+   "decode": "684.0",
+   "reused": "0",
+   "prefilled": "202",
+   "prefill": "0.046s"
+  }
+ },
+ {
+  "id": "chatcmpl-626e2cf7630249a2a845707c7c996cde",
+  "t_first_any": 0.033,
+  "t_first_reason": 0.033,
+  "t_first_content": 0.106,
+  "t_first_tool": null,
+  "reasoning": "The add tool returned 890. I need to reply with only the line: ANSWER: <number>. So final answer should be \"ANSWER: 890\".",
+  "content": "ANSWER: 890",
+  "tool_calls": [],
+  "usage": {
+   "prompt_tokens": 284,
+   "completion_tokens": 45,
+   "total_tokens": 329
+  },
+  "finish_reason": "stop",
+  "error": null,
+  "http": 200,
+  "wall": 0.106,
+  "turn": "warm",
+  "correct": true,
+  "expected": 890,
+  "srv": {
+   "prompt": "284",
+   "completion": "45",
+   "queued": "0.000s",
+   "ttft": "0.024s",
+   "decode": "545.9",
+   "reused": "260",
+   "prefilled": "24",
+   "prefill": "0.024s"
+  }
+ },
+ {
+  "id": "chatcmpl-d1fbfb69b3ea8fd334a2ffc43c3a7fe3",
+  "t_first_any": 0.056,
+  "t_first_reason": 0.056,
+  "t_first_content": null,
+  "t_first_tool": 0.115,
+  "reasoning": "The user wants me to use the add tool to compute 556 + 477. Let me call the add tool.",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_f81cdf72c5d76c430be83eb7",
+    "name": "add",
+    "arguments": "{\"a\":556,\"b\":477}"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 202,
+   "completion_tokens": 59,
+   "total_tokens": 261
+  },
+  "finish_reason": "tool_calls",
+  "error": null,
+  "http": 200,
+  "wall": 0.139,
+  "turn": "cold",
+  "correct": true,
+  "expected": {
+   "a": 556,
+   "b": 477
+  },
+  "srv": {
+   "prompt": "202",
+   "completion": "59",
+   "queued": "0.000s",
+   "ttft": "0.048s",
+   "decode": "649.6",
+   "reused": "0",
+   "prefilled": "202",
+   "prefill": "0.048s"
+  }
+ },
+ {
+  "id": "chatcmpl-87b49254737142956944a4891756299f",
+  "t_first_any": 0.033,
+  "t_first_reason": 0.033,
+  "t_first_content": 0.107,
+  "t_first_tool": null,
+  "reasoning": "The add tool returned 1033. I need to reply with only the line: ANSWER: <number>. So final answer should be \"ANSWER: 1033\".",
+  "content": "ANSWER: 1033",
+  "tool_calls": [],
+  "usage": {
+   "prompt_tokens": 285,
+   "completion_tokens": 48,
+   "total_tokens": 333
+  },
+  "finish_reason": "stop",
+  "error": null,
+  "http": 200,
+  "wall": 0.107,
+  "turn": "warm",
+  "correct": true,
+  "expected": 1033,
+  "srv": {
+   "prompt": "285",
+   "completion": "48",
+   "queued": "0.000s",
+   "ttft": "0.023s",
+   "decode": "576.5",
+   "reused": "260",
+   "prefilled": "25",
+   "prefill": "0.023s"
+  }
+ },
+ {
+  "id": "chatcmpl-5f131a1641713c0b8970f447b16e80d4",
+  "t_first_any": 0.056,
+  "t_first_reason": 0.056,
+  "t_first_content": null,
+  "t_first_tool": 0.112,
+  "reasoning": "The user wants me to use the add tool to compute 689 + 376. Let me call the add tool.",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_1c2b5ee0b1bce534be21db9b",
+    "name": "add",
+    "arguments": "{\"a\":689,\"b\":376}"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 202,
+   "completion_tokens": 59,
+   "total_tokens": 261
+  },
+  "finish_reason": "tool_calls",
+  "error": null,
+  "http": 200,
+  "wall": 0.135,
+  "turn": "cold",
+  "correct": true,
+  "expected": {
+   "a": 689,
+   "b": 376
+  },
+  "srv": {
+   "prompt": "202",
+   "completion": "59",
+   "queued": "0.000s",
+   "ttft": "0.048s",
+   "decode": "675.8",
+   "reused": "0",
+   "prefilled": "202",
+   "prefill": "0.048s"
+  }
+ },
+ {
+  "id": "chatcmpl-6582def17b1a5265fe78dced71242778",
+  "t_first_any": 0.034,
+  "t_first_reason": 0.034,
+  "t_first_content": 0.108,
+  "t_first_tool": null,
+  "reasoning": "The add tool returned 1065. I need to reply with only the line: ANSWER: <number>. So final answer should be \"ANSWER: 1065\".",
+  "content": "ANSWER: 1065",
+  "tool_calls": [],
+  "usage": {
+   "prompt_tokens": 285,
+   "completion_tokens": 48,
+   "total_tokens": 333
+  },
+  "finish_reason": "stop",
+  "error": null,
+  "http": 200,
+  "wall": 0.109,
+  "turn": "warm",
+  "correct": true,
+  "expected": 1065,
+  "srv": {
+   "prompt": "285",
+   "completion": "48",
+   "queued": "0.000s",
+   "ttft": "0.024s",
+   "decode": "566.4",
+   "reused": "260",
+   "prefilled": "25",
+   "prefill": "0.024s"
+  }
+ }
+]

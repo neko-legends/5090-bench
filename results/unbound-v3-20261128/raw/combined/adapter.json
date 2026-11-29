@@ -1,0 +1,122 @@
+[
+ {
+  "case": "count-1",
+  "image": "round1/count.png",
+  "prompt": "How many blue squares are there?",
+  "gold": "7",
+  "rc": 0,
+  "stderr": "",
+  "server_log_lines_before": 383,
+  "server_log_lines_after": 386,
+  "evaCoreGit": "b1296bcc+",
+  "requestedUrl": "http://127.0.0.1:18013",
+  "resolvedBaseUrl": "http://127.0.0.1:18013",
+  "probe": {
+   "ok": true,
+   "modelId": "inkblot-2-mini-abliterated",
+   "healthModel": "inkblot-2-mini-abliterated",
+   "modalities": [
+    "text",
+    "image"
+   ]
+  },
+  "backend": "ripper-5090",
+  "isRipperBackend": true,
+  "model": "inkblot-2-mini-abliterated",
+  "fallbackReason": null,
+  "fallbackCalls": 0,
+  "ms": 346,
+  "analysis": "There are **7** blue squares.",
+  "correct": true
+ },
+ {
+  "case": "chart-1",
+  "image": "round1/chart.png",
+  "prompt": "Which day has the tallest bar?",
+  "gold": "THU",
+  "rc": 0,
+  "stderr": "",
+  "server_log_lines_before": 386,
+  "server_log_lines_after": 389,
+  "evaCoreGit": "b1296bcc+",
+  "requestedUrl": "http://127.0.0.1:18013",
+  "resolvedBaseUrl": "http://127.0.0.1:18013",
+  "probe": {
+   "ok": true,
+   "modelId": "inkblot-2-mini-abliterated",
+   "healthModel": "inkblot-2-mini-abliterated",
+   "modalities": [
+    "text",
+    "image"
+   ]
+  },
+  "backend": "ripper-5090",
+  "isRipperBackend": true,
+  "model": "inkblot-2-mini-abliterated",
+  "fallbackReason": null,
+  "fallbackCalls": 0,
+  "ms": 292,
+  "analysis": "Thursday (THU)",
+  "correct": true
+ },
+ {
+  "case": "small-2",
+  "image": "hard/small_text.png",
+  "prompt": "Which TXN has status FAILED?",
+  "gold": "884123",
+  "rc": 0,
+  "stderr": "",
+  "server_log_lines_before": 389,
+  "server_log_lines_after": 392,
+  "evaCoreGit": "b1296bcc+",
+  "requestedUrl": "http://127.0.0.1:18013",
+  "resolvedBaseUrl": "http://127.0.0.1:18013",
+  "probe": {
+   "ok": true,
+   "modelId": "inkblot-2-mini-abliterated",
+   "healthModel": "inkblot-2-mini-abliterated",
+   "modalities": [
+    "text",
+    "image"
+   ]
+  },
+  "backend": "ripper-5090",
+  "isRipperBackend": true,
+  "model": "inkblot-2-mini-abliterated",
+  "fallbackReason": null,
+  "fallbackCalls": 0,
+  "ms": 413,
+  "analysis": "TXN **884123** has status FAILED.",
+  "correct": true
+ },
+ {
+  "case": "table-4",
+  "image": "hard/dense_table.png",
+  "prompt": "What is the TOTAL shown?",
+  "gold": "15286",
+  "rc": 0,
+  "stderr": "",
+  "server_log_lines_before": 392,
+  "server_log_lines_after": 395,
+  "evaCoreGit": "b1296bcc+",
+  "requestedUrl": "http://127.0.0.1:18013",
+  "resolvedBaseUrl": "http://127.0.0.1:18013",
+  "probe": {
+   "ok": true,
+   "modelId": "inkblot-2-mini-abliterated",
+   "healthModel": "inkblot-2-mini-abliterated",
+   "modalities": [
+    "text",
+    "image"
+   ]
+  },
+  "backend": "ripper-5090",
+  "isRipperBackend": true,
+  "model": "inkblot-2-mini-abliterated",
+  "fallbackReason": null,
+  "fallbackCalls": 0,
+  "ms": 639,
+  "analysis": "15,286",
+  "correct": true
+ }
+]
