@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 500" role="img" aria-labelledby="title desc">
+<title id="title">Why we switched to Unbound v3 plus overlay</title>
+<desc id="desc">Inkblot plus overlay recalled 21 of 25 facts before the token cap; bare Unbound returned no answer; Unbound plus overlay recalled 25 of 25 and stopped normally. Single-stream decode fell from about 410 to 389 tokens per second.</desc>
+<rect width="1040" height="500" rx="24" fill="#101a2c"/>
+<g font-family="system-ui, sans-serif">
+<text x="48" y="62" font-size="36" font-weight="700" fill="#fff">Why we switched to Unbound v3 + overlay</text>
+<text x="48" y="104" font-size="20" fill="#bdcce3">RTX 5090 · 400 W · same ingine binary · November 2026</text>
+<text x="48" y="154" font-size="23" font-weight="700" fill="#fff">Long synthesis: facts recovered (out of 25)</text>
+<g fill="#273751"><rect x="330" y="188" width="400" height="32" rx="6"/><rect x="330" y="250" width="400" height="32" rx="6"/><rect x="330" y="312" width="400" height="32" rx="6"/></g>
+<rect x="330" y="188" width="336" height="32" rx="6" fill="#79a1e4"/>
+<rect x="330" y="312" width="400" height="32" rx="6" fill="#58dcb1"/>
+<g font-size="20" fill="#fff"><text x="48" y="211">Inkblot + overlay (previous)</text><text x="48" y="273">Unbound v3 (bare)</text><text x="48" y="335">Unbound v3 + overlay</text><text x="750" y="211">21/25 · hit output cap</text><text x="750" y="273">0/25 · no final answer</text><text x="750" y="335">25/25 · clean stop</text></g>
+<path d="M48 380H992" stroke="#425575"/>
+<text x="48" y="421" font-size="23" font-weight="700" fill="#58dcb1">The trade: 410 → 389 tok/s decode (−5.1%)</text>
+<text x="48" y="458" font-size="20" fill="#bdcce3">Vision held at 70/71; hard math 76/80 → 74/80; CSV conversion 19/19 → 18/19.</text>
+</g>
+</svg>

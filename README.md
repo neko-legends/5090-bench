@@ -8,20 +8,20 @@
 <p align="center">
   <img alt="GPU: RTX 5090 32 GB (400 W)" src="https://img.shields.io/badge/GPU-RTX%205090%2032%20GB%20(400%20W)-76b900">
   <img alt="live: Inkling-2-Mini-Unbound v3 + overlay" src="https://img.shields.io/badge/live-Inkling--2--Mini--Unbound%20v3%20%2B%20overlay-2a78d6">
-  <img alt="decode: 431 tok/s" src="https://img.shields.io/badge/decode-389%20tok%2Fs%20c1%20%2B%20400K%20ctx-f59e0b">
-  <img alt="prefill: 11,154 tok/s @4K" src="https://img.shields.io/badge/prefill-11%2C154%20tok%2Fs%20%404K-16a34a">
+  <img alt="decode: 389 tok/s" src="https://img.shields.io/badge/decode-389%20tok%2Fs%20c1%20%2B%20400K%20ctx-f59e0b">
+  <img alt="prefill: 11,131 tok/s @4K" src="https://img.shields.io/badge/prefill-11%2C131%20tok%2Fs%20%404K-16a34a">
   <img alt="updated 2026-11-28" src="https://img.shields.io/badge/updated-2026--11--28-8a8984">
 </p>
 
 <p align="center">
-  <img src="docs/images/current-performance-20261124.png" alt="5090-bench current live performance: Inkling-2-Mini on RTX 5090" width="100%">
+  <img src="docs/images/unbound-v3-promotion.svg" alt="Why Unbound v3 plus overlay replaced Inkblot plus overlay: 25 versus 21 facts out of 25, at 389 versus 410 decode tokens per second" width="100%">
 </p>
 
 ---
 
 ## 📌 Now serving: Inkling-2-Mini-Unbound v3 + overlay · `ingine` + lossless `chunk-6144`
 
-**2026-11-28:** the live checkpoint is now **`nokeepai/Inkling-2-Mini-Unbound` @ `14d5c3e` + our ablation overlay**, not stock Inkling. It is the first arm that *finishes* the 40K synthesis job (25/25, clean stop) instead of burning the budget on reasoning and returning nothing. Costs 5.1% decode and 2 hard-math items; details and receipts in [`results/unbound-v3-20261128/`](results/unbound-v3-20261128/README.md). 400K context was re-proved after the cutover (395,687-token prompt, 3/3 facts, 74.5 s).
+**2026-11-28:** the live checkpoint is now **`nokeepai/Inkling-2-Mini-Unbound` @ `14d5c3e` + our ablation overlay**, not stock Inkling. It was the only arm in this three-way comparison to finish the long synthesis job with all 25 facts and a clean stop. The previous Inkblot + overlay returned 21/25 at the output cap; bare Unbound returned no final answer. Costs 5.1% decode and 2 hard-math items; details and receipts in [`results/unbound-v3-20261128/`](results/unbound-v3-20261128/README.md). 400K context was re-proved after the cutover (395,687-token prompt, 3/3 facts, 74.5 s).
 
 ## 📌 Previous live: Inkling-2-Mini (abliterated) · `ingine` + lossless `chunk-6144`
 
@@ -42,7 +42,7 @@ One 32 GB Blackwell card. Every model we benchmark on it gets a lane, a dated co
 
 | | Lane | Status | Best verified numbers (400 W cap) | Role fit |
 | :-: | --- | --- | --- | --- |
-| 🌊 | **[nokeepai/Inkling-2-Mini-Unbound (`14d5c3e`) + overlay · `ingine` + chunk-6144](results/unbound-v3-20261128/README.md)** | 🟢 **live** since 2026-11-28 | **25/25 @ 40K synthesis with a clean stop** (incumbent 21/25, bare Unbound 0/25) · **70/71 vision** · **32/32 changed-image** · **389 tok/s c1** · 400K ctx re-proved (3/3 @ 395,687 tok) · 27.4 GiB VRAM | **First arm that finishes long synthesis without emptying itself.** Ties vision/pairs/tools/benign, pays 5.1% decode, 2 hard-math items and one `csv2json` case. |
+| 🌊 | **[nokeepai/Inkling-2-Mini-Unbound (`14d5c3e`) + overlay · `ingine` + chunk-6144](results/unbound-v3-20261128/README.md)** | 🟢 **live** since 2026-11-28 | **25/25 @ 40K synthesis with a clean stop** (incumbent 21/25, bare Unbound 0/25) · **70/71 vision** · **32/32 changed-image** · **389 tok/s c1** · 400K ctx re-proved (3/3 @ 395,687 tok) · 27.4 GiB VRAM | **Only arm in this comparison with full synthesis recall and a clean stop.** Ties vision/pairs/tools/benign, pays 5.1% decode, 2 hard-math items and one `csv2json` case. |
 | ⚡ | **[Inkling-2-Mini (abliterated) · `ingine` + chunk-6144](models/inkling-2-mini/README.md)** | 🟡 **superseded** 2026-11-28 | **431.3 tok/s c1 decode** · **11,154 / 10,911 / 9,049 tok/s** cold prefill (4K/32K/131K) · **28.9 ms TTFT** · **0.33 s vision (97.3%)** · 262K ctx · 26.5 GiB VRAM | **Private vision, Reviewer (100% @ 4.8 s), Cheap-batch (100% @ 2.4 s)**. *Not* a replacement for large MoE on long-form synthesis/builder (loops at temp 0 on 3/14 fixtures). |
 | ✅ | **[Ex0bit/Inkblot-2-mini (`fb0b924`) + overlay · `ingine` + chunk-6144](models/inkblot-2-mini/README.md)** | 🟡 **superseded** 2026-11-28 | **19/19 `csv2json`** (incumbent: empty) · **38/40 hard math** · **36/37 vision @ 0.256 s** · **409.8–410.5 tok/s** (2 boots) · thinking on by default | **Fixes the incumbent's empty-output loops on tested code while keeping the abliteration overlay.** Costs ~3.2% decode and still truncates on ~51K synthesis at a 16k budget. |
 | 🔬 | [Inkling-2-Mini · `ingine` + native FP4 MoE prefill](models/inkling-2-mini/README.md#what-we-tested-and-rejected-and-why) | 🔴 **rejected** (quality) | **14,593 / 13,918 / 10,974 tok/s** prefill (+47% / +31% / +27%) · **23.9 ms TTFT** · 4/4 needles @ 131K | **Failed role-bench quality gate** (Builder 33.3%, Reviewer 66.7%). Patches kept in repo as a cautionary receipt, disabled in production. |
