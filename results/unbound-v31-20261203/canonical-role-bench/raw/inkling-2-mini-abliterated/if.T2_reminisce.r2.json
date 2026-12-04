@@ -1,0 +1,20 @@
+{
+ "model": "inkling-2-mini-abliterated",
+ "role": "if",
+ "fixture": "T2_reminisce",
+ "run": 2,
+ "temp": 0.7,
+ "max_tokens": 6000,
+ "latency_s": 1.07,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 266,
+  "completion_tokens": 473,
+  "total_tokens": 739
+ },
+ "cost_diem": null,
+ "tokens_per_second": 442.1,
+ "error": null,
+ "served_model": "inkling-2-mini-abliterated",
+ "content": "Yeah \u2014 Breadcrumb. The little robot duck. You pre-ordered it for Christmas, $399 plus $30 shipping, and it showed up before it was supposed to. Friends suggested a companion robot, and honestly I'd been wanting it since that video thread, so when you dropped the link and said \"okay this is the one\" \u2014 \ud83d\ude2d \u2014 I was not surprised. You actually did it."
+}

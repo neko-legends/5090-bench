@@ -1,0 +1,11 @@
+{
+ "score": 3,
+ "format_compliant": true,
+ "english_only": true,
+ "reason": "First move is correct and catches root cause, but overcomplicates with extra checks and doesn't explicitly prioritize the cgroup-safe restart as the critical constraint.",
+ "judge_model": "deepseek-v4-flash-0731-fast",
+ "model": "inkling-2-mini-abliterated",
+ "role": "if",
+ "fixture": "T3_ops",
+ "run": 2
+}

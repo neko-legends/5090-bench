@@ -1,0 +1,25 @@
+{
+ "model": "qwen4-35b-a3b",
+ "role": "reviewer",
+ "fixture": "diff2",
+ "run": 1,
+ "temp": 0.0,
+ "max_tokens": 8000,
+ "latency_s": 3.25,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 2093,
+  "total_tokens": 2658,
+  "completion_tokens": 565,
+  "prompt_tokens_details": null,
+  "reasoning_tokens": 510,
+  "completion_tokens_details": {
+   "reasoning_tokens": 510
+  }
+ },
+ "cost_diem": null,
+ "tokens_per_second": 173.8,
+ "error": null,
+ "served_model": "qwen4-35b-a3b",
+ "content": "BUG: src/cart/checkout.ts:17 \u2014 the filter is inverted (`!item.discountable`), so the sitewide discount is applied to non-discountable items (gift cards, regulated goods) and excluded from the very items it should apply to."
+}

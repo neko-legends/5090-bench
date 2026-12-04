@@ -1,0 +1,10 @@
+{
+ "found_det": true,
+ "line_cited": true,
+ "location_match": true,
+ "kw_match": true,
+ "model": "inkling-2-mini-abliterated",
+ "role": "reviewer",
+ "fixture": "diff1",
+ "run": 2
+}

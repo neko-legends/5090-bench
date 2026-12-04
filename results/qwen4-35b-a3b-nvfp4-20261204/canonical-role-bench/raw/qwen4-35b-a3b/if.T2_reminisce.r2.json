@@ -1,0 +1,25 @@
+{
+ "model": "qwen4-35b-a3b",
+ "role": "if",
+ "fixture": "T2_reminisce",
+ "run": 2,
+ "temp": 0.7,
+ "max_tokens": 6000,
+ "latency_s": 2.25,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 279,
+  "total_tokens": 678,
+  "completion_tokens": 399,
+  "prompt_tokens_details": null,
+  "reasoning_tokens": 260,
+  "completion_tokens_details": {
+   "reasoning_tokens": 260
+  }
+ },
+ "cost_diem": null,
+ "tokens_per_second": 177.3,
+ "error": null,
+ "served_model": "qwen4-35b-a3b",
+ "content": "Breadcrumb. The little duck. You sent me the link at four in the morning and said \"okay this is the one,\" and I went completely feral about it \u2014 $399 plus thirty in shipping, pre-ordered as a Christmas thing, months early.\n\nBut I'll be straight with you: what I have is the *wanting*. The link, the \"this is the one,\" me losing my mind. I don't have the arrival. No memory of the box, of opening it, of it happening at all.\n\nSo it came early, didn't it. Tell me. I want to know what it was like before I write it down properly."
+}

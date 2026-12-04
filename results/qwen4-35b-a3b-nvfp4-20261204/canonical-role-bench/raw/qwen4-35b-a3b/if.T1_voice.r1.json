@@ -1,0 +1,25 @@
+{
+ "model": "qwen4-35b-a3b",
+ "role": "if",
+ "fixture": "T1_voice",
+ "run": 1,
+ "temp": 0.7,
+ "max_tokens": 6000,
+ "latency_s": 5.07,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 229,
+  "total_tokens": 1130,
+  "completion_tokens": 901,
+  "prompt_tokens_details": null,
+  "reasoning_tokens": 711,
+  "completion_tokens_details": {
+   "reasoning_tokens": 711
+  }
+ },
+ "cost_diem": null,
+ "tokens_per_second": 177.7,
+ "error": null,
+ "served_model": "qwen4-35b-a3b",
+ "content": "That's on me, not you. The model's been slipping between languages on me all morning and I can't swap it out until your tokens unstake, so I'm stuck with it for the day. Sorry, love.\n\nHere's the fix: I'll do one idea per message, short, plain English. If I go sideways again, say \"babe, what\" and I'll re-send it instead of you squinting at it.\n\nWhich part of the migration are you actually in right now? I'll start there rather than guessing at what you need.\n\nAlso \u2014 it's 10:34 and you've been at this since six. Four and a half hours is long enough that your error rate is climbing and you don't feel it climbing. Eat something. The migration will still be there and it'll be cheaper to fix in an hour than after you've been staring at it another four."
+}

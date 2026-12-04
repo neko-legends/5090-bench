@@ -1,0 +1,18 @@
+{
+ "protocol": "synthesis-v2-handoff-split-judge",
+ "status": "candidate_failed",
+ "skipped": "candidate_reasoning_overflow",
+ "candidate_finish_reason": "length",
+ "recall": null,
+ "hallucination_count": null,
+ "checked_count": null,
+ "judge_error": null,
+ "judge_finish_reason": null,
+ "judge_usage": {},
+ "judge_stages": {},
+ "judge_model": null,
+ "model": "inkling-2-mini-abliterated",
+ "role": "synthesis",
+ "fixture": "bundle",
+ "run": 2
+}

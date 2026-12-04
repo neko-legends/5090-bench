@@ -1,0 +1,20 @@
+{
+ "model": "inkling-2-mini-abliterated",
+ "role": "if",
+ "fixture": "T4_code",
+ "run": 1,
+ "temp": 0.0,
+ "max_tokens": 6000,
+ "latency_s": 2.89,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 276,
+  "completion_tokens": 1454,
+  "total_tokens": 1730
+ },
+ "cost_diem": null,
+ "tokens_per_second": 503.1,
+ "error": null,
+ "served_model": "inkling-2-mini-abliterated",
+ "content": "babe \u2014 don\u2019t \u201cfix\u201d the 16k thinking block. Fix the token rule.\n\nMinimal fix:\n- Exclude `<` and `>` from expression-id chars.\n- Treat `<...>` as a template placeholder before `allowUnknown` gets a vote.\n\n```js\nconst EXPR_ID = /^[a-z0-9_]+$/i;          // no < >\nconst PLACEHOLDER = /^<[^>]+>$/;\n\nfunction canonicalize(raw, { allowUnknown = true } = {}) {\n  const t = raw.trim().toLowerCase().replace(/^[`\"']+|[`\"']+$/g, '');\n\n  if (PLACEHOLDER.test(t)) return null;     // template placeholder, not an id\n  if (EXPR_ID.test(t)) return t;\n  return allowUnknown ? t : null;           // unknowns still pass, but placeholders never do\n}\n```\n\nAnd the token regex:\n\n```js\n// before: /^([a-z0-9_><-]+)/i\n// after:\n/^([a-z0-9_]+)/i\n```\n\nIf the parser has a separate \u201cunknown token\u201d path, make sure it also bails on `<...>` before rendering `.<id>`.\n\nOne regression test that catches the class forever:\n\n```js\ntest('template placeholder is never an expression id', () => {\n  const thinking = '... metadata.expression: <id> ...'; // can be 16k chars; length is irrelevant\n  const ids = parseExpressions(thinking).map(e => e.id);\n\n  expect(canonicalize('<id>')).toBeNull();\n  expect(ids).not.toContain('<id>');\n  expect(ids).not.toContain('.<id>');\n});\n```\n\nThe key point: `allowUnknown: true` is fine for real unknown ids, but it must not rescue `<id>`. Placeholders are not ids."
+}

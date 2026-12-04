@@ -1,0 +1,109 @@
+{
+ "qwen4-35b-a3b": {
+  "privacy": "on-prem",
+  "builder": {
+   "n_cells": 6,
+   "latency_mean_s": 45.07,
+   "tokens_per_second_median": 181.0,
+   "diem": 0,
+   "failures": [],
+   "test_pass_rate": 1.0,
+   "score": 1.0
+  },
+  "reviewer": {
+   "n_cells": 6,
+   "latency_mean_s": 6.37,
+   "tokens_per_second_median": 177.1,
+   "diem": 0,
+   "failures": [],
+   "found_rate": 1.0,
+   "false_positives_mean": 0,
+   "score": 1.0,
+   "judge_models": [
+    "deepseek-v4-flash-0731-fast"
+   ],
+   "judge_modes": [
+    "sampled"
+   ]
+  },
+  "synthesis": {
+   "n_cells": 2,
+   "latency_mean_s": 38.77,
+   "tokens_per_second_median": 143.4,
+   "diem": 0,
+   "failures": [],
+   "protocol": "synthesis-v2-handoff-split-judge",
+   "protocols": [
+    "synthesis-v2-handoff-split-judge"
+   ],
+   "candidate_finish_reasons": [
+    "stop"
+   ],
+   "valid_cells": 2,
+   "unscored_cells": 0,
+   "truncated_cells": 0,
+   "candidate_failed_cells": 0,
+   "judge_failed_cells": 0,
+   "unscored_reasons": [],
+   "judge_failures": [],
+   "cell_outcomes": [
+    {
+     "fixture": "bundle",
+     "run": 1,
+     "status": "scored",
+     "candidate_finish_reason": "stop",
+     "judge_status": "scored",
+     "judge_finish_reason": "stop",
+     "judge_error": null
+    },
+    {
+     "fixture": "bundle",
+     "run": 2,
+     "status": "scored",
+     "candidate_finish_reason": "stop",
+     "judge_status": "scored",
+     "judge_finish_reason": "stop",
+     "judge_error": null
+    }
+   ],
+   "judge_models": [
+    "deepseek-v4-flash-0731-fast"
+   ],
+   "judge_modes": [
+    "sampled"
+   ],
+   "protocol_rule": "v2",
+   "scoring_status": "scored",
+   "recall": 1.0,
+   "hallucinations_mean": 0,
+   "checked_claims_mean": 59,
+   "score": 1.0
+  },
+  "if": {
+   "n_cells": 12,
+   "latency_mean_s": 9.5,
+   "tokens_per_second_median": 180.1,
+   "diem": 0,
+   "failures": [],
+   "task_score_mean": 3.917,
+   "english_violations": 0,
+   "score": 3.917,
+   "judge_models": [
+    "deepseek-v4-flash-0731-fast"
+   ],
+   "judge_modes": [
+    "sampled"
+   ]
+  },
+  "batch": {
+   "n_cells": 2,
+   "latency_mean_s": 3.91,
+   "tokens_per_second_median": 180.3,
+   "diem": 0,
+   "failures": [],
+   "accuracy": 1.0,
+   "diem_per_1k_items": 0.0,
+   "score": 1.0
+  }
+ }
+}

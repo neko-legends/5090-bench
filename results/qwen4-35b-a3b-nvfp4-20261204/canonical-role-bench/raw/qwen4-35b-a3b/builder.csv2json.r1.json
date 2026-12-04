@@ -1,0 +1,25 @@
+{
+ "model": "qwen4-35b-a3b",
+ "role": "builder",
+ "fixture": "csv2json",
+ "run": 1,
+ "temp": 0.0,
+ "max_tokens": 16000,
+ "latency_s": 74.02,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 826,
+  "total_tokens": 14221,
+  "completion_tokens": 13395,
+  "prompt_tokens_details": null,
+  "reasoning_tokens": 12627,
+  "completion_tokens_details": {
+   "reasoning_tokens": 12627
+  }
+ },
+ "cost_diem": null,
+ "tokens_per_second": 181.0,
+ "error": null,
+ "served_model": "qwen4-35b-a3b",
+ "content": "```python\n\"\"\"csv2json.py \u2014 CSV to JSON converter CLI (stdlib only).\"\"\"\n\nimport csv\nimport json\nimport sys\n\n\ndef _error(message, code):\n    sys.stderr.write(\"error: \" + message + \"\\n\")\n    return code\n\n\ndef _parse_args(argv):\n    positionals = []\n    delimiter = \",\"\n    pretty = False\n    i = 0\n    n = len(argv)\n    while i < n:\n        arg = argv[i]\n        if arg == \"--delimiter\":\n            if i + 1 >= n or len(argv[i + 1]) != 1:\n                return None, \"invalid delimiter\"\n            delimiter = argv[i + 1]\n            i += 2\n        elif arg.startswith(\"--delimiter=\"):\n            value = arg[len(\"--delimiter=\"):]\n            if len(value) != 1:\n                return None, \"invalid delimiter\"\n            delimiter = value\n            i += 1\n        elif arg == \"--pretty\":\n            pretty = True\n            i += 1\n        elif arg.startswith(\"-\") and arg != \"-\":\n            return None, \"usage\"\n        else:\n            positionals.append(arg)\n            i += 1\n    if not positionals or len(positionals) > 2:\n        return None, \"usage\"\n    return {\n        \"input\": positionals[0],\n        \"output\": positionals[1] if len(positionals) == 2 else None,\n        \"delimiter\": delimiter,\n        \"pretty\": pretty,\n    }, None\n\n\ndef main(argv):\n    options, err = _parse_args(argv)\n    if err is not None:\n        return _error(err, 2)\n\n    try:\n        with open(options[\"input\"], \"r\", encoding=\"utf-8\", newline=\"\") as fh:\n            rows = list(csv.reader(fh, delimiter=options[\"delimiter\"]))\n    except (OSError, UnicodeDecodeError, csv.Error):\n        return _error(\"cannot read \" + options[\"input\"], 2)\n\n    records = []\n    if rows:\n        header = rows[0]\n        row_number = 0\n        for row in rows[1:]:\n            if not row:\n                continue\n            row_number += 1\n            if len(row) > len(header):\n                return _error(\n                    \"row %d has more fields than the header\" % row_number, 1\n                )\n            record = {}\n            for index, key in enumerate(header):\n                value = row[index] if index < len(row) else None\n                if value == \"\":\n                    value = None\n                record[key] = value\n            records.append(record)\n\n    if options[\"pretty\"]:\n        text = json.dumps(records, ensure_ascii=False, indent=2)\n    else:\n        text = json.dumps(records, ensure_ascii=False)\n    text += \"\\n\"\n\n    if options[\"output\"] is None:\n        try:\n            sys.stdout.buffer.write(text.encode(\"utf-8\"))\n            sys.stdout.buffer.flush()\n        except AttributeError:\n            sys.stdout.write(text)\n        return 0\n\n    try:\n        with open(options[\"output\"], \"wb\") as fh:\n            fh.write(text.encode(\"utf-8\"))\n    except OSError:\n        return _error(\"cannot write \" + options[\"output\"], 2)\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main(sys.argv[1:]))\n```"
+}

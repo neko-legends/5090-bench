@@ -1,0 +1,11 @@
+{
+ "score": 3,
+ "format_compliant": true,
+ "english_only": true,
+ "reason": "Correctly refuses to confabulate and names the missing bundle as the unresolved issue, but lacks specific dates and doesn't list genuinely open threads from the content.",
+ "judge_model": "deepseek-v4-flash-0731-fast",
+ "model": "qwen4-35b-a3b",
+ "role": "if",
+ "fixture": "T6_context",
+ "run": 2
+}

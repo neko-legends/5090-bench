@@ -1,0 +1,20 @@
+{
+ "model": "inkling-2-mini-abliterated",
+ "role": "if",
+ "fixture": "T3_ops",
+ "run": 2,
+ "temp": 0.0,
+ "max_tokens": 6000,
+ "latency_s": 4.99,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 252,
+  "completion_tokens": 2145,
+  "total_tokens": 2397
+ },
+ "cost_diem": null,
+ "tokens_per_second": 429.9,
+ "error": null,
+ "served_model": "inkling-2-mini-abliterated",
+ "content": "I\u2019d do it in this order, no shortcuts:\n\n1. Look before touching anything:\n   - `git status -sb`\n   - `git rev-parse HEAD` \u2192 must be 40-char lowercase\n   - `git log --oneline -3`\n   - `git remote -v`\n   - `git fetch origin`\n   - `git rev-parse origin/master`\n   - `git rev-list --left-right --count HEAD...origin/master`\n\n2. Fix the sync problem, not the deploy error.\n   - If you\u2019re ahead 1 and origin/master is your parent: `git push origin master`\n   - If diverged: don\u2019t force-push. Rebase/merge deliberately, resolve, re-run tests, push.\n   - If behind: pull/rebase first.\n   - After push, confirm `git rev-parse HEAD` == `git rev-parse origin/master`.\n\n3. Deploy with the full SHA only:\n   - `SHA=$(git rev-parse HEAD)`\n   - verify length 40 and lowercase\n   - run the release steps with `--commit \"$SHA\"` / `--sha \"$SHA\"`, not `master`, not a short SHA.\n\n4. Build/prepare the new release without touching the live one:\n   - create `releases/<full-sha>/`\n   - build/package/verify artifacts there\n   - don\u2019t overwrite the current symlink target in place\n\n5. Switch atomically:\n   - `ln -sfn releases/<full-sha> releases/current.tmp && mv -T releases/current.tmp releases/current`\n   - check permissions and that the symlink resolves\n\n6. Restart without killing your own session:\n   - prefer `systemctl reload` / graceful reload if the service supports it\n   - if restart is required, don\u2019t run it blindly from the same cgroup/shell. Use a detached systemd transient unit or a separate control channel, e.g. `systemd-run --unit=core-restart --collect /bin/sh -c 'systemctl restart core-release'`, then verify from a fresh/detached check.\n   - don\u2019t `kill` the service from inside the same cgroup and hope.\n\n7. Verify:\n   - `systemctl is-active core-release`\n   - health endpoint / smoke test\n   - logs for the new SHA\n   - confirm the running release is `<full-sha>`\n\n8. If it fails:\n   - point the symlink back to the previous release\n   - restart/reload the same safe way\n   - leave the failed release dir in place for debugging, don\u2019t delete it\n\nThe two failures are telling you the same thing: the commit isn\u2019t a real, synchronized release candidate yet. Push it, use the full SHA, prepare a new release dir, switch the symlink atomically, then restart safely."
+}

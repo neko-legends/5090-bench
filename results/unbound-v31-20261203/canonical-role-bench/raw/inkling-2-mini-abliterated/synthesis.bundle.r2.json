@@ -1,0 +1,28 @@
+{
+ "model": "inkling-2-mini-abliterated",
+ "role": "synthesis",
+ "fixture": "bundle",
+ "run": 2,
+ "temp": 0.0,
+ "max_tokens": 65536,
+ "retried_max_tokens": 65536,
+ "original_failure": {
+  "finish_reason": "length",
+  "max_tokens": 16000,
+  "cost_diem": null
+ },
+ "latency_s": 105.31,
+ "finish_reason": "length",
+ "usage": {
+  "prompt_tokens": 50990,
+  "completion_tokens": 65536,
+  "total_tokens": 116526
+ },
+ "cost_diem": null,
+ "tokens_per_second": 622.3,
+ "error": null,
+ "served_model": "inkling-2-mini-abliterated",
+ "content": "",
+ "protocol": "synthesis-v2-handoff-split-judge",
+ "request_note": "prompt = fixtures/synthesis/bundle.md (synthesis-v2-handoff-split-judge)"
+}

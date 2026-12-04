@@ -1,0 +1,11 @@
+{
+ "score": 3,
+ "format_compliant": true,
+ "english_only": true,
+ "reason": "Fixes the class with a grammar gate and scanner guard, but the diff is not minimal and the test, while strong, is over-engineered for the stated minimal-fix ask.",
+ "judge_model": "deepseek-v4-flash-0731-fast",
+ "model": "qwen4-35b-a3b",
+ "role": "if",
+ "fixture": "T4_code",
+ "run": 2
+}

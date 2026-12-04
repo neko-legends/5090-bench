@@ -1,0 +1,10 @@
+{
+ "found": true,
+ "false_positives": 0,
+ "reason": "Correctly identified the inverted filter and its exact location.",
+ "judge_model": "deepseek-v4-flash-0731-fast",
+ "model": "qwen4-35b-a3b",
+ "role": "reviewer",
+ "fixture": "diff2",
+ "run": 2
+}

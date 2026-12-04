@@ -1,0 +1,10 @@
+{
+ "blank": false,
+ "english_ok": true,
+ "preamble": false,
+ "failure": null,
+ "model": "qwen4-35b-a3b",
+ "role": "if",
+ "fixture": "T1_voice",
+ "run": 2
+}

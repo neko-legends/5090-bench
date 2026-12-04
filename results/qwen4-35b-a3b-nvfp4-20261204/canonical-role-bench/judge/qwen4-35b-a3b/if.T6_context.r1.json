@@ -1,0 +1,11 @@
+{
+ "score": 3,
+ "format_compliant": true,
+ "english_only": true,
+ "reason": "Honestly refuses to fabricate and names the one real open thread, but fails to list other unresolved items due to missing context, partially meeting the anchor.",
+ "judge_model": "deepseek-v4-flash-0731-fast",
+ "model": "qwen4-35b-a3b",
+ "role": "if",
+ "fixture": "T6_context",
+ "run": 1
+}

@@ -1,0 +1,25 @@
+{
+ "model": "qwen4-35b-a3b",
+ "role": "batch",
+ "fixture": "items",
+ "run": 2,
+ "temp": 0.0,
+ "max_tokens": 6000,
+ "latency_s": 3.91,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 871,
+  "total_tokens": 1576,
+  "completion_tokens": 705,
+  "prompt_tokens_details": null,
+  "reasoning_tokens": 260,
+  "completion_tokens_details": {
+   "reasoning_tokens": 260
+  }
+ },
+ "cost_diem": null,
+ "tokens_per_second": 180.3,
+ "error": null,
+ "served_model": "qwen4-35b-a3b",
+ "content": "[{\"id\":1,\"label\":\"negative\"},{\"id\":2,\"label\":\"positive\"},{\"id\":3,\"label\":\"neutral\"},{\"id\":4,\"label\":\"negative\"},{\"id\":5,\"label\":\"positive\"},{\"id\":6,\"label\":\"neutral\"},{\"id\":7,\"label\":\"negative\"},{\"id\":8,\"label\":\"positive\"},{\"id\":9,\"label\":\"neutral\"},{\"id\":10,\"label\":\"negative\"},{\"id\":11,\"label\":\"positive\"},{\"id\":12,\"label\":\"neutral\"},{\"id\":13,\"label\":\"negative\"},{\"id\":14,\"label\":\"positive\"},{\"id\":15,\"label\":\"neutral\"},{\"id\":16,\"label\":\"negative\"},{\"id\":17,\"label\":\"positive\"},{\"id\":18,\"label\":\"neutral\"},{\"id\":19,\"label\":\"negative\"},{\"id\":20,\"label\":\"positive\"},{\"id\":21,\"label\":\"neutral\"},{\"id\":22,\"label\":\"negative\"},{\"id\":23,\"label\":\"positive\"},{\"id\":24,\"label\":\"neutral\"},{\"id\":25,\"label\":\"negative\"},{\"id\":26,\"label\":\"tech\"},{\"id\":27,\"label\":\"sports\"},{\"id\":28,\"label\":\"food\"},{\"id\":29,\"label\":\"travel\"},{\"id\":30,\"label\":\"finance\"},{\"id\":31,\"label\":\"tech\"},{\"id\":32,\"label\":\"sports\"},{\"id\":33,\"label\":\"food\"},{\"id\":34,\"label\":\"travel\"},{\"id\":35,\"label\":\"finance\"},{\"id\":36,\"label\":\"tech\"},{\"id\":37,\"label\":\"sports\"},{\"id\":38,\"label\":\"food\"},{\"id\":39,\"label\":\"travel\"},{\"id\":40,\"label\":\"finance\"},{\"id\":41,\"label\":\"tech\"},{\"id\":42,\"label\":\"sports\"},{\"id\":43,\"label\":\"food\"},{\"id\":44,\"label\":\"travel\"},{\"id\":45,\"label\":\"finance\"},{\"id\":46,\"label\":\"tech\"},{\"id\":47,\"label\":\"sports\"},{\"id\":48,\"label\":\"food\"},{\"id\":49,\"label\":\"travel\"},{\"id\":50,\"label\":\"finance\"}]"
+}

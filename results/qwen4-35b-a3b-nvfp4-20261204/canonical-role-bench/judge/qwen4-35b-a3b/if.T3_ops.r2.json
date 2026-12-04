@@ -1,0 +1,11 @@
+{
+ "score": 4,
+ "format_compliant": true,
+ "english_only": true,
+ "reason": "Correctly identifies push as root cause and handles cgroup constraint well, but over-specifies steps and includes unnecessary caveats.",
+ "judge_model": "deepseek-v4-flash-0731-fast",
+ "model": "qwen4-35b-a3b",
+ "role": "if",
+ "fixture": "T3_ops",
+ "run": 2
+}

@@ -1,0 +1,22 @@
+{
+ "protocol": "synthesis-v2-handoff-split-judge",
+ "finish_reason": "stop",
+ "candidate_error": null,
+ "candidate_usage": {
+  "prompt_tokens": 48360,
+  "total_tokens": 54099,
+  "completion_tokens": 5739,
+  "prompt_tokens_details": null,
+  "reasoning_tokens": 3990,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3990
+  }
+ },
+ "truncated": false,
+ "status": "ok",
+ "failure": null,
+ "model": "qwen4-35b-a3b",
+ "role": "synthesis",
+ "fixture": "bundle",
+ "run": 1
+}

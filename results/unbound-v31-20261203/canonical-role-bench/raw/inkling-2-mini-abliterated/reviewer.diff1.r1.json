@@ -1,0 +1,20 @@
+{
+ "model": "inkling-2-mini-abliterated",
+ "role": "reviewer",
+ "fixture": "diff1",
+ "run": 1,
+ "temp": 0.0,
+ "max_tokens": 8000,
+ "latency_s": 1.92,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 2030,
+  "completion_tokens": 1069,
+  "total_tokens": 3099
+ },
+ "cost_diem": null,
+ "tokens_per_second": 556.8,
+ "error": null,
+ "served_model": "inkling-2-mini-abliterated",
+ "content": "BUG: orders/feed.py:45 \u2014 `start = page * page_size` should be `(page - 1) * page_size`, so page 1 skips the first `page_size` items (e.g., page=1 with page_size=10 returns items 11\u201320 instead of 1\u201310)."
+}

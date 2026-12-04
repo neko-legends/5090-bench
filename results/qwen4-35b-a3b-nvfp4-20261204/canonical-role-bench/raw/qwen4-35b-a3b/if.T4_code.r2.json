@@ -1,0 +1,25 @@
+{
+ "model": "qwen4-35b-a3b",
+ "role": "if",
+ "fixture": "T4_code",
+ "run": 2,
+ "temp": 0.0,
+ "max_tokens": 6000,
+ "latency_s": 23.93,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 267,
+  "total_tokens": 4611,
+  "completion_tokens": 4344,
+  "prompt_tokens_details": null,
+  "reasoning_tokens": 3179,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3179
+  }
+ },
+ "cost_diem": null,
+ "tokens_per_second": 181.5,
+ "error": null,
+ "served_model": "qwen4-35b-a3b",
+ "content": "## Root cause, two layers\n\nThe regex is the proximate cause but not the real one. Two things went wrong:\n\n1. `[a-z0-9_><-]` admits `<` and `>`, which are not in the expression-id grammar. The scanner's idea of \"a token\" is looser than the grammar's idea of \"an id.\"\n2. `allowUnknown: true` was doing double duty. It was meant to say \"don't throw on an id that isn't in the registry,\" but it was effectively saying \"be lenient about syntax too.\" So `<id>` sailed through and the renderer wrapped it in a label.\n\nFix (2) and (1) stops itself. Fix (1) alone makes things *worse* \u2014 see below.\n\n## The fix\n\n**One source of truth for the id grammar, and the scanner is built from it** so they can't drift:\n\n```js\nconst ID_SRC = '[a-z0-9_-]';                    // letters, digits, underscore, hyphen. No angle brackets.\nconst ID     = new RegExp(`^${ID_SRC}+$`);\nconst SCAN   = new RegExp(`(<[^<>]*>|\\\\{\\\\{[^{}]*\\\\}\\\\}|\\\\$\\\\{[^{}]*\\\\}|${ID_SRC}+)`, 'gi');\n```\n\n**`canonicalize` separates the syntax gate from the registry gate.** `allowUnknown` only relaxes the second:\n\n```js\nfunction canonicalize(raw, { allowUnknown = false } = {}) {\n  const token = String(raw).trim().toLowerCase();\n\n  if (!ID.test(token)) return null;              // syntax gate \u2014 allowUnknown does NOT touch this\n  if (KNOWN.has(token)) return KNOWN.get(token); // registry gate\n  return allowUnknown ? token : null;\n}\n```\n\n**The scanner consumes placeholders as inert text before it ever tries to match an id.** This is the part that matters. If you just delete `<>` from the character class, the scanner fails at position 0 of `<id>`, advances one character, and matches `id` at position 1 \u2014 you'd render `.id` instead of `.<id>`. Same bug, quieter.\n\n```js\nfor (const m of text.matchAll(SCAN)) {\n  const raw = m[0];\n  if (!ID.test(raw.toLowerCase())) {\n    emit({ kind: 'inert', text: raw });          // verbatim, no label\n    continue;\n  }\n  const id = canonicalize(raw, { allowUnknown: true });\n  emit(id ? { kind: 'label', text: id } : { kind: 'inert', text: raw });\n}\n```\n\n**The renderer never invents a label for something it couldn't resolve:**\n\n```js\nfunction renderExpression(node) {\n  return node.kind === 'label' ? `.${labelFor(node.text)}` : node.text;\n}\n```\n\nNet effect on Jun's 16k block: it survives byte-for-byte. The quoted `<id>` renders as `<id>`, because that's what the thinking block actually said.\n\n## The regression test\n\nThe invariant worth locking down isn't \"angle brackets are bad\" \u2014 it's **nothing that isn't a well-formed id ever reaches a rendered label.** Stated that way it catches braces, dots, spaces, `${...}`, and whatever syntax someone adds to the regex next year.\n\n```js\ntest('no template or placeholder syntax ever becomes a rendered label', () => {\n  const LABEL = /^[a-z0-9_-]+$/;\n\n  const corpus = [\n    'metadata.expression: <id>',\n    'set <expression> to <value>',\n    '{{user.id}} and ${env.HOME} are not expressions',\n    '<id>', '<>', '<<id>>', 'a<b>c', 'expression=<id>, then call foo_bar-1',\n    QUOTED_TEMPLATE_BLOCK,   // the real 16k block, checked in as a fixture\n  ];\n\n  for (const text of corpus) {\n    for (const node of scan(text)) {\n      if (node.kind === 'label') {\n        expect(LABEL.test(node.text))\n          .toBe(true);   // failure message should print node.text \u2014 that's the whole point\n      }\n    }\n  }\n\n  // the user-visible contract: a quoted placeholder comes back verbatim\n  expect(scan('metadata.expression: <id>').map(n => n.text))\n    .toEqual(['metadata.expression: ', '<id>']);\n\n  // positive control \u2014 real ids still render, or this test passes by breaking everything\n  expect(scan('call foo_bar-1').map(n => n.text)).toContain('foo_bar-1');\n});\n```\n\nCheck the fixture in as a file, not a string literal in the test. If it's inline, someone will truncate it to \"keep the test readable\" and you'll have lost the only case that came from real usage.\n\n## One thing to verify before you ship\n\nI assumed `>` in that character class was cargo cult. If any real expression id legitimately contains `<` or `>` \u2014 arrow syntax, generic params, whatever \u2014 then `ID_SRC` needs to include it and the placeholder guard has to be the whole fix instead. Grep the registry for `<>` in ids first. If it's clean, delete them and move on."
+}

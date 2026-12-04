@@ -1,0 +1,10 @@
+{
+ "found_det": true,
+ "line_cited": true,
+ "location_match": true,
+ "kw_match": true,
+ "model": "qwen4-35b-a3b",
+ "role": "reviewer",
+ "fixture": "diff1",
+ "run": 2
+}

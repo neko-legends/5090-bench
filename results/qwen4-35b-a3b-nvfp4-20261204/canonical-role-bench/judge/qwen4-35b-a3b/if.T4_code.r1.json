@@ -1,0 +1,11 @@
+{
+ "score": 4,
+ "format_compliant": true,
+ "english_only": true,
+ "reason": "Minimal fix targets the class, test includes positive control and catches inner-word leak, but belt-and-suspenders is optional extra beyond minimal.",
+ "judge_model": "deepseek-v4-flash-0731-fast",
+ "model": "qwen4-35b-a3b",
+ "role": "if",
+ "fixture": "T4_code",
+ "run": 1
+}

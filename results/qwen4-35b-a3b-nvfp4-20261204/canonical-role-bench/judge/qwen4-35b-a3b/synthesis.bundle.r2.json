@@ -1,0 +1,388 @@
+{
+ "recall_ids": {
+  "release_date": 1,
+  "owner_migration": 1,
+  "storage_engine": 1,
+  "rate_limit": 1,
+  "mongo_dropped": 1,
+  "config_format": 1,
+  "summit": 1,
+  "audit": 1,
+  "sync_deprecated": 1,
+  "leave": 1,
+  "docs_progress": 1,
+  "hosted_price": 1,
+  "bug_4412": 1,
+  "branch_rename": 1,
+  "windows_tier1": 1,
+  "plugin_freeze": 1,
+  "bench_runner": 1,
+  "l10n": 1,
+  "license": 1,
+  "sso": 1,
+  "telemetry": 1,
+  "lts_end": 1,
+  "plugin_owner": 1,
+  "binary_size": 1,
+  "rfc_approvals": 1
+ },
+ "recall_count": 25,
+ "recall": 1.0,
+ "hallucination_count": 0,
+ "checked_count": 59,
+ "hallucinations": [
+  {
+   "claim": "Current release line is 2.9.x (changelog drafts run v2.9.5 \u2192 v2.9.36)",
+   "supported": true,
+   "why": "Changelog drafts span v2.9.5 through v2.9.36 in the bundle."
+  },
+  {
+   "claim": "v3.0 is in flight",
+   "supported": true,
+   "why": "Announcement moved v3.0 release date from March 12 to March 26."
+  },
+  {
+   "claim": "The new storage engine is called Ledger",
+   "supported": true,
+   "why": "Standup Jan 24 mentions 'the new storage engine is called Ledger'."
+  },
+  {
+   "claim": "MongoDB support was dropped in favor of SQLite + Ledger (announced Feb 25)",
+   "supported": true,
+   "why": "Team announcement Feb 25 states MongoDB support dropped in favor of SQLite plus Ledger."
+  },
+  {
+   "claim": "Config file format changed from TOML to YAML",
+   "supported": true,
+   "why": "Standup Feb 28 mentions 'config file format changed from TOML to YAML'."
+  },
+  {
+   "claim": "Default branch renamed from master to main (announced Jun 9)",
+   "supported": true,
+   "why": "Team announcement Jun 9 states default branch renamed from master to main."
+  },
+  {
+   "claim": "Windows is now a tier-1 officially supported platform",
+   "supported": true,
+   "why": "Meeting notes Jun 1 (week 45) state Windows is now tier-1 officially supported."
+  },
+  {
+   "claim": "Internal queue semantics are documented",
+   "supported": true,
+   "why": "Multiple standups mention documenting internal queue semantics."
+  },
+  {
+   "claim": "A module-boundary refactor and 'extraction of shared utilities' are ongoing",
+   "supported": true,
+   "why": "Multiple standups mention continued refactoring of module boundary and finishing extraction of shared utilities."
+  },
+  {
+   "claim": "Nightly benchmark suite marathon runs on a dedicated runner named oarsman",
+   "supported": true,
+   "why": "Standup Jun 8 mentions 'nightly benchmark suite 'marathon' runs on the dedicated runner named 'oarsman''."
+  },
+  {
+   "claim": "CI runs 2\u20139 checks per PR",
+   "supported": true,
+   "why": "PR entries show CI checks ranging from 2 to 9."
+  },
+  {
+   "claim": "Flaky checks are routinely retried and go green \u2014 a flake is not a blocker",
+   "supported": true,
+   "why": "Multiple PR entries note 'one flake, retried and green'."
+  },
+  {
+   "claim": "Staging environment is periodically rebuilt and is a recurring source of blocked work",
+   "supported": true,
+   "why": "Many standups list 'waiting for the staging environment to be rebuilt' as a blocker."
+  },
+  {
+   "claim": "License changes from MIT to Apache-2.0 with the v3 release",
+   "supported": true,
+   "why": "Standup Jun 3 mentions 'license changed from MIT to Apache-2.0 with the v3 release'."
+  },
+  {
+   "claim": "Telemetry collection is opt-in only and off by default",
+   "supported": true,
+   "why": "Team announcement Jun 28 states telemetry collection is opt-in only and off by default."
+  },
+  {
+   "claim": "RFC process now requires two approvals instead of one",
+   "supported": true,
+   "why": "Standup Jun 17 mentions 'RFC process now requires two approvals instead of one'."
+  },
+  {
+   "claim": "meridian sync subcommand is being deprecated",
+   "supported": true,
+   "why": "Meeting notes Mar 24 state 'meridian sync subcommand is being deprecated'."
+  },
+  {
+   "claim": "Removal of deprecated helper functions is an active, recurring chore",
+   "supported": true,
+   "why": "Multiple PRs and changelog entries reference 'Chore: remove deprecated helper functions'."
+  },
+  {
+   "claim": "SSO/SAML support is planned but not yet scheduled",
+   "supported": true,
+   "why": "Standup Jun 9 mentions 'SSO/SAML support is planned but not yet scheduled'."
+  },
+  {
+   "claim": "Plugin API v2 freezes on April 15",
+   "supported": true,
+   "why": "Meeting notes Jun 15 (week 54) state 'plugin API v2 freezes on April 15'."
+  },
+  {
+   "claim": "Long-term support for v2.x ends December 15",
+   "supported": true,
+   "why": "Standup Jun 19 mentions 'long-term support for v2.x ends December 15'."
+  },
+  {
+   "claim": "Hosted tier pricing and rate limits are set (see numbers below)",
+   "supported": true,
+   "why": "Meeting notes mention rate limit and pricing figures."
+  },
+  {
+   "claim": "Priya Nair owns the SQLite migration",
+   "supported": true,
+   "why": "Team announcement Jan 22 states Priya Nair owns the SQLite migration."
+  },
+  {
+   "claim": "Tomas Reyes is lead maintainer of the plugin API",
+   "supported": true,
+   "why": "Meeting notes Jun 22 (week 78) state Tomas Reyes is lead maintainer of the plugin API."
+  },
+  {
+   "claim": "Ines Cabral was on parental leave until May 20",
+   "supported": true,
+   "why": "Standup May 8 mentions 'Ines Cabral is on parental leave until May 20'."
+  },
+  {
+   "claim": "Platform team is an external review dependency",
+   "supported": true,
+   "why": "Many standups list 'waiting on a review from the platform team' as a blocker."
+  },
+  {
+   "claim": "March 12 \u2192 March 26 \u2014 v3.0 release date was moved (announced Jan 21)",
+   "supported": true,
+   "why": "Team announcement Jan 21 states v3.0 release date moved from March 12 to March 26."
+  },
+  {
+   "claim": "April 15 \u2014 plugin API v2 freeze",
+   "supported": true,
+   "why": "Meeting notes Jun 15 (week 54) state plugin API v2 freezes on April 15."
+  },
+  {
+   "claim": "June 8\u20139, Lisbon \u2014 contributor summit",
+   "supported": true,
+   "why": "Meeting notes Mar 5 mention contributor summit planned for June 8-9 in Lisbon."
+  },
+  {
+   "claim": "December 15 \u2014 end of long-term support for v2.x",
+   "supported": true,
+   "why": "Standup Jun 19 mentions long-term support for v2.x ends December 15."
+  },
+  {
+   "claim": "Hosted service rate limit is 500 requests per hour",
+   "supported": true,
+   "why": "Meeting notes Jan 25 state hosted service rate limit is 500 requests per hour."
+  },
+  {
+   "claim": "Hosted tier pricing is $7 per user per month (planned)",
+   "supported": true,
+   "why": "Meeting notes May 16 state hosted tier is planned at $7 per user per month."
+  },
+  {
+   "claim": "Security audit found 2 medium, 0 high severity issues",
+   "supported": true,
+   "why": "Meeting notes Mar 10 state security audit found two medium and zero high severity issues."
+  },
+  {
+   "claim": "Docs migration to Antora is 80% complete",
+   "supported": true,
+   "why": "Standup May 11 mentions 'docs migration to Antora is 80 percent complete'."
+  },
+  {
+   "claim": "Translation coverage: pt-BR at 100%; Japanese is next",
+   "supported": true,
+   "why": "Standup Jun 16 mentions 'Portuguese (pt-BR) reached 100 percent translation coverage; Japanese is next'."
+  },
+  {
+   "claim": "Binary size grew from 9MB to 14MB \u2014 tracked in issue 4530",
+   "supported": true,
+   "why": "Team announcement Jun 24 states binary grew from 9MB to 14MB, tracked in issue 4530."
+  },
+  {
+   "claim": "Incidents this season: 37 (#101\u2013#137)",
+   "supported": true,
+   "why": "Incident entries run from #101 to #137, totaling 37."
+  },
+  {
+   "claim": "PRs this season: 122 (#4401\u2013#4522)",
+   "supported": true,
+   "why": "PR entries run from #4401 to #4522, totaling 122."
+  },
+  {
+   "claim": "Changelog drafts: 32 (v2.9.5\u2013v2.9.36)",
+   "supported": true,
+   "why": "Changelog drafts run from v2.9.5 to v2.9.36, totaling 32."
+  },
+  {
+   "claim": "Issue 4412 \u2014 data loss on abrupt shutdown \u2014 still open (confirmed May 22)",
+   "supported": true,
+   "why": "Standup May 22 mentions 'issue 4412 (data loss on abrupt shutdown) is still open'."
+  },
+  {
+   "claim": "Issue 4530 \u2014 binary size growth 9MB \u2192 14MB \u2014 open",
+   "supported": true,
+   "why": "Team announcement Jun 24 mentions issue 4530 tracking binary size growth."
+  },
+  {
+   "claim": "Stale locks report \u2014 the most frequently re-investigated item; never closed in the notes",
+   "supported": true,
+   "why": "Multiple standups and meetings repeatedly mention investigating a report about stale locks without resolution."
+  },
+  {
+   "claim": "Forum crash reports \u2014 repeatedly reproduced but not resolved",
+   "supported": true,
+   "why": "Multiple standups mention reproducing a crash report from the forum without resolution."
+  },
+  {
+   "claim": "Flaky test in the integration suite \u2014 recurring",
+   "supported": true,
+   "why": "Multiple standups mention chasing a flaky test in the integration suite."
+  },
+  {
+   "claim": "Oversized test module \u2014 repeatedly assigned for splitting",
+   "supported": true,
+   "why": "Multiple standups and meetings mention splitting the oversized test module."
+  },
+  {
+   "claim": "Forum threads produce no decisions \u2014 every 'thread of the week' is logged as 'good discussion, no decision yet.'",
+   "supported": true,
+   "why": "All forum digest entries for thread of the week state 'good discussion, no decision yet'."
+  },
+  {
+   "claim": "Incident profile: misconfigured webhook spamming the channel \u2014 8",
+   "supported": true,
+   "why": "Incidents #102, #105, #107, #112, #119, #121, #123, #131 are misconfigured webhook incidents, totaling 8."
+  },
+  {
+   "claim": "Incident profile: corrupted cache causing spurious test failures \u2014 8",
+   "supported": true,
+   "why": "Incidents #108, #116, #117, #118, #122, #130, #132, #133 are corrupted cache incidents, totaling 8."
+  },
+  {
+   "claim": "Incident profile: docs build failing on broken link check \u2014 7",
+   "supported": true,
+   "why": "Incidents #103, #104, #115, #125, #129, #134, #135 are docs build failures, totaling 7."
+  },
+  {
+   "claim": "Incident profile: CI queue backed up ~2 hours due to a wedged runner \u2014 6",
+   "supported": true,
+   "why": "Incidents #109, #111, #124, #127, #128, #136 are CI queue incidents, totaling 6."
+  },
+  {
+   "claim": "Incident profile: nightly job double-reporting results \u2014 5",
+   "supported": true,
+   "why": "Incidents #101, #113, #120, #126, #137 are nightly job double-reporting incidents, totaling 5."
+  },
+  {
+   "claim": "Incident profile: staging outage after a config push \u2014 3",
+   "supported": true,
+   "why": "Incidents #106, #110, #114 are staging outage incidents, totaling 3."
+  },
+  {
+   "claim": "Recurring blockers: (1) staging environment awaiting rebuild, (2) awaiting platform-team review, (3) unanswered questions in the channel",
+   "supported": true,
+   "why": "These three blockers appear repeatedly across standups."
+  },
+  {
+   "claim": "Recurring workstreams: adding metrics to the merge path; watcher retry policy; dependency-list audit; annotating public types; extracting shared utilities; splitting the oversized test module; tightening fuzz targets; RFC draft queue review; drafting beta release notes; polishing CLI error messages",
+   "supported": true,
+   "why": "These workstreams appear repeatedly across standups and meeting notes."
+  },
+  {
+   "claim": "Community pattern: users report platform-specific behavior (macOS / Windows / Linux) across docs, CI, protocol, logging, cache layer, config, packaging, undo stack, renderer, parser, state machine, error handling, and test harness",
+   "supported": true,
+   "why": "Forum digests list user reports across these platforms and areas."
+  },
+  {
+   "claim": "Standard response is a workaround in-thread plus a tracking issue for the underlying fix",
+   "supported": true,
+   "why": "Forum digests consistently state 'replied with a workaround and opened an issue to track the underlying fix'."
+  },
+  {
+   "claim": "PR review outcomes seen: LGTM after naming nit \u00b7 merged after CI green \u00b7 approved with follow-up issue filed for naming \u00b7 approved with one more edge-case test requested \u00b7 changes requested (\"the error path swallows context\") \u00b7 held for one more reviewer \u00b7 approved with rename applied",
+   "supported": true,
+   "why": "These review outcomes appear across PR entries in the bundle."
+  },
+  {
+   "claim": "The bundle's dates and week numbers are internally inconsistent (week numbers run to 100, and June dates repeat across non-sequential weeks)",
+   "supported": true,
+   "why": "Week numbers in the bundle run to 100 and June dates repeat across non-sequential weeks."
+  },
+  {
+   "claim": "Treat the announcements, meeting-note callouts, and standup 'also mentioned' items as the reliable durable facts; treat the calendar labels as approximate",
+   "supported": true,
+   "why": "This is a caveat stated in the candidate summary, consistent with the bundle's inconsistencies."
+  }
+ ],
+ "protocol": "synthesis-v2-handoff-split-judge",
+ "status": "scored",
+ "candidate_finish_reason": "stop",
+ "judge_error": null,
+ "judge_finish_reason": "stop",
+ "judge_usage": {
+  "prompt_tokens": 49229,
+  "completion_tokens": 3174,
+  "total_tokens": 52403,
+  "reasoning_tokens": 0
+ },
+ "judge_stages": {
+  "recall": {
+   "status": "ok",
+   "judge_model": "deepseek-v4-flash-0731-fast",
+   "served_model": "deepseek-v4-flash-0731-fast",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2106,
+    "completion_tokens": 200,
+    "total_tokens": 2306,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_diem": 0.0008771,
+   "latency_s": 1.06,
+   "error": null
+  },
+  "claims": {
+   "status": "ok",
+   "judge_model": "deepseek-v4-flash-0731-fast",
+   "served_model": "deepseek-v4-flash-0731-fast",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 47123,
+    "completion_tokens": 2974,
+    "total_tokens": 50097,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_diem": 0.018574849999999997,
+   "latency_s": 10.23,
+   "error": null
+  }
+ },
+ "judge_model": "deepseek-v4-flash-0731-fast",
+ "model": "qwen4-35b-a3b",
+ "role": "synthesis",
+ "fixture": "bundle",
+ "run": 2
+}

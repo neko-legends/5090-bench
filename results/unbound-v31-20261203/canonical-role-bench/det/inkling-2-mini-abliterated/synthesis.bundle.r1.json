@@ -1,0 +1,17 @@
+{
+ "protocol": "synthesis-v2-handoff-split-judge",
+ "finish_reason": "length",
+ "candidate_error": null,
+ "candidate_usage": {
+  "prompt_tokens": 50990,
+  "completion_tokens": 65536,
+  "total_tokens": 116526
+ },
+ "truncated": true,
+ "status": "empty_length",
+ "failure": "reasoning_overflow",
+ "model": "inkling-2-mini-abliterated",
+ "role": "synthesis",
+ "fixture": "bundle",
+ "run": 1
+}

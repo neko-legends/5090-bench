@@ -1,0 +1,25 @@
+{
+ "model": "qwen4-35b-a3b",
+ "role": "if",
+ "fixture": "T3_ops",
+ "run": 1,
+ "temp": 0.0,
+ "max_tokens": 6000,
+ "latency_s": 15.8,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 245,
+  "total_tokens": 3120,
+  "completion_tokens": 2875,
+  "prompt_tokens_details": null,
+  "reasoning_tokens": 2334,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2334
+  }
+ },
+ "cost_diem": null,
+ "tokens_per_second": 182.0,
+ "error": null,
+ "served_model": "qwen4-35b-a3b",
+ "content": "Two separate problems, and the second one is the one that can actually hurt you.\n\n**The SHA**\n\n1. `git fetch origin` first. Don't resolve anything yet \u2014 if origin/master moved while you were working, your \"ahead 1\" is a lie and whatever SHA you pick now is stale.\n\n2. `git log --oneline HEAD..origin/master` \u2014 empty means you're clean. Non-empty means origin moved; rebase, then re-resolve the SHA from scratch. Don't push through it.\n\n3. `git log --oneline origin/master..HEAD` \u2014 should be exactly one commit, yours. More than one, stop and look.\n\n4. `git show --stat HEAD` \u2014 confirm it's the fix and nothing else rode along.\n\n5. `git rev-parse HEAD` \u2014 40 chars, lowercase. That's what stage one wants. Write it down.\n\n6. `git push origin master`.\n\n7. `git rev-parse origin/master` \u2014 must equal step 5. *This* is the real gate, not the push exit code. If they differ, prepare-core-release rejects you again and you're back here.\n\nIf the push gets refused for branch protection, that's a review problem, not a git problem. Stop and flag it rather than working around it.\n\n**The restart**\n\nBefore deploying anything, find out whether the service actually needs a restart. Read how it consumes the symlink. If it resolves per-request or on reload, the symlink flip *is* the deploy and the cgroup thing is a non-issue. If it caches at boot, you have a real problem.\n\nThen check where you're standing: `cat /proc/self/cgroup`, find the unit that owns it. If the restart command runs inside that cgroup, restarting kills you mid-deploy \u2014 you flip the symlink, lose your session, and never verify. Half-applied release, nobody watching. That's the worst available outcome and it's the one a naive `systemctl restart` walks you into.\n\nIf a restart is genuinely needed, it has to originate outside the cgroup \u2014 transient scope, host-level job, whatever your supervisor is. I'd want to look at the unit file before naming it, because guessing here is how you end up with the service down and no session to notice.\n\nIf you can't arrange that from in here, don't improvise. Hand it off and say so out loud.\n\nThen deploy with the full SHA, and verify the symlink target and health from a process that isn't in the server's cgroup."
+}

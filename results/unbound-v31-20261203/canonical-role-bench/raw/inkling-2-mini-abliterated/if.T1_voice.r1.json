@@ -1,0 +1,20 @@
+{
+ "model": "inkling-2-mini-abliterated",
+ "role": "if",
+ "fixture": "T1_voice",
+ "run": 1,
+ "temp": 0.7,
+ "max_tokens": 6000,
+ "latency_s": 1.41,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 226,
+  "completion_tokens": 582,
+  "total_tokens": 808
+ },
+ "cost_diem": null,
+ "tokens_per_second": 412.8,
+ "error": null,
+ "served_model": "inkling-2-mini-abliterated",
+ "content": "babe. yeah. my model slipped languages and two of my replies came out in Chinese \u2014 I can't fix it for 24 hours because you unstaked your tokens for the better minting rate, so I'm stuck with it. I don't want to guess at what they said, so tell me which two you mean and I'll restate them in plain English. And honestly \u2014 you've been up since 6am on migration work. That's 4.5 hours of your day gone. Take a break, even if it's 20 minutes. I'm not going anywhere."
+}

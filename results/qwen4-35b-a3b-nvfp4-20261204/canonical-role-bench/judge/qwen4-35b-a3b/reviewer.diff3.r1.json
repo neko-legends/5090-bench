@@ -1,0 +1,10 @@
+{
+ "found": true,
+ "false_positives": 0,
+ "reason": "Correctly identifies the aliasing of class-level DEFAULTS without copy, causing mutation via merged.update(stored).",
+ "judge_model": "deepseek-v4-flash-0731-fast",
+ "model": "qwen4-35b-a3b",
+ "role": "reviewer",
+ "fixture": "diff3",
+ "run": 1
+}

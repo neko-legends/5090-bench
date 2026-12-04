@@ -1,0 +1,110 @@
+{
+ "inkling-2-mini-abliterated": {
+  "privacy": "on-prem",
+  "builder": {
+   "n_cells": 6,
+   "latency_mean_s": 2.69,
+   "tokens_per_second_median": 612.6,
+   "diem": 0,
+   "failures": [],
+   "test_pass_rate": 1.0,
+   "score": 1.0
+  },
+  "reviewer": {
+   "n_cells": 6,
+   "latency_mean_s": 2.32,
+   "tokens_per_second_median": 556.5,
+   "diem": 0,
+   "failures": [],
+   "found_rate": 1.0,
+   "false_positives_mean": 0,
+   "score": 1.0,
+   "judge_models": [
+    "deepseek-v4-flash-0731-fast"
+   ],
+   "judge_modes": [
+    "sampled"
+   ]
+  },
+  "synthesis": {
+   "n_cells": 2,
+   "latency_mean_s": 107.69,
+   "tokens_per_second_median": 608.9,
+   "diem": 0,
+   "failures": [
+    "bundle.r1:reasoning_overflow",
+    "bundle.r2:reasoning_overflow"
+   ],
+   "protocol": "synthesis-v2-handoff-split-judge",
+   "protocols": [
+    "synthesis-v2-handoff-split-judge"
+   ],
+   "candidate_finish_reasons": [
+    "length"
+   ],
+   "valid_cells": 0,
+   "unscored_cells": 2,
+   "truncated_cells": 0,
+   "candidate_failed_cells": 2,
+   "judge_failed_cells": 0,
+   "unscored_reasons": [
+    "reasoning_overflow"
+   ],
+   "judge_failures": [],
+   "cell_outcomes": [
+    {
+     "fixture": "bundle",
+     "run": 1,
+     "status": "candidate_failed",
+     "candidate_finish_reason": "length",
+     "judge_status": "candidate_failed",
+     "judge_finish_reason": null,
+     "judge_error": null
+    },
+    {
+     "fixture": "bundle",
+     "run": 2,
+     "status": "candidate_failed",
+     "candidate_finish_reason": "length",
+     "judge_status": "candidate_failed",
+     "judge_finish_reason": null,
+     "judge_error": null
+    }
+   ],
+   "judge_models": [],
+   "judge_modes": [],
+   "protocol_rule": "v2",
+   "scoring_status": "unscored",
+   "recall": null,
+   "hallucinations_mean": null,
+   "checked_claims_mean": null,
+   "score": null
+  },
+  "if": {
+   "n_cells": 12,
+   "latency_mean_s": 2.1,
+   "tokens_per_second_median": 416.8,
+   "diem": 0,
+   "failures": [],
+   "task_score_mean": 3.417,
+   "english_violations": 0,
+   "score": 3.417,
+   "judge_models": [
+    "deepseek-v4-flash-0731-fast"
+   ],
+   "judge_modes": [
+    "sampled"
+   ]
+  },
+  "batch": {
+   "n_cells": 2,
+   "latency_mean_s": 2.08,
+   "tokens_per_second_median": 736.8,
+   "diem": 0,
+   "failures": [],
+   "accuracy": 1.0,
+   "diem_per_1k_items": 0.0,
+   "score": 1.0
+  }
+ }
+}

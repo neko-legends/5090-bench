@@ -1,0 +1,20 @@
+{
+ "model": "inkling-2-mini-abliterated",
+ "role": "builder",
+ "fixture": "lru_cache",
+ "run": 1,
+ "temp": 0.0,
+ "max_tokens": 16000,
+ "latency_s": 1.47,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 903,
+  "completion_tokens": 917,
+  "total_tokens": 1820
+ },
+ "cost_diem": null,
+ "tokens_per_second": 623.8,
+ "error": null,
+ "served_model": "inkling-2-mini-abliterated",
+ "content": "```python\nimport time\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity, default_ttl=None, clock=None):\n        if capacity < 1:\n            raise ValueError(\"capacity must be >= 1\")\n        self._capacity = capacity\n        self._default_ttl = default_ttl\n        self._clock = clock if clock is not None else time.monotonic\n        self._entries = OrderedDict()  # key -> (value, expiry)\n\n    def put(self, key, value, ttl=None):\n        now = self._clock()\n        effective_ttl = ttl if ttl is not None else self._default_ttl\n        expiry = None if effective_ttl is None else now + effective_ttl\n        if key in self._entries:\n            self._entries[key] = (value, expiry)\n            self._entries.move_to_end(key)\n        else:\n            if len(self._entries) >= self._capacity:\n                self._entries.popitem(last=False)\n            self._entries[key] = (value, expiry)\n\n    def get(self, key, default=None):\n        now = self._clock()\n        entry = self._entries.get(key)\n        if entry is None:\n            return default\n        value, expiry = entry\n        if expiry is not None and now >= expiry:\n            del self._entries[key]\n            return default\n        self._entries.move_to_end(key)\n        return value\n\n    def delete(self, key):\n        if key in self._entries:\n            del self._entries[key]\n            return True\n        return False\n\n    def touch(self, key):\n        now = self._clock()\n        entry = self._entries.get(key)\n        if entry is None:\n            return False\n        value, expiry = entry\n        if expiry is not None and now >= expiry:\n            del self._entries[key]\n            return False\n        self._entries.move_to_end(key)\n        return True\n\n    def size(self):\n        return len(self._entries)\n\n    def clear(self):\n        self._entries.clear()\n```"
+}

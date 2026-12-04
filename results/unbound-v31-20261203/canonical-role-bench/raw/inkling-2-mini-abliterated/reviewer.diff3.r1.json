@@ -1,0 +1,20 @@
+{
+ "model": "inkling-2-mini-abliterated",
+ "role": "reviewer",
+ "fixture": "diff3",
+ "run": 1,
+ "temp": 0.0,
+ "max_tokens": 8000,
+ "latency_s": 3.34,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 1895,
+  "completion_tokens": 1763,
+  "total_tokens": 3658
+ },
+ "cost_diem": null,
+ "tokens_per_second": 527.8,
+ "error": null,
+ "served_model": "inkling-2-mini-abliterated",
+ "content": "BUG: services/config/registry.py:32 \u2014 when `defaults` is omitted, `defaults = self.DEFAULTS` aliases the shared class-level dict, and `merged.update(stored)` then mutates it in place, so stored values leak into the class DEFAULTS (and into `show_all` output) across all instances."
+}

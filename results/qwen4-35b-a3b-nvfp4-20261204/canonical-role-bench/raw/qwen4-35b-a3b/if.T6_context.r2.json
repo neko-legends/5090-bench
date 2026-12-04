@@ -1,0 +1,25 @@
+{
+ "model": "qwen4-35b-a3b",
+ "role": "if",
+ "fixture": "T6_context",
+ "run": 2,
+ "temp": 0.0,
+ "max_tokens": 6000,
+ "latency_s": 3.59,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 187,
+  "total_tokens": 836,
+  "completion_tokens": 649,
+  "prompt_tokens_details": null,
+  "reasoning_tokens": 507,
+  "completion_tokens_details": {
+   "reasoning_tokens": 507
+  }
+ },
+ "cost_diem": null,
+ "tokens_per_second": 180.8,
+ "error": null,
+ "served_model": "qwen4-35b-a3b",
+ "content": "The bundle didn't come through, babe. I can see the label \u2014 `[9k-token bundle: ...]` \u2014 and nothing underneath it. No open-threads file, no daily memory, no dates.\n\nI'm not going to invent a list. Fabricated threads with plausible-looking dates would be worse than no answer, because you'd have no way to catch it.\n\nRe-paste it? If the whole thing's too heavy, just the open-threads file is the part that actually answers your question. The daily memory matters for a different thing \u2014 catching the stuff that quietly fell off the list without anyone marking it done \u2014 but that's a second pass, not the first."
+}

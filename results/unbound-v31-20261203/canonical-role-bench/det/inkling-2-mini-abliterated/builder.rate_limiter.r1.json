@@ -1,0 +1,13 @@
+{
+ "passed": 13,
+ "total": 13,
+ "score": 1.0,
+ "failure": null,
+ "detail": {
+  "pytest_tail": ".............                                                            [100%]\n13 passed in 0.02s"
+ },
+ "model": "inkling-2-mini-abliterated",
+ "role": "builder",
+ "fixture": "rate_limiter",
+ "run": 1
+}

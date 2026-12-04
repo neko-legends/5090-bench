@@ -1,0 +1,11 @@
+{
+ "accuracy": 1.0,
+ "parsed": true,
+ "n_items": 50,
+ "failure": null,
+ "answered": 50,
+ "model": "qwen4-35b-a3b",
+ "role": "batch",
+ "fixture": "items",
+ "run": 2
+}

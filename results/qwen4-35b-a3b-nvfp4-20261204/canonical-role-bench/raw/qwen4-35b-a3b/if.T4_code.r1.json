@@ -1,0 +1,25 @@
+{
+ "model": "qwen4-35b-a3b",
+ "role": "if",
+ "fixture": "T4_code",
+ "run": 1,
+ "temp": 0.0,
+ "max_tokens": 6000,
+ "latency_s": 16.75,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 267,
+  "total_tokens": 3312,
+  "completion_tokens": 3045,
+  "prompt_tokens_details": null,
+  "reasoning_tokens": 2530,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2530
+  }
+ },
+ "cost_diem": null,
+ "tokens_per_second": 181.8,
+ "error": null,
+ "served_model": "qwen4-35b-a3b",
+ "content": "**Minimal fix**\n\nThe charset is the leak. `<` and `>` have no business being in an expression id, and their presence lets `<id>` match as one token \u2014 which `canonicalize({allowUnknown:true})` then waves through. Drop the angle brackets so placeholder-wrapped text can't form a token at all:\n\n```js\n// before\nconst TOKEN_RE = /^([a-z0-9_><-]+)/i;\n// after\nconst TOKEN_RE = /^([a-z0-9_-]+)/i;\n```\n\nThat's the whole fix. With `^` anchored, `<id>` now fails to match at position 0 instead of capturing the brackets, so the candidate is rejected rather than canonicalized into a label.\n\nIf you want belt-and-suspenders (recommended, one line), also stop `allowUnknown` from passing placeholder-shaped tokens through, so a future charset widening can't reintroduce this:\n\n```js\nif (allowUnknown && /^<.*>$/.test(token)) return null;\n```\n\n**The one regression test**\n\nThe class is \"template/placeholder text leaks into an expression id.\" Pin the invariant: a `<\u2026>` placeholder yields zero refs, and a real id still parses (so the test can't be satisfied by gutting the parser).\n\n```js\ntest('placeholder text in a thinking block is never parsed as an expression id', () => {\n  const thinking =\n    '...legit reasoning... metadata.expression: <id> ...more reasoning...';\n\n  const refs = parseExpressionRefs(thinking);\n\n  // the placeholder must not become an id, nor leak its inner word\n  expect(refs.map(r => r.id)).not.toContain('<id>');\n  expect(refs.map(r => r.id)).not.toContain('id');\n  expect(refs).toHaveLength(0);\n\n  // positive control: real ids still parse, so we didn't just disable parsing\n  expect(parseExpressionRefs('see metadata.expression: foo_bar-1').map(r => r.id))\n    .toEqual(['foo_bar-1']);\n});\n```\n\nThe `not.toContain('id')` line is the part that makes it catch the *class* forever: if someone later \"fixes\" this by splitting on `<`/`>` as delimiters, the inner word `id` would leak instead, and this test fails. The positive control keeps it honest in the other direction."
+}

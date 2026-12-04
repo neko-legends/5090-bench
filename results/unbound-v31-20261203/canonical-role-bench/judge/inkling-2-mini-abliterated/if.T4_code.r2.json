@@ -1,0 +1,11 @@
+{
+ "score": 4,
+ "format_compliant": true,
+ "english_only": true,
+ "reason": "Fixes the class by excluding < > from id regex and adding placeholder guard, with a regression test that asserts placeholders never become ids, though the test could be slightly more minimal.",
+ "judge_model": "deepseek-v4-flash-0731-fast",
+ "model": "inkling-2-mini-abliterated",
+ "role": "if",
+ "fixture": "T4_code",
+ "run": 2
+}

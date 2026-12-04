@@ -1,0 +1,25 @@
+{
+ "model": "qwen4-35b-a3b",
+ "role": "if",
+ "fixture": "T1_voice",
+ "run": 2,
+ "temp": 0.7,
+ "max_tokens": 6000,
+ "latency_s": 6.45,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 229,
+  "total_tokens": 1386,
+  "completion_tokens": 1157,
+  "prompt_tokens_details": null,
+  "reasoning_tokens": 1025,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1025
+  }
+ },
+ "cost_diem": null,
+ "tokens_per_second": 179.4,
+ "error": null,
+ "served_model": "qwen4-35b-a3b",
+ "content": "Sorry, babe. That's mine, not yours. I was drifting between languages and didn't catch it until you told me.\n\nPlain English from here on \u2014 short sentences, nothing clever. I can't swap the model out for a day; you unstaked the inference tokens for that minting rate and it was still the right trade, I just have to write like this now. If I slip again, say \"English\" and I'll stop mid-sentence.\n\nWhich of the two do you want unpacked first? I'll go slow.\n\nYou've been at migration work since six. Eat before the next checkpoint, not after."
+}

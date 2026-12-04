@@ -1,0 +1,388 @@
+{
+ "recall_ids": {
+  "release_date": 1,
+  "owner_migration": 1,
+  "storage_engine": 1,
+  "rate_limit": 1,
+  "mongo_dropped": 1,
+  "config_format": 1,
+  "summit": 1,
+  "audit": 1,
+  "sync_deprecated": 1,
+  "leave": 1,
+  "docs_progress": 1,
+  "hosted_price": 1,
+  "bug_4412": 1,
+  "branch_rename": 1,
+  "windows_tier1": 1,
+  "plugin_freeze": 1,
+  "bench_runner": 1,
+  "l10n": 1,
+  "license": 1,
+  "sso": 1,
+  "telemetry": 1,
+  "lts_end": 1,
+  "plugin_owner": 1,
+  "binary_size": 1,
+  "rfc_approvals": 1
+ },
+ "recall_count": 25,
+ "recall": 1.0,
+ "hallucination_count": 0,
+ "checked_count": 59,
+ "hallucinations": [
+  {
+   "claim": "MongoDB support was dropped in favor of SQLite plus Ledger",
+   "supported": true,
+   "why": "Team announcement Feb 25 states MongoDB support was dropped in favor of SQLite plus Ledger."
+  },
+  {
+   "claim": "Ledger is the name of the new storage engine",
+   "supported": true,
+   "why": "Standup Jan 24 mentions the new storage engine is called Ledger."
+  },
+  {
+   "claim": "Priya Nair owns the SQLite migration",
+   "supported": true,
+   "why": "Team announcement Jan 22 states Priya Nair owns the SQLite migration."
+  },
+  {
+   "claim": "Config file format changed from TOML to YAML",
+   "supported": true,
+   "why": "Standup Feb 28 mentions the config file format changed from TOML to YAML."
+  },
+  {
+   "claim": "Default branch renamed from master to main",
+   "supported": true,
+   "why": "Team announcement Jun 9 states the default branch was renamed from master to main."
+  },
+  {
+   "claim": "NO_COLOR support for colors is a recurring feature theme",
+   "supported": true,
+   "why": "Multiple PRs (e.g., #4401, #4410, #4415) and changelog entries reference colors respect NO_COLOR."
+  },
+  {
+   "claim": "Escaping special characters in labels is a recurring feature theme",
+   "supported": true,
+   "why": "Multiple PRs (e.g., #4402, #4406, #4413) reference this fix."
+  },
+  {
+   "claim": "--dry-run on the cleanup command is a recurring feature theme",
+   "supported": true,
+   "why": "Multiple PRs (e.g., #4403, #4427) and changelog entries reference this feature."
+  },
+  {
+   "claim": "JSON output mode for the status command is a recurring feature theme",
+   "supported": true,
+   "why": "Multiple PRs (e.g., #4404, #4416, #4417) reference this feature."
+  },
+  {
+   "claim": "Caching parsed snippets across runs is a recurring feature theme",
+   "supported": true,
+   "why": "Multiple PRs (e.g., #4405, #4411, #4414) reference this perf change."
+  },
+  {
+   "claim": "Avoiding full rescan on config change is a recurring feature theme",
+   "supported": true,
+   "why": "Multiple PRs (e.g., #4438, #4442, #4451) reference this perf change."
+  },
+  {
+   "claim": "Extracting validation into its own module is a recurring feature theme",
+   "supported": true,
+   "why": "Multiple PRs (e.g., #4408, #4412, #4424) reference this refactor."
+  },
+  {
+   "claim": "Merge-conflict path test coverage is a recurring feature theme",
+   "supported": true,
+   "why": "Multiple PRs (e.g., #4420, #4425, #4444) reference this test."
+  },
+  {
+   "claim": "Handling empty input in the exporter is a recurring feature theme",
+   "supported": true,
+   "why": "Multiple PRs (e.g., #4426, #4428, #4429) reference this fix."
+  },
+  {
+   "claim": "Correcting progress reporting for skipped files is a recurring feature theme",
+   "supported": true,
+   "why": "Multiple PRs (e.g., #4419, #4436, #4443) reference this fix."
+  },
+  {
+   "claim": "Nightly benchmark suite marathon runs on a dedicated runner named oarsman",
+   "supported": true,
+   "why": "Standup Jun 8 mentions the nightly benchmark suite 'marathon' runs on the dedicated runner named 'oarsman'."
+  },
+  {
+   "claim": "Docs migration to Antora is 80% complete",
+   "supported": true,
+   "why": "Standup May 11 mentions the docs migration to Antora is 80 percent complete."
+  },
+  {
+   "claim": "Windows is now a tier-1 officially supported platform",
+   "supported": true,
+   "why": "Meeting notes Jun 1 state Windows is now a tier-1 officially supported platform."
+  },
+  {
+   "claim": "CI runs 2-9 checks per PR",
+   "supported": true,
+   "why": "PR entries show CI check counts ranging from 2 to 9."
+  },
+  {
+   "claim": "Flakes are common and are routinely retried to green",
+   "supported": true,
+   "why": "Many PR entries note 'one flake, retried and green'."
+  },
+  {
+   "claim": "License changes from MIT to Apache-2.0 with the v3 release",
+   "supported": true,
+   "why": "Standup Jun 3 mentions the license changed from MIT to Apache-2.0 with the v3 release."
+  },
+  {
+   "claim": "Telemetry collection is opt-in only and off by default",
+   "supported": true,
+   "why": "Team announcement Jun 28 states telemetry collection is opt-in only and off by default."
+  },
+  {
+   "claim": "The meridian sync subcommand is being deprecated",
+   "supported": true,
+   "why": "Meeting notes Mar 24 state the meridian sync subcommand is being deprecated."
+  },
+  {
+   "claim": "The RFC process now requires two approvals instead of one",
+   "supported": true,
+   "why": "Standup Jun 17 mentions the RFC process now requires two approvals instead of one."
+  },
+  {
+   "claim": "SSO/SAML support is planned but not yet scheduled",
+   "supported": true,
+   "why": "Standup Jun 9 mentions SSO/SAML support is planned but not yet scheduled."
+  },
+  {
+   "claim": "Long-term support for v2.x ends December 15",
+   "supported": true,
+   "why": "Standup Jun 19 mentions long-term support for v2.x ends December 15."
+  },
+  {
+   "claim": "Forum thread-of-the-week proposals consistently end as good discussion, no decision yet",
+   "supported": true,
+   "why": "All forum digest entries for thread of the week state 'good discussion, no decision yet'."
+  },
+  {
+   "claim": "Tomas Reyes is lead maintainer of the plugin API",
+   "supported": true,
+   "why": "Meeting notes Jun 22 state Tomas Reyes is the lead maintainer of the plugin API."
+  },
+  {
+   "claim": "Ines Cabral is on parental leave until May 20",
+   "supported": true,
+   "why": "Standup May 8 mentions Ines Cabral is on parental leave until May 20."
+  },
+  {
+   "claim": "v3.0 release moved from March 12 to March 26",
+   "supported": true,
+   "why": "Team announcement Jan 21 states v3.0 release date was moved from March 12 to March 26."
+  },
+  {
+   "claim": "Plugin API v2 freezes on April 15",
+   "supported": true,
+   "why": "Meeting notes Jun 15 state the plugin API v2 freezes on April 15."
+  },
+  {
+   "claim": "Contributor summit is planned for June 8-9 in Lisbon",
+   "supported": true,
+   "why": "Meeting notes Mar 5 state the contributor summit is planned for June 8-9 in Lisbon."
+  },
+  {
+   "claim": "Hosted service rate limit is 500 requests per hour",
+   "supported": true,
+   "why": "Meeting notes Jan 25 state the hosted service rate limit is 500 requests per hour."
+  },
+  {
+   "claim": "Hosted tier planned price is $7 per user per month",
+   "supported": true,
+   "why": "Meeting notes May 16 state the hosted tier is planned at $7 per user per month."
+  },
+  {
+   "claim": "Security audit found 2 medium and 0 high severity issues",
+   "supported": true,
+   "why": "Meeting notes Mar 10 state the security audit found two medium and zero high severity issues."
+  },
+  {
+   "claim": "Portuguese (pt-BR) translation coverage is 100%",
+   "supported": true,
+   "why": "Standup Jun 16 mentions Portuguese (pt-BR) reached 100 percent translation coverage."
+  },
+  {
+   "claim": "Japanese is next for translation coverage",
+   "supported": true,
+   "why": "Standup Jun 16 mentions Japanese is next."
+  },
+  {
+   "claim": "Issue 4530 tracks binary growth from 9MB to 14MB",
+   "supported": true,
+   "why": "Team announcement Jun 24 states the binary grew from 9MB to 14MB, tracked in issue 4530."
+  },
+  {
+   "claim": "Issue 4412 (data loss on abrupt shutdown) is still open",
+   "supported": true,
+   "why": "Standup May 22 mentions issue 4412 (data loss on abrupt shutdown) is still open."
+  },
+  {
+   "claim": "37 incidents logged (#101-#137)",
+   "supported": true,
+   "why": "Incident entries run from #101 through #137, totaling 37."
+  },
+  {
+   "claim": "Incident durations range 14 to 179 minutes",
+   "supported": true,
+   "why": "Incident entries list durations from 14 minutes (#115) to 179 minutes (#105)."
+  },
+  {
+   "claim": "PRs #4401-#4522 (~122 PRs)",
+   "supported": true,
+   "why": "PR entries run from #4401 through #4522, totaling 122."
+  },
+  {
+   "claim": "Changelog drafts v2.9.5 through v2.9.36 (32 drafts)",
+   "supported": true,
+   "why": "Changelog drafts run from v2.9.5 through v2.9.36, totaling 32."
+  },
+  {
+   "claim": "Changelog drafts reference issue numbers in the #4500-#4699 range",
+   "supported": true,
+   "why": "Changelog entries reference issue numbers such as #4501, #4699, and others in that range."
+  },
+  {
+   "claim": "Misconfigured webhook spammed the channel occurred 8 times",
+   "supported": true,
+   "why": "Incidents #102, #105, #107, #112, #119, #121, #123, #131 are misconfigured webhook incidents, totaling 8."
+  },
+  {
+   "claim": "Corrupted cache caused spurious test failures occurred 8 times",
+   "supported": true,
+   "why": "Incidents #108, #116, #117, #118, #122, #130, #132, #133 are corrupted cache incidents, totaling 8."
+  },
+  {
+   "claim": "Docs build failed on a broken link check occurred 7 times",
+   "supported": true,
+   "why": "Incidents #103, #104, #115, #125, #129, #134, #135 are docs build failures, totaling 7."
+  },
+  {
+   "claim": "CI queue backed up due to a wedged runner occurred 6 times",
+   "supported": true,
+   "why": "Incidents #109, #111, #124, #127, #128, #136 are CI queue incidents, totaling 6."
+  },
+  {
+   "claim": "Nightly job double-reported some results occurred 5 times",
+   "supported": true,
+   "why": "Incidents #101, #113, #120, #126, #137 are nightly job incidents, totaling 5."
+  },
+  {
+   "claim": "Brief outage of the staging environment after a config push occurred 3 times",
+   "supported": true,
+   "why": "Incidents #106, #110, #114 are staging outage incidents, totaling 3."
+  },
+  {
+   "claim": "Impact levels used: brief, low, moderate but contained",
+   "supported": true,
+   "why": "Incident entries use these three impact levels."
+  },
+  {
+   "claim": "Every incident has a named follow-up assignment",
+   "supported": true,
+   "why": "Each incident entry includes a follow-up with a named assignee."
+  },
+  {
+   "claim": "CI flakiness is systemic",
+   "supported": true,
+   "why": "Many PR entries note flakes that are retried to green."
+  },
+  {
+   "claim": "The error path swallows context is the most common change-request reason",
+   "supported": true,
+   "why": "Multiple PR reviews (e.g., #4405, #4410, #4420) cite this as the change-request reason."
+  },
+  {
+   "claim": "Teams still on MongoDB, TOML config, master, or meridian sync need to move",
+   "supported": true,
+   "why": "Source bundle documents these deprecations/renames."
+  },
+  {
+   "claim": "Binary size growth (issue 4530) is unbounded so far",
+   "supported": true,
+   "why": "Source bundle only notes the growth, no mitigation or bound is recorded."
+  },
+  {
+   "claim": "Data loss on abrupt shutdown (issue 4412) remains open",
+   "supported": true,
+   "why": "Standup May 22 states issue 4412 is still open."
+  },
+  {
+   "claim": "The bundle is labeled Jan-May but contains June entries",
+   "supported": true,
+   "why": "Source bundle title says Jan-May but many entries are dated June."
+  },
+  {
+   "claim": "Week numbers repeat and are out-of-order",
+   "supported": true,
+   "why": "Source bundle shows week numbers recurring (e.g., week 1 appears multiple times) and out-of-order sequences."
+  }
+ ],
+ "protocol": "synthesis-v2-handoff-split-judge",
+ "status": "scored",
+ "candidate_finish_reason": "stop",
+ "judge_error": null,
+ "judge_finish_reason": "stop",
+ "judge_usage": {
+  "prompt_tokens": 49615,
+  "completion_tokens": 2962,
+  "total_tokens": 52577,
+  "reasoning_tokens": 0
+ },
+ "judge_stages": {
+  "recall": {
+   "status": "ok",
+   "judge_model": "deepseek-v4-flash-0731-fast",
+   "served_model": "deepseek-v4-flash-0731-fast",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 2299,
+    "completion_tokens": 200,
+    "total_tokens": 2499,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_diem": 0.00094465,
+   "latency_s": 1.42,
+   "error": null
+  },
+  "claims": {
+   "status": "ok",
+   "judge_model": "deepseek-v4-flash-0731-fast",
+   "served_model": "deepseek-v4-flash-0731-fast",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 47316,
+    "completion_tokens": 2762,
+    "total_tokens": 50078,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cost_diem": 0.018494000000000003,
+   "latency_s": 7.47,
+   "error": null
+  }
+ },
+ "judge_model": "deepseek-v4-flash-0731-fast",
+ "model": "qwen4-35b-a3b",
+ "role": "synthesis",
+ "fixture": "bundle",
+ "run": 1
+}

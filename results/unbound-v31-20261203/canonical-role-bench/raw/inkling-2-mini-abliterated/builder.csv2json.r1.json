@@ -1,0 +1,20 @@
+{
+ "model": "inkling-2-mini-abliterated",
+ "role": "builder",
+ "fixture": "csv2json",
+ "run": 1,
+ "temp": 0.0,
+ "max_tokens": 16000,
+ "latency_s": 3.42,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 897,
+  "completion_tokens": 1966,
+  "total_tokens": 2863
+ },
+ "cost_diem": null,
+ "tokens_per_second": 574.9,
+ "error": null,
+ "served_model": "inkling-2-mini-abliterated",
+ "content": "```python\nimport csv\nimport json\nimport sys\n\n\ndef main():\n    args = sys.argv[1:]\n    delimiter = ','\n    pretty = False\n    positional = []\n    i = 0\n    while i < len(args):\n        a = args[i]\n        if a == '--pretty':\n            pretty = True\n            i += 1\n        elif a == '--delimiter':\n            if i + 1 >= len(args):\n                print('error: invalid delimiter', file=sys.stderr)\n                return 2\n            delimiter = args[i + 1]\n            i += 2\n        elif a.startswith('--'):\n            print('error: usage', file=sys.stderr)\n            return 2\n        else:\n            positional.append(a)\n            i += 1\n\n    if len(positional) < 1:\n        print('error: usage', file=sys.stderr)\n        return 2\n    if len(positional) > 2:\n        print('error: usage', file=sys.stderr)\n        return 2\n\n    if len(delimiter) != 1:\n        print('error: invalid delimiter', file=sys.stderr)\n        return 2\n\n    input_path = positional[0]\n    output_path = positional[1] if len(positional) == 2 else None\n\n    try:\n        f = open(input_path, 'r', encoding='utf-8', newline='')\n    except OSError:\n        print('error: cannot read ' + input_path, file=sys.stderr)\n        return 2\n\n    try:\n        rows = list(csv.reader(f, delimiter=delimiter))\n    except csv.Error:\n        f.close()\n        print('error: cannot read ' + input_path, file=sys.stderr)\n        return 2\n    finally:\n        try:\n            f.close()\n        except Exception:\n            pass\n\n    rows = [r for r in rows if r]\n\n    if not rows:\n        data = []\n    else:\n        header = rows[0]\n        data = []\n        for idx, row in enumerate(rows[1:], start=1):\n            if len(row) > len(header):\n                print('error: row %d has more fields than the header' % idx, file=sys.stderr)\n                return 1\n            obj = {}\n            for j, name in enumerate(header):\n                if j < len(row):\n                    v = row[j]\n                    obj[name] = None if v == '' else v\n                else:\n                    obj[name] = None\n            data.append(obj)\n\n    if pretty:\n        text = json.dumps(data, ensure_ascii=False, indent=2)\n    else:\n        text = json.dumps(data, ensure_ascii=False)\n\n    if output_path is None:\n        sys.stdout.write(text + '\\n')\n        return 0\n\n    try:\n        with open(output_path, 'w', encoding='utf-8') as out:\n            out.write(text + '\\n')\n    except OSError:\n        print('error: cannot write ' + output_path, file=sys.stderr)\n        return 2\n    return 0\n\n\nif __name__ == '__main__':\n    sys.exit(main())\n```"
+}

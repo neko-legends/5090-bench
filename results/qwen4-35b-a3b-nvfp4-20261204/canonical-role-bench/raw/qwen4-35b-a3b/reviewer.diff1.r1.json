@@ -1,0 +1,25 @@
+{
+ "model": "qwen4-35b-a3b",
+ "role": "reviewer",
+ "fixture": "diff1",
+ "run": 1,
+ "temp": 0.0,
+ "max_tokens": 8000,
+ "latency_s": 11.68,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 1815,
+  "total_tokens": 3837,
+  "completion_tokens": 2022,
+  "prompt_tokens_details": null,
+  "reasoning_tokens": 1955,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1955
+  }
+ },
+ "cost_diem": null,
+ "tokens_per_second": 173.1,
+ "error": null,
+ "served_model": "qwen4-35b-a3b",
+ "content": "BUG: orders/feed.py:45 \u2014 `start = page * page_size` is off-by-one for a 1-indexed page, so page 1 returns items `[page_size:2*page_size]` and silently skips the first page of results (should be `(page - 1) * page_size`)."
+}

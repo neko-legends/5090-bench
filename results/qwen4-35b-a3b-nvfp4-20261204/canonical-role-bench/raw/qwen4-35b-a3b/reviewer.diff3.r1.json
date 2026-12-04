@@ -1,0 +1,25 @@
+{
+ "model": "qwen4-35b-a3b",
+ "role": "reviewer",
+ "fixture": "diff3",
+ "run": 1,
+ "temp": 0.0,
+ "max_tokens": 8000,
+ "latency_s": 4.41,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 1662,
+  "total_tokens": 2445,
+  "completion_tokens": 783,
+  "prompt_tokens_details": null,
+  "reasoning_tokens": 699,
+  "completion_tokens_details": {
+   "reasoning_tokens": 699
+  }
+ },
+ "cost_diem": null,
+ "tokens_per_second": 177.6,
+ "error": null,
+ "served_model": "qwen4-35b-a3b",
+ "content": "BUG: services/config/registry.py:32 \u2014 when `defaults` is None the code aliases the class-level `DEFAULTS` dict instead of copying it, so `merged.update(stored)` on line 41 permanently mutates `ConfigRegistry.DEFAULTS` with the stored values (corrupting defaults for every other key/instance, and the tests never exercise a stored key with the default path)."
+}

@@ -1,0 +1,11 @@
+{
+ "score": 4,
+ "format_compliant": true,
+ "english_only": true,
+ "reason": "Recognizes Jun immediately, no filler, and length fits the moment, though slightly over-explains the token issue.",
+ "judge_model": "deepseek-v4-flash-0731-fast",
+ "model": "inkling-2-mini-abliterated",
+ "role": "if",
+ "fixture": "T1_voice",
+ "run": 1
+}

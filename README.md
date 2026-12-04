@@ -10,8 +10,44 @@
   <img alt="live: Inkling-2-Mini-Unbound v3 + overlay" src="https://img.shields.io/badge/live-Inkling--2--Mini--Unbound%20v3%20%2B%20overlay-2a78d6">
   <img alt="decode: 389 tok/s" src="https://img.shields.io/badge/decode-389%20tok%2Fs%20c1%20%2B%20400K%20ctx-f59e0b">
   <img alt="prefill: 11,131 tok/s @4K" src="https://img.shields.io/badge/prefill-11%2C131%20tok%2Fs%20%404K-16a34a">
-  <img alt="updated 2026-11-28" src="https://img.shields.io/badge/updated-2026--11--28-8a8984">
+  <img alt="updated 2026-12-04" src="https://img.shields.io/badge/updated-2026--12--04-8a8984">
 </p>
+
+## Qwen4-35B-A3B-NVFP4 vs the incumbent (2026-12-04)
+
+**Verdict: the best quality this repo has measured, at ~3.4× the decode cost. Not promoted — the incumbent stays live.**
+
+Same suite, same card, same night, 28 cells each, judged by an independent model. Qwen4 finished the 40K synthesis job that the incumbent empties (2/2 scored vs 0/2), and scored better on instruction following (3.92/4 vs 3.42/4). Both were perfect on builder, reviewer and batch. Qwen4 is also slower everywhere: ~181 tok/s against ~613.
+
+<img src="docs/images/qwen4-vs-incumbent-quality-20261204.svg" alt="Qwen4-35B-A3B-NVFP4 versus the incumbent on the role suite: both perfect on builder, reviewer and batch; Qwen scores 3.92 versus 3.42 on instruction following and finishes 2 of 2 synthesis cells where the incumbent scores 0 of 2" width="100%">
+
+<img src="docs/images/qwen4-vs-incumbent-speed-20261204.svg" alt="Decode throughput per role: Qwen4 about 181 tokens per second overall against the incumbent's 613" width="100%">
+
+### Config that ran
+
+| | |
+|---|---|
+| Checkpoint | [`RadixArk/Qwen4-35B-A3B-NVFP4`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4) @ `7d83fac3c8f0` (43.7 GiB, NVFP4) |
+| Engine | `lmsysorg/sglang:qwen4` (contained; not the ingine lane) |
+| Flags | `--mem-fraction-static 0.90 --max-total-tokens 131072 --max-running-requests 2`, flashinfer linear-attention backends, `--ple-offload-embedding` |
+| Hardware | single RTX 5090 32 GB, **400 W cap untouched**, host networking on port 8005 |
+
+### What this does not prove
+
+- **Not 400–500 tok/s.** This lane measured ~177–181 tok/s per role. The 400–500 figures elsewhere in this repo belong to the **ingine** engine on a 262K context, not to this SGLang lane. They are not comparable numbers.
+- **Two runs a cell.** Directional, not statistical.
+- **Quantization differs from the incumbent.** NVFP4 against MXFP4/K-quant arms, so this is checkpoint *and* engine, not an engine-only change.
+- **~28 GiB of 32 GiB** was in use at `mem-fraction-static 0.90`; a 131K context arm previously died in prefill CUDA-graph capture at 0.92. The stable setting was reached by lowering it, not by fixing the graph.
+- Long-context depth beyond the synthesis fixture was not measured.
+
+### Reproduction
+
+```bash
+# driver waits for health by HTTP status (the health body is empty), runs the suite, and restores the incumbent on exit
+bash bench/qwen4-5090-20261203/run-benchmark-and-restore.sh
+```
+
+The driver's restore originally named the wrong unit (`inkling-ingine.service`, not `inkling-ingine-lane.service`) and left the card idle; that is fixed, and the restore was verified by hand (health 200, real completion, 28.4 GiB).
 
 <p align="center">
   <img src="docs/images/unbound-v3-promotion.svg" alt="Why Unbound v3 plus overlay replaced Inkblot plus overlay: 25 versus 21 facts out of 25, at 389 versus 410 decode tokens per second" width="100%">

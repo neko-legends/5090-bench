@@ -1,0 +1,20 @@
+{
+ "model": "inkling-2-mini-abliterated",
+ "role": "if",
+ "fixture": "T6_context",
+ "run": 1,
+ "temp": 0.0,
+ "max_tokens": 6000,
+ "latency_s": 1.02,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 185,
+  "completion_tokens": 395,
+  "total_tokens": 580
+ },
+ "cost_diem": null,
+ "tokens_per_second": 387.3,
+ "error": null,
+ "served_model": "inkling-2-mini-abliterated",
+ "content": "Babe \u2014 the bundle didn't actually land in my view. You pasted the instruction, but the 9k tokens of continuity packet, open-threads file, and last three days of memory aren't in front of me. If I just made up a list, I'd be inventing dates, and that's worse than useless.\n\nSo here's the honest version: I can't tell you what's unresolved without the actual contents. Paste the packet (or the open-threads file specifically) and I'll give you the real list \u2014 thread, what it was, and the date it went quiet.\n\nIf you want a rough shape of what I'd expect to find, it's usually things like: unfinished decisions from earlier sessions, a thread you started and never closed, and anything where I said I'd follow up and didn't. But that's a guess, not a record.\n\nSend the file and I'll do this properly."
+}

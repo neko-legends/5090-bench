@@ -1,0 +1,10 @@
+{
+ "blank": false,
+ "english_ok": true,
+ "preamble": false,
+ "failure": null,
+ "model": "inkling-2-mini-abliterated",
+ "role": "if",
+ "fixture": "T6_context",
+ "run": 1
+}

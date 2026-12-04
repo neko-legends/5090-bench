@@ -1,0 +1,13 @@
+{
+ "passed": 15,
+ "total": 15,
+ "score": 1.0,
+ "failure": null,
+ "detail": {
+  "pytest_tail": "...............                                                          [100%]\n15 passed in 0.02s"
+ },
+ "model": "qwen4-35b-a3b",
+ "role": "builder",
+ "fixture": "lru_cache",
+ "run": 2
+}
