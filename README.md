@@ -13,6 +13,16 @@
   <img alt="updated 2026-12-04" src="https://img.shields.io/badge/updated-2026--12--04-8a8984">
 </p>
 
+## Image-to-3D submission benchmark (2026-12-04)
+
+A real modelling job, not a demo: a serving model is given a generated turnaround sheet and writes the whole part spec itself, then the same independent gates score it. See [bench/clockwork-toy-20261204](bench/clockwork-toy-20261204/README.md).
+
+Inkling scores **43.6** with **46.4% worst-view silhouette** against a 70% bar; the hand-authored reference is 65.5 at the same silhouette. Contact, connectivity, scale and lint pass. No arm clears the bar yet, which is the finding.
+
+<img src="docs/images/clockwork-submission-20261204.svg" alt="Inkling submission: 43.6 percent score, 46.4 percent worst-view silhouette, contact connectivity scale lint all pass" width="100%">
+
+<img src="docs/images/clockwork-front-compare-20261204.png" alt="Front view comparison: reference, hand-authored model, model submission" width="100%">
+
 ## Qwen4-35B-A3B-NVFP4 vs the incumbent (2026-12-04)
 
 **Verdict: the best quality this repo has measured, at ~3.4× the decode cost. Not promoted — the incumbent stays live.**

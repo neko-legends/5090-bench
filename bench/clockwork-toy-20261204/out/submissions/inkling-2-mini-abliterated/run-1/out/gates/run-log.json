@@ -1,0 +1,16 @@
+{
+  "steps": [
+    {
+      "step": "animation-lint",
+      "status": 0,
+      "argv": [
+        "node",
+        "bin/neko3d.js",
+        "/home/jun/git/neko-studio-worktrees/bench-clockwork-20261204/bench/clockwork-toy-20261204/out/submissions/inkling-2-mini-abliterated/run-1",
+        "animation-lint",
+        "{}"
+      ],
+      "report": "animation lint, 0-8 s, 1 person: 0 errors, 0 warnings, 0 notes\n  nothing found\n"
+    }
+  ]
+}

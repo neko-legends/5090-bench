@@ -1,0 +1,400 @@
+{
+  "fps": 24,
+  "aspect": "16:9",
+  "objects": [
+    {
+      "id": "bench",
+      "type": "prop",
+      "prop": "table",
+      "size": [
+        1.1,
+        0.62
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "color": "#6b4a33"
+    },
+    {
+      "id": "toy",
+      "type": "model",
+      "model": ".",
+      "pos": [
+        -0.26,
+        0.745,
+        0.1
+      ],
+      "facing": 90,
+      "path": [
+        {
+          "t": 0,
+          "pos": [
+            -0.26,
+            0.745,
+            0.1
+          ]
+        },
+        {
+          "t": 2,
+          "pos": [
+            -0.26,
+            0.745,
+            0.1
+          ]
+        },
+        {
+          "t": 6.5,
+          "pos": [
+            0.24,
+            0.745,
+            0.02
+          ]
+        },
+        {
+          "t": 8,
+          "pos": [
+            0.24,
+            0.745,
+            0.02
+          ]
+        }
+      ],
+      "values": {
+        "winder": 0
+      }
+    },
+    {
+      "id": "spool",
+      "type": "cylinder",
+      "r": 0.028,
+      "height": 0.034,
+      "pos": [
+        0.36,
+        0.745,
+        0.2
+      ],
+      "color": "#8a5a2b"
+    },
+    {
+      "id": "gear",
+      "type": "cylinder",
+      "r": 0.05,
+      "height": 0.012,
+      "pos": [
+        -0.4,
+        0.745,
+        0.2
+      ],
+      "color": "#b08a4a"
+    },
+    {
+      "id": "book",
+      "type": "box",
+      "size": [
+        0.16,
+        0.03,
+        0.11
+      ],
+      "pos": [
+        -0.38,
+        0.745,
+        -0.18
+      ],
+      "color": "#7a3b34"
+    },
+    {
+      "id": "maker",
+      "type": "mannequin",
+      "pos": [
+        -0.95,
+        0,
+        0.12
+      ],
+      "facing": 90,
+      "pose": "stand",
+      "color": "#2f4f6f",
+      "layers": [
+        "breathe",
+        "blink",
+        "weight_shift"
+      ],
+      "beats": [
+        {
+          "do": "wait",
+          "duration": 1
+        },
+        {
+          "do": "reach",
+          "hand": "right",
+          "at": [
+            -0.26,
+            0.71,
+            0.06
+          ]
+        },
+        {
+          "do": "wait",
+          "duration": 1.2
+        },
+        {
+          "do": "reach",
+          "hand": "right",
+          "at": null
+        },
+        {
+          "do": "wait",
+          "duration": 0.6
+        },
+        {
+          "do": "look",
+          "at": "toy"
+        },
+        {
+          "do": "gesture",
+          "word": "point",
+          "at": "toy"
+        },
+        {
+          "do": "wait",
+          "duration": 3
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "s1",
+      "subject": "toy",
+      "size": "wide",
+      "side": "front_left",
+      "angle": "high",
+      "duration": 1.5
+    },
+    {
+      "id": "s2",
+      "subject": "toy",
+      "size": "medium",
+      "side": "left",
+      "angle": "low",
+      "move": "track",
+      "duration": 2.5
+    },
+    {
+      "id": "s3",
+      "subject": "toy",
+      "size": "close_up",
+      "side": "front",
+      "duration": 2
+    },
+    {
+      "id": "s4",
+      "subject": "toy",
+      "size": "medium",
+      "side": "back_right",
+      "angle": "high",
+      "move": "orbit_left",
+      "duration": 2
+    }
+  ],
+  "name": "clockwork toy: wind and walk",
+  "width": 1280,
+  "background": "#1e2028",
+  "light": {
+    "preset": "studio",
+    "height": 2.2,
+    "sun_az": 35,
+    "intensity": 1,
+    "fill": 0.45,
+    "rim": true
+  },
+  "tracks": {
+    "toy.values.winder": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "hold"
+      },
+      {
+        "t": 0.6,
+        "v": 0,
+        "ease": "ease_in_out"
+      },
+      {
+        "t": 2,
+        "v": 0.55,
+        "ease": "ease_out"
+      },
+      {
+        "t": 2.6,
+        "v": 0.6,
+        "ease": "ease_in"
+      },
+      {
+        "t": 7.6,
+        "v": 1,
+        "ease": "linear"
+      },
+      {
+        "t": 8,
+        "v": 1,
+        "ease": "hold"
+      }
+    ],
+    "toy.rot": [
+      {
+        "t": 0,
+        "v": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": 1.95,
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_in"
+      },
+      {
+        "t": 2,
+        "v": [
+          0.9,
+          0,
+          1.8
+        ],
+        "ease": "ease_in_out"
+      },
+      {
+        "t": 2.367,
+        "v": [
+          0.9,
+          0,
+          1.8
+        ],
+        "ease": "ease_in_out"
+      },
+      {
+        "t": 2.733,
+        "v": [
+          0.9,
+          0,
+          1.8
+        ],
+        "ease": "ease_in_out"
+      },
+      {
+        "t": 3.1,
+        "v": [
+          0.9,
+          0,
+          1.8
+        ],
+        "ease": "ease_in_out"
+      },
+      {
+        "t": 3.467,
+        "v": [
+          0.9,
+          0,
+          1.8
+        ],
+        "ease": "ease_in_out"
+      },
+      {
+        "t": 3.833,
+        "v": [
+          0.9,
+          0,
+          1.8
+        ],
+        "ease": "ease_in_out"
+      },
+      {
+        "t": 4.2,
+        "v": [
+          0.9,
+          0,
+          1.8
+        ],
+        "ease": "ease_in_out"
+      },
+      {
+        "t": 4.567,
+        "v": [
+          0.9,
+          0,
+          1.8
+        ],
+        "ease": "ease_in_out"
+      },
+      {
+        "t": 4.933,
+        "v": [
+          0.9,
+          0,
+          1.8
+        ],
+        "ease": "ease_in_out"
+      },
+      {
+        "t": 5.3,
+        "v": [
+          0.9,
+          0,
+          1.8
+        ],
+        "ease": "ease_in_out"
+      },
+      {
+        "t": 5.667,
+        "v": [
+          0.9,
+          0,
+          1.8
+        ],
+        "ease": "ease_in_out"
+      },
+      {
+        "t": 6.033,
+        "v": [
+          0.9,
+          0,
+          1.8
+        ],
+        "ease": "ease_in_out"
+      },
+      {
+        "t": 6.4,
+        "v": [
+          0.9,
+          0,
+          1.8
+        ],
+        "ease": "ease_in_out"
+      },
+      {
+        "t": 6.75,
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "ease": "ease_out"
+      },
+      {
+        "t": 8,
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "ease": "hold"
+      }
+    ]
+  }
+}

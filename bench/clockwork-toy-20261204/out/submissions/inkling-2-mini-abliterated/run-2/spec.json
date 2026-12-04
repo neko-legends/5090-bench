@@ -1,0 +1,534 @@
+{
+  "name": "clockwork_windup_robot",
+  "units": "m",
+  "materials": {
+    "teal": {
+      "color": "#396f66",
+      "metal": 0.25,
+      "rough": 0.35
+    },
+    "brass": {
+      "color": "#bb8645",
+      "metal": 0.9,
+      "rough": 0.3
+    },
+    "tarnished": {
+      "color": "#7b532b",
+      "metal": 0.8,
+      "rough": 0.5
+    },
+    "copper": {
+      "color": "#9f673d",
+      "metal": 0.85,
+      "rough": 0.4
+    }
+  },
+  "parts": [
+    {
+      "id": "foot_left",
+      "type": "cone",
+      "material": "brass",
+      "pos": [
+        -0.075,
+        -0.125,
+        0
+      ],
+      "r1": 0.05,
+      "r2": 0.022,
+      "length": 0.042,
+      "segments": 16
+    },
+    {
+      "id": "foot_right",
+      "type": "cone",
+      "material": "brass",
+      "pos": [
+        0.075,
+        -0.125,
+        0
+      ],
+      "r1": 0.05,
+      "r2": 0.022,
+      "length": 0.042,
+      "segments": 16
+    },
+    {
+      "id": "leg_left",
+      "type": "cylinder",
+      "material": "tarnished",
+      "pos": [
+        -0.075,
+        -0.095,
+        0
+      ],
+      "r": 0.018,
+      "length": 0.03,
+      "segments": 12
+    },
+    {
+      "id": "leg_right",
+      "type": "cylinder",
+      "material": "tarnished",
+      "pos": [
+        0.075,
+        -0.095,
+        0
+      ],
+      "r": 0.018,
+      "length": 0.03,
+      "segments": 12
+    },
+    {
+      "id": "skirt",
+      "type": "cylinder",
+      "material": "teal",
+      "pos": [
+        0,
+        -0.08,
+        0
+      ],
+      "r1": 0.088,
+      "r2": 0.078,
+      "length": 0.016,
+      "segments": 24
+    },
+    {
+      "id": "skirt_rim",
+      "type": "cylinder",
+      "material": "brass",
+      "pos": [
+        0,
+        -0.088,
+        0
+      ],
+      "r": 0.09,
+      "length": 0.008,
+      "segments": 24
+    },
+    {
+      "id": "body",
+      "type": "box",
+      "material": "teal",
+      "pos": [
+        0,
+        -0.021,
+        0
+      ],
+      "size": [
+        0.144,
+        0.102,
+        0.1
+      ],
+      "bevel": 0.012
+    },
+    {
+      "id": "chest_plate",
+      "type": "plate",
+      "material": "brass",
+      "pos": [
+        0,
+        -0.015,
+        0.052
+      ],
+      "outline": [
+        [
+          -0.045,
+          -0.03
+        ],
+        [
+          0.045,
+          -0.03
+        ],
+        [
+          0.045,
+          0.03
+        ],
+        [
+          -0.045,
+          0.03
+        ]
+      ],
+      "plane": "xy",
+      "thickness": 0.006,
+      "bevel": 0.004
+    },
+    {
+      "id": "emblem",
+      "type": "cylinder",
+      "material": "copper",
+      "pos": [
+        0,
+        -0.015,
+        0.058
+      ],
+      "rot": [
+        1.5707963,
+        0,
+        0
+      ],
+      "r": 0.018,
+      "length": 0.006,
+      "segments": 16
+    },
+    {
+      "id": "back_plate",
+      "type": "plate",
+      "material": "tarnished",
+      "pos": [
+        0,
+        -0.02,
+        -0.052
+      ],
+      "outline": [
+        [
+          -0.05,
+          -0.035
+        ],
+        [
+          0.05,
+          -0.035
+        ],
+        [
+          0.05,
+          0.035
+        ],
+        [
+          -0.05,
+          0.035
+        ]
+      ],
+      "plane": "xy",
+      "thickness": 0.005,
+      "bevel": 0.003
+    },
+    {
+      "id": "belly_bolt",
+      "type": "cylinder",
+      "material": "tarnished",
+      "pos": [
+        0,
+        0.005,
+        0.052
+      ],
+      "rot": [
+        1.5707963,
+        0,
+        0
+      ],
+      "r": 0.012,
+      "length": 0.008,
+      "segments": 12
+    },
+    {
+      "id": "collar",
+      "type": "cylinder",
+      "material": "brass",
+      "pos": [
+        0,
+        0.032,
+        0.024
+      ],
+      "r": 0.035,
+      "length": 0.015,
+      "segments": 16
+    },
+    {
+      "id": "head",
+      "type": "loft",
+      "material": "teal",
+      "pos": [
+        0,
+        0.05,
+        0.024
+      ],
+      "sections": [
+        {
+          "z": -0.054,
+          "w": 0.012,
+          "ht": 0.012,
+          "hb": 0.012,
+          "y": 0,
+          "n": 16
+        },
+        {
+          "z": -0.0405,
+          "w": 0.071,
+          "ht": 0.071,
+          "hb": 0.071,
+          "y": 0,
+          "n": 16
+        },
+        {
+          "z": -0.027,
+          "w": 0.094,
+          "ht": 0.094,
+          "hb": 0.094,
+          "y": 0,
+          "n": 16
+        },
+        {
+          "z": 0,
+          "w": 0.108,
+          "ht": 0.108,
+          "hb": 0.108,
+          "y": 0,
+          "n": 16
+        },
+        {
+          "z": 0.027,
+          "w": 0.094,
+          "ht": 0.094,
+          "hb": 0.094,
+          "y": 0,
+          "n": 16
+        },
+        {
+          "z": 0.0405,
+          "w": 0.071,
+          "ht": 0.071,
+          "hb": 0.071,
+          "y": 0,
+          "n": 16
+        },
+        {
+          "z": 0.054,
+          "w": 0.012,
+          "ht": 0.012,
+          "hb": 0.012,
+          "y": 0,
+          "n": 16
+        }
+      ],
+      "segments": 16,
+      "smooth": true
+    },
+    {
+      "id": "head_band",
+      "type": "cylinder",
+      "material": "brass",
+      "pos": [
+        0,
+        0.05,
+        0.024
+      ],
+      "r": 0.057,
+      "length": 0.018,
+      "segments": 24
+    },
+    {
+      "id": "eye_left",
+      "type": "cylinder",
+      "material": "brass",
+      "pos": [
+        -0.024,
+        0.058,
+        0.074
+      ],
+      "rot": [
+        1.5707963,
+        0,
+        0
+      ],
+      "r": 0.01,
+      "length": 0.008,
+      "segments": 12
+    },
+    {
+      "id": "eye_right",
+      "type": "cylinder",
+      "material": "brass",
+      "pos": [
+        0.024,
+        0.058,
+        0.074
+      ],
+      "rot": [
+        1.5707963,
+        0,
+        0
+      ],
+      "r": 0.01,
+      "length": 0.008,
+      "segments": 12
+    },
+    {
+      "id": "antenna",
+      "type": "cylinder",
+      "material": "brass",
+      "pos": [
+        0,
+        0.118,
+        0.024
+      ],
+      "r": 0.004,
+      "length": 0.03,
+      "segments": 8
+    },
+    {
+      "id": "antenna_tip",
+      "type": "cylinder",
+      "material": "copper",
+      "pos": [
+        0,
+        0.135,
+        0.024
+      ],
+      "r": 0.008,
+      "length": 0.008,
+      "segments": 12
+    },
+    {
+      "id": "arm_left",
+      "type": "cylinder",
+      "material": "copper",
+      "pos": [
+        -0.088,
+        -0.02,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0.15
+      ],
+      "r": 0.014,
+      "length": 0.085,
+      "segments": 12
+    },
+    {
+      "id": "arm_right",
+      "type": "cylinder",
+      "material": "copper",
+      "pos": [
+        0.088,
+        -0.02,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -0.15
+      ],
+      "r": 0.014,
+      "length": 0.085,
+      "segments": 12
+    },
+    {
+      "id": "hand_left",
+      "type": "cylinder",
+      "material": "brass",
+      "pos": [
+        -0.098,
+        -0.065,
+        0
+      ],
+      "r": 0.02,
+      "length": 0.02,
+      "segments": 12
+    },
+    {
+      "id": "hand_right",
+      "type": "cylinder",
+      "material": "brass",
+      "pos": [
+        0.098,
+        -0.065,
+        0
+      ],
+      "r": 0.02,
+      "length": 0.02,
+      "segments": 12
+    },
+    {
+      "id": "key_shaft",
+      "type": "cylinder",
+      "material": "brass",
+      "pos": [
+        0,
+        -0.016,
+        -0.072
+      ],
+      "rot": [
+        1.5707963,
+        0,
+        0
+      ],
+      "r": 0.008,
+      "length": 0.055,
+      "segments": 12
+    },
+    {
+      "id": "key_bow",
+      "type": "plate",
+      "material": "brass",
+      "pos": [
+        0,
+        -0.016,
+        -0.098
+      ],
+      "outline": [
+        [
+          -0.026,
+          -0.04
+        ],
+        [
+          0.026,
+          -0.04
+        ],
+        [
+          0.026,
+          0.04
+        ],
+        [
+          -0.026,
+          0.04
+        ]
+      ],
+      "plane": "xy",
+      "thickness": 0.008,
+      "bevel": 0.004
+    },
+    {
+      "id": "key_hub",
+      "type": "cylinder",
+      "material": "tarnished",
+      "pos": [
+        0,
+        -0.016,
+        -0.092
+      ],
+      "rot": [
+        1.5707963,
+        0,
+        0
+      ],
+      "r": 0.014,
+      "length": 0.012,
+      "segments": 12
+    }
+  ],
+  "rigs": {
+    "winder": {
+      "parts": [
+        "key_shaft",
+        "key_bow",
+        "key_hub"
+      ],
+      "type": "hinge",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "pivot": [
+        0,
+        -0.016,
+        -0.045
+      ],
+      "limits": [
+        0,
+        1080
+      ]
+    }
+  }
+}

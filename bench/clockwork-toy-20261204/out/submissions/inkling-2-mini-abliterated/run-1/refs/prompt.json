@@ -1,0 +1,11 @@
+{
+  "role": "image",
+  "items": [
+    {
+      "name": "turnaround",
+      "aspect": "1:1",
+      "resolution": "1K",
+      "prompt": "Orthographic character turnaround model sheet of a small stylized clockwork wind-up toy robot, four views arranged in a 2x2 grid on a plain flat light grey background, evenly lit, soft studio light, no cast shadows, no text, no labels, no watermark. The robot: a rounded teal enamelled tin body with visible brass rivets, a brass porthole chest plate holding a small glass lens, a round copper head with two glowing amber eyes and one short brass antenna, stubby segmented brass arms ending in mitten hands, short brass legs on wide conical feet, and a large brass winding key sticking straight out of its back. Slight wear, scratches and tarnish on the metal. Clean bold silhouettes, flat cel-shaded toy illustration, the same proportions and the same size in every view, each view centred inside its own cell with clear empty margin around it. Top-left cell: top view looking straight down at the robot. Top-right cell: front view. Bottom-left cell: left side view with the robot facing image-left. Bottom-right cell: back view."
+    }
+  ]
+}

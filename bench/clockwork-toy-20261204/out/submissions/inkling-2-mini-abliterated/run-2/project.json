@@ -1,0 +1,88 @@
+{
+  "dims": {
+    "length": 0.2,
+    "span": 0.2231,
+    "height": 0.2921
+  },
+  "dimsLocked": false,
+  "lastWasFit": false,
+  "styles": {},
+  "refs": [
+    {
+      "name": "turnaround_top",
+      "kind": "ortho",
+      "view": "top",
+      "weight": 1,
+      "bbox": {
+        "x0": 78,
+        "y0": 66,
+        "x1": 434,
+        "y1": 385,
+        "w": 357,
+        "h": 320
+      },
+      "aspect": 1.115625,
+      "orient": null,
+      "source": "/home/jun/git/neko-studio-worktrees/bench-clockwork-20261204/bench/clockwork-toy-20261204/refs/turnaround.png",
+      "maskFile": "turnaround_top.png",
+      "rgbFile": "turnaround_top_rgb.png"
+    },
+    {
+      "name": "turnaround_front",
+      "kind": "ortho",
+      "view": "front",
+      "weight": 0.6,
+      "bbox": {
+        "x0": 594,
+        "y0": 19,
+        "x1": 941,
+        "y1": 451,
+        "w": 348,
+        "h": 433
+      },
+      "aspect": 0.8036951501154734,
+      "orient": null,
+      "source": "/home/jun/git/neko-studio-worktrees/bench-clockwork-20261204/bench/clockwork-toy-20261204/refs/turnaround.png",
+      "maskFile": "turnaround_front.png",
+      "rgbFile": "turnaround_front_rgb.png"
+    },
+    {
+      "name": "turnaround_side_left",
+      "kind": "ortho",
+      "view": "side_left",
+      "weight": 1,
+      "bbox": {
+        "x0": 126,
+        "y0": 529,
+        "x1": 427,
+        "y1": 969,
+        "w": 302,
+        "h": 441
+      },
+      "aspect": 0.6848072562358276,
+      "orient": null,
+      "source": "/home/jun/git/neko-studio-worktrees/bench-clockwork-20261204/bench/clockwork-toy-20261204/refs/turnaround.png",
+      "maskFile": "turnaround_side_left.png",
+      "rgbFile": "turnaround_side_left_rgb.png"
+    },
+    {
+      "name": "turnaround_back",
+      "kind": "ortho",
+      "view": "back",
+      "weight": 0.6,
+      "bbox": {
+        "x0": 594,
+        "y0": 529,
+        "x1": 940,
+        "y1": 969,
+        "w": 347,
+        "h": 441
+      },
+      "aspect": 0.7868480725623582,
+      "orient": null,
+      "source": "/home/jun/git/neko-studio-worktrees/bench-clockwork-20261204/bench/clockwork-toy-20261204/refs/turnaround.png",
+      "maskFile": "turnaround_back.png",
+      "rgbFile": "turnaround_back_rgb.png"
+    }
+  ]
+}

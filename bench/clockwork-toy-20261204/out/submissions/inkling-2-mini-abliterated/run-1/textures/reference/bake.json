@@ -1,0 +1,20 @@
+{
+  "style": "reference",
+  "size": 2048,
+  "lighting": "dynamic",
+  "options": {
+    "style": "reference",
+    "size": 2048,
+    "lighting": "dynamic"
+  },
+  "coverage": 66.9,
+  "guessed": 0,
+  "spec": "059a3ab7ae8f",
+  "match": {
+    "top": 83.6,
+    "front": 83.7,
+    "side_left": 84.2,
+    "back": 85.1
+  },
+  "at": "2026-12-04T08:07:54.777Z"
+}

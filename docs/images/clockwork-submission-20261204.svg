@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760">
+<rect width="1600" height="760" fill="#0f141b"/>
+<text x="70" y="64" fill="#8ea3b8" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="20" font-weight="600" letter-spacing="2">5090-BENCH · 2026-12-04 · IMAGE-TO-3D SUBMISSION</text>
+<text x="70" y="122" fill="#f4f7fa" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="40" font-weight="700">A model builds the toy from a turnaround sheet</text>
+<text x="70" y="162" fill="#b8c7d9" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="21">The model is given the sheet, the measured landmarks and the part language; it writes every part itself.</text>
+<text x="70" y="196" fill="#8ea3b8" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="19">Scored by the same gates as the reference: silhouette against the sheet, contact, connectivity, scale, lint.</text>
+<text x="70" y="282" fill="#e2eaf3" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="23" font-weight="600">inkling-2-mini-abliterated · run 1</text>
+<rect x="470" y="294" width="392.4" height="20" rx="4" fill="#60a5fa"/>
+<text x="874.4" y="310" fill="#dbe6f1" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="18">43.6%</text>
+<rect x="470" y="322" width="417.59999999999997" height="20" rx="4" fill="#f2cc7b"/>
+<text x="899.5999999999999" y="338" fill="#dbe6f1" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="18">46.4%</text>
+<path d="M70 360 H1450" stroke="#283546" stroke-width="1.2"/>
+<text x="70" y="404" fill="#f58a8a" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="23" font-weight="700">No submission clears the 70% silhouette bar. The fixture contact, scale, connectivity and lint all pass.</text>
+<text x="70" y="436" fill="#b7c5d3" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="20">Hand-authored reference spec for comparison: 65.5% score, same 46.4% worst-view silhouette. The model does worse than hand work.</text>
+<text x="70" y="716" fill="#7f93a8" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="18">Runs are identical because the request is greedy (temperature 0). Receipts: bench/clockwork-toy-20261204/out/submissions/</text>
+<text x="70" y="742" fill="#7f93a8" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="18">One repair is recorded, not hidden: the model wrote Math.PI/2 instead of a number, which is normalised before parsing.</text>
+</svg>

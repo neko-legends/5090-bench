@@ -1,0 +1,17 @@
+{
+  "source": "Venice image generation through neko-studio `picture` (role \"image\")",
+  "model": "gpt-image-2-6-sunburst",
+  "command": "node bin/neko3d.js <dir> picture @refs/prompt.json",
+  "file": "refs/turnaround.png",
+  "bytes": 1297794,
+  "sha256": "1698e97f06128489e58e4c831b4638137519d9708a432bfde044352d8a318a51",
+  "cost": [
+    {
+      "at": "2026-12-04T03:26:16.514Z",
+      "what": "picture",
+      "model": "gpt-image-2-6-sunburst",
+      "usd": 0.09,
+      "note": "turnaround"
+    }
+  ]
+}
