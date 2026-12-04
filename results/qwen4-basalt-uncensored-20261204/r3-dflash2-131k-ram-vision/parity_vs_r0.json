@@ -1,0 +1,134 @@
+{
+  "model": "qwen4-35b-a3b-uncensored-nvfp4",
+  "base_url": "http://127.0.0.1:8005/v1",
+  "max_tokens": 256,
+  "median_decode_tok_s": 756.51,
+  "results": {
+    "code": {
+      "prompt_tokens": 50,
+      "completion_tokens": 256,
+      "ttft_s": 0.0548,
+      "decode_s": 0.2756,
+      "e2e_s": 0.3305,
+      "decode_tok_s": 925.17,
+      "e2e_tok_s": 774.69,
+      "finish_reason": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 50,
+        "prompt_ms": 47.8,
+        "prompt_per_token_ms": 0.956,
+        "prompt_per_second": 1046.0,
+        "predicted_n": 256,
+        "predicted_ms": 278.2,
+        "predicted_per_token_ms": 1.087,
+        "predicted_per_second": 920.2,
+        "draft_n": 265,
+        "draft_n_accepted": 209
+      },
+      "content": "",
+      "reasoning": "The user wants a concise Python function for LIS in O(n log n), with docstring and one example. Let me write it using bisect.\n\nStandard approach: maintain tails array where tails[i] is the smallest tail of all increasing subsequences of length i+1. For strictly increasing, use bisect_left.\n\nLet me write it concisely.\n\n```python\nfrom bisect import bisect_left\n\ndef longest_increasing_subsequence(nums):\n    \"\"\"Return the length of the longest strictly increasing subsequence.\n\n    Runs in O(n log n) time using the patience-sorting technique: `tails[i]`\n    holds the smallest possible tail value of an increasing subsequence of\n    length `i + 1` seen so far. `tails` stays sorted, so each element is\n    placed with a binary search.\n\n    Example:\n        >>> longest_increasing_subsequence([10, 9, 2, 5, 3, 7, 101, 18])\n        4\n    \"\"\"\n    tails = []\n    for x in nums:\n        i = bisect_left(tails, x)\n        if i == len(tails):\n"
+    },
+    "prose": {
+      "prompt_tokens": 41,
+      "completion_tokens": 256,
+      "ttft_s": 0.0471,
+      "decode_s": 0.5413,
+      "e2e_s": 0.5884,
+      "decode_tok_s": 471.08,
+      "e2e_tok_s": 435.04,
+      "finish_reason": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 41,
+        "prompt_ms": 39.8,
+        "prompt_per_token_ms": 0.971,
+        "prompt_per_second": 1030.2,
+        "predicted_n": 256,
+        "predicted_ms": 541.0,
+        "predicted_per_token_ms": 2.113,
+        "predicted_per_second": 473.2,
+        "draft_n": 310,
+        "draft_n_accepted": 133
+      },
+      "content": "",
+      "reasoning": "The user asks about speculative decoding \u2014 a technique where a small draft model proposes multiple tokens, and the large target model verifies them in parallel. The key insight: rejection sampling / acceptance criterion ensures the output distribution is exactly the target model's distribution, not an approximation. Explain in two clear paragraphs.\n\nLet me explain the mechanism precisely:\n\n1. Draft model generates \u03b3 tokens autoregressively. Target model evaluates all \u03b3+1 positions in a single forward pass (parallel verification). Then for each drafted token, accept with probability min(1, p_target(x)/p_draft(x)). If rejected, resample from the adjusted residual distribution: norm(max(0, p_target - p_draft)) normalized. This is a form of rejection sampling / speculative sampling (Leviathan et al., Chen et al.).\n\n2. Why exactness: the acceptance-rejection scheme is equivalent to sampling directly from the target distribution. Intuition: the draft proposes, target corrects bias. Accepted tokens keep target probability mass; rejected tokens are redrawn from the leftover probability mass that the draft over-proposed. The composition of \"accept from draft\" + \"resample from residual\" reproduces p_target exactly. Also, the target model always runs at least once per step, so at"
+    },
+    "struct": {
+      "prompt_tokens": 65,
+      "completion_tokens": 256,
+      "ttft_s": 0.064,
+      "decode_s": 0.4338,
+      "e2e_s": 0.4978,
+      "decode_tok_s": 587.86,
+      "e2e_tok_s": 514.25,
+      "finish_reason": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 65,
+        "prompt_ms": 57.3,
+        "prompt_per_token_ms": 0.882,
+        "prompt_per_second": 1134.4,
+        "predicted_n": 256,
+        "predicted_ms": 436.3,
+        "predicted_per_token_ms": 1.704,
+        "predicted_per_second": 586.8,
+        "draft_n": 290,
+        "draft_n_accepted": 164
+      },
+      "content": "{\"arch\":\"",
+      "reasoning": "The user wants a compact JSON object with keys \"arch\", \"active_params_b\", \"kv_layers\", \"benefits\" (array of 3 short strings) for a hybrid linear+full attention MoE model. Just return JSON only.\n\nLet me design something plausible: a hybrid model with interleaved linear attention (e.g., gated delta net / Mamba-style) layers and periodic full attention layers, with MoE FFNs.\n\n\"arch\": something like \"32-layer decoder-only MoE; 24 linear-attention (gated delta) layers + 8 full-attention layers every 4th; 64 experts, top-4 routed + 1 shared; GQA 8:1 in full-attn layers\"\n\n\"active_params_b\": number \u2014 e.g., 12.8 (active params in billions). Total maybe 128B. Let's say active_params_b: 12.8.\n\n\"kv_layers\": 8 (number of layers with KV cache) \u2014 could be a number or list. Keep as number 8, maybe with note. I'll give 8.\n\n\"benefits\": 3 short strings.\n\nReturn ONLY compact JSON."
+    },
+    "math": {
+      "prompt_tokens": 61,
+      "completion_tokens": 256,
+      "ttft_s": 0.0613,
+      "decode_s": 0.233,
+      "e2e_s": 0.2943,
+      "decode_tok_s": 1094.26,
+      "e2e_tok_s": 869.83,
+      "finish_reason": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 61,
+        "prompt_ms": 54.4,
+        "prompt_per_token_ms": 0.892,
+        "prompt_per_second": 1121.3,
+        "predicted_n": 256,
+        "predicted_ms": 232.4,
+        "predicted_per_token_ms": 0.908,
+        "predicted_per_second": 1101.5,
+        "draft_n": 251,
+        "draft_n_accepted": 214
+      },
+      "content": "",
+      "reasoning": "We need to find all integers n such that 5 | n\u00b2 + 3n + 11.\n\nSince 11 \u2261 1 mod 5, we need n\u00b2 + 3n + 1 \u2261 0 mod 5.\n\nCheck n \u2261 0: 0 + 0 + 1 = 1 mod 5. No.\nn \u2261 1: 1 + 3 + 1 = 5 \u2261 0. Yes.\nn \u2261 2: 4 + 6 + 1 = 11 \u2261 1. No.\nn \u2261 3: 9 + 9 + 1 = 19 \u2261 4. No.\nn \u2261 4: 16 + 12 + 1 = 29 \u2261 4. No.\n\nSo n \u2261 1 mod 5 only.\n\nLet me double-check with n = 1: 1 + 3 + 11 = 15, divisible by 5. Yes. n = 6: 36 + 18 + 11 = 65 = 5\u00b713."
+    }
+  },
+  "comparison_vs_ref": {
+    "code": {
+      "exact_match": false,
+      "common_prefix_chars": 552,
+      "len_cand": 942,
+      "len_ref": 1078
+    },
+    "prose": {
+      "exact_match": false,
+      "common_prefix_chars": 683,
+      "len_cand": 1294,
+      "len_ref": 1366
+    },
+    "struct": {
+      "exact_match": false,
+      "common_prefix_chars": 504,
+      "len_cand": 887,
+      "len_ref": 915
+    },
+    "math": {
+      "exact_match": false,
+      "common_prefix_chars": 206,
+      "len_cand": 406,
+      "len_ref": 558
+    }
+  }
+}

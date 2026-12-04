@@ -1,0 +1,109 @@
+{
+  "model": "qwen4-35b-a3b-uncensored-nvfp4",
+  "base_url": "http://127.0.0.1:8005/v1",
+  "max_tokens": 256,
+  "median_decode_tok_s": 305.52,
+  "results": {
+    "code": {
+      "prompt_tokens": 50,
+      "completion_tokens": 256,
+      "ttft_s": 0.1682,
+      "decode_s": 0.9555,
+      "e2e_s": 1.1237,
+      "decode_tok_s": 266.86,
+      "e2e_tok_s": 227.82,
+      "finish_reason": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 50,
+        "prompt_ms": 161.3,
+        "prompt_per_token_ms": 3.226,
+        "prompt_per_second": 310.0,
+        "predicted_n": 256,
+        "predicted_ms": 748.2,
+        "predicted_per_token_ms": 3.118,
+        "predicted_per_second": 320.8,
+        "draft_n": 0,
+        "draft_n_accepted": 0
+      },
+      "content": "```python\nfrom bisect import bisect_left\n\n\ndef longest_increasing_subsequence(nums):\n    \"\"\"Return the length of the longest strictly increasing subsequence.\n\n    Uses the patience-sorting technique: `tails[i]` holds the smallest\n    possible tail value of any increasing subsequence of length `i + 1`\n    seen so far. Since `tails` is always sorted, each element is placed\n    with a binary search, giving O(n log n) time and O(n) space.\n\n    Args:\n       ",
+      "reasoning": "The user wants a concise Python function for LIS in O(n log n), with docstring and one example. Let me write it using bisect.\n\nStandard approach: maintain tails array where tails[i] is the smallest tail of all increasing subsequences of length i+1. For strictly increasing, use bisect_left.\n\nLet me write it concisely.\n\n```python\nfrom bisect import bisect_left\n\ndef longest_increasing_subsequence(nums):\n    \"\"\"Return the length of the longest strictly increasing subsequence.\n\n    Runs in O(n log n) time using the patience-sorting technique: `tails[i\n\nI have thought about this long enough; time to give my answer."
+    },
+    "prose": {
+      "prompt_tokens": 41,
+      "completion_tokens": 256,
+      "ttft_s": 0.1394,
+      "decode_s": 0.8501,
+      "e2e_s": 0.9894,
+      "decode_tok_s": 299.98,
+      "e2e_tok_s": 258.74,
+      "finish_reason": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 41,
+        "prompt_ms": 132.6,
+        "prompt_per_token_ms": 3.234,
+        "prompt_per_second": 309.2,
+        "predicted_n": 256,
+        "predicted_ms": 757.9,
+        "predicted_per_token_ms": 3.158,
+        "predicted_per_second": 316.7,
+        "draft_n": 0,
+        "draft_n_accepted": 0
+      },
+      "content": "Speculative decoding accelerates inference by using a small, fast \"draft\" model to propose a sequence of future tokens, which the larger, more accurate \"target\" model then verifies in parallel. The critical insight is that this verification step is not a simple acceptance or rejection of the draft tokens, but a rigorous application of rejection sampling. For each proposed token, the target model computes its own probability distribution and compares it against the draft model's distribution. If the target model assigns a higher probability to the drafted token than the draft model did, the token is accepted",
+      "reasoning": "The user asks about speculative decoding \u2014 a technique where a small draft model proposes multiple tokens, and the large target model verifies them in parallel. The key insight: rejection sampling / acceptance criterion ensures the output distribution is exactly the target model's distribution, not an approximation. Explain in two clear paragraphs.\n\nLet me explain the mechanism precisely:\n\n1. Draft model generates \u03b3 tokens autoregressively. Target model evaluates all \u03b3+1 positions in a single forward pass (parallel verification). Then for each drafted token, accept with probability min(1, p_target(x)/p_draft(x)). If rejected, resample from the adjusted residual distribution:\n\nI have thought about this long enough; time to give my answer."
+    },
+    "struct": {
+      "prompt_tokens": 65,
+      "completion_tokens": 256,
+      "ttft_s": 0.2157,
+      "decode_s": 0.8197,
+      "e2e_s": 1.0354,
+      "decode_tok_s": 311.07,
+      "e2e_tok_s": 247.25,
+      "finish_reason": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 65,
+        "prompt_ms": 206.3,
+        "prompt_per_token_ms": 3.174,
+        "prompt_per_second": 315.1,
+        "predicted_n": 256,
+        "predicted_ms": 739.4,
+        "predicted_per_token_ms": 3.081,
+        "predicted_per_second": 324.6,
+        "draft_n": 0,
+        "draft_n_accepted": 0
+      },
+      "content": "```json\n{\n  \"arch\": \"Decoder-only transformer, 48 layers: 36 linear-attention (gated delta-net) layers interleaved with 12 full softmax-attention layers every 4th block; MoE FFN in all layers (64 experts, top-4 routed + 1 shared); RoPE only on full-attention layers; GQA 8:1 on full layers; total 480B params.\",\n  \"active_params_b\": 52,\n  \"kv",
+      "reasoning": "The user wants a compact JSON object with keys \"arch\", \"active_params_b\", \"kv_layers\", \"benefits\" (array of 3 short strings) for a hybrid linear+full attention MoE model. Just return JSON only.\n\nLet me design something plausible: a hybrid model with interleaved linear attention (e.g., gated delta net / Mamba-style) layers and periodic full attention layers, with MoE FFNs.\n\n\"arch\": something like \"32-layer decoder-only MoE; 24 linear-attention (gated delta) layers + 8 full-attention layers every 4th;\n\nI have thought about this long enough; time to give my answer."
+    },
+    "math": {
+      "prompt_tokens": 61,
+      "completion_tokens": 256,
+      "ttft_s": 0.199,
+      "decode_s": 0.8107,
+      "e2e_s": 1.0097,
+      "decode_tok_s": 314.53,
+      "e2e_tok_s": 253.53,
+      "finish_reason": "length",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 61,
+        "prompt_ms": 192.3,
+        "prompt_per_token_ms": 3.152,
+        "prompt_per_second": 317.2,
+        "predicted_n": 256,
+        "predicted_ms": 720.8,
+        "predicted_per_token_ms": 3.003,
+        "predicted_per_second": 333.0,
+        "draft_n": 0,
+        "draft_n_accepted": 0
+      },
+      "content": "## Setting Up the Problem\n\nWe want all integers $n$ with\n\n$$n^2 + 3n + 11 \\equiv 0 \\pmod 5.$$\n\nSince divisibility by 5 only depends on the residue of $n$ mod 5, we can reduce the expression first. Because $11 \\equiv 1 \\pmod 5$:\n\n$$n^2 + 3n + 11 \\equiv n^2 + 3n + 1 \\pmod 5.$$\n\nSo the",
+      "reasoning": "We need to find all integers n such that 5 | n\u00b2 + 3n + 11.\n\nSince 11 \u2261 1 mod 5, we need n\u00b2 + 3n + 1 \u2261 0 mod 5.\n\nCheck n \u2261 0: 0 + 0 + 1 = 1 mod 5. No.\nn \u2261 1: 1 + 3 + 1 = 5 \u2261 0. Yes.\nn \u2261 2: 4 + 6 + 1 = 11 \u2261 1\n\nI have thought about this long enough; time to give my answer."
+    }
+  },
+  "comparison_vs_ref": null
+}

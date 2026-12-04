@@ -1,0 +1,60 @@
+{
+  "timestamp": "2026-12-04T16:49:22.182339+00:00",
+  "host": "ripper",
+  "engine": "basalt-6bd4e414",
+  "model": "qwen4-35b-a3b-uncensored-nvfp4",
+  "quant": "nvfp4-uncensored",
+  "card": "rtx5090",
+  "drafter": "dflash2-131k-ram-vision",
+  "clocks": "stock",
+  "temperature": 0.0,
+  "peak_vram_mib": 21629,
+  "theoretical_plain_ceiling_tok_s": null,
+  "cells": [
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 1,
+      "median_prompt_tokens": 8208,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.195,
+      "median_stream_tok_s": 491.3,
+      "median_agg_tok_s": 291.89,
+      "median_agg_decode_tok_s": 491.3,
+      "median_ttft_s": 0.558,
+      "median_prefill_tok_s": 14721.6,
+      "valid": true,
+      "ceiling_pct": null
+    },
+    {
+      "ctx": 8192,
+      "workload": "prose",
+      "concurrency": 1,
+      "median_prompt_tokens": 8198,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.073,
+      "median_stream_tok_s": 505.5,
+      "median_agg_tok_s": 297.21,
+      "median_agg_decode_tok_s": 505.5,
+      "median_ttft_s": 0.559,
+      "median_prefill_tok_s": 14668.3,
+      "valid": true,
+      "ceiling_pct": null
+    },
+    {
+      "ctx": 8192,
+      "workload": "structured",
+      "concurrency": 1,
+      "median_prompt_tokens": 8219,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.33,
+      "median_stream_tok_s": 523.48,
+      "median_agg_tok_s": 302.24,
+      "median_agg_decode_tok_s": 523.48,
+      "median_ttft_s": 0.558,
+      "median_prefill_tok_s": 14729.2,
+      "valid": true,
+      "ceiling_pct": null
+    }
+  ]
+}

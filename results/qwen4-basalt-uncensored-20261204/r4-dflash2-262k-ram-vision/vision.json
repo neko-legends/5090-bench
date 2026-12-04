@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "elapsed_s": 0.384,
+  "usage": {
+    "prompt_tokens": 138,
+    "completion_tokens": 86,
+    "total_tokens": 224,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "content": "CODE 8429",
+  "reasoning": "The user wants the exact text from the blue box. Looking at the image, there's a blue-bordered rectangle containing text. The text reads \"CODE 8429\". I need to provide only this text, no extra explanation. Let me verify by reading carefully: \"CODE 8429\". Yes, that's the content. The response should "
+}

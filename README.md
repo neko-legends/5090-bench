@@ -7,11 +7,25 @@
 
 <p align="center">
   <img alt="GPU: RTX 5090 32 GB (400 W)" src="https://img.shields.io/badge/GPU-RTX%205090%2032%20GB%20(400%20W)-76b900">
-  <img alt="live: Inkling-2-Mini-Unbound v3 + overlay" src="https://img.shields.io/badge/live-Inkling--2--Mini--Unbound%20v3%20%2B%20overlay-2a78d6">
-  <img alt="decode: 389 tok/s" src="https://img.shields.io/badge/decode-389%20tok%2Fs%20c1%20%2B%20400K%20ctx-f59e0b">
-  <img alt="prefill: 11,131 tok/s @4K" src="https://img.shields.io/badge/prefill-11%2C131%20tok%2Fs%20%404K-16a34a">
+  <img alt="live: Qwen4-35B-A3B-UNCENSORED-NVFP4 (Basalt + DFlash2)" src="https://img.shields.io/badge/live-Qwen4--35B--UNCENSORED%20(Basalt%20%2B%20DFlash2)-16a34a">
+  <img alt="decode: 507–769 tok/s c1 + 262K ctx" src="https://img.shields.io/badge/decode-507–769%20tok%2Fs%20c1%20%2B%20262K%20ctx-f59e0b">
+  <img alt="prefill: 15,452 tok/s @251K" src="https://img.shields.io/badge/prefill-15%2C452%20tok%2Fs%20%40251K-2a78d6">
   <img alt="updated 2026-12-04" src="https://img.shields.io/badge/updated-2026--12--04-8a8984">
 </p>
+
+## Qwen4-35B-A3B-UNCENSORED-NVFP4 on Basalt + DFlash2 — 500+ tok/s verified (2026-12-04)
+
+**Verdict: Basalt breaks past 500+ tok/s on a single RTX 5090 at 400 W with real DFlash2 speculation, 4/4 bit-exact greedy parity, vision enabled, and 262K context.**
+
+Built from [`Maxrio9/basalt`](https://github.com/Maxrio9/basalt) (`qwen4-nvfp4` @ `6bd4e414`, CUDA 13.4, `sm_120`), following the Wave-8 RTX 5090 recipes by **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`)** ([`Maxrio9/Qwen4-Basalt-NVFP4`](https://github.com/Maxrio9/Qwen4-Basalt-NVFP4)), serving **[DealignAI](https://huggingface.co/dealignai)**'s [`Qwen4-35B-A3B-UNCENSORED-NVFP4`](https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-NVFP4) (`d5c7e9e04dd7`, converted to a 42.26 GiB `.basalt` pack with lossless BF16 vision and MTP) + [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2).
+
+- **8K calibrated `speed_receipt.py` (`code/prose/structured`, 3 reps, `--ple-io ram`, 400 W):** **513.8 tok/s** mean (16K ctx) / **506.8 tok/s** mean (131K ctx + vision) / **491.8 tok/s** mean (262K ctx + vision) vs **328.8 tok/s** Basalt plain (`--spec 0`) and **181 tok/s** SGLang plain.
+- **Interactive short-prompt median (`c=1`, 4/4 bit-exact greedy parity vs `--spec 0`):** **768.6 tok/s** (`469–1,104 tok/s` across prose/struct/code/math).
+- **Long-context needle-in-a-haystack:** **87K** (`624.3 tok/s`), **125K** (`661.1 tok/s`), and **251K** (`611.1 tok/s` decode, `15,452 tok/s` prefill, `16.2 s` TTFT) — all **PASS**.
+- **VRAM & Vision:** **21.0 GiB** steady VRAM (all `10,240/10,240` experts resident, elastic INT8 KV up to `2 × 262K`), `--vision dynamic` OCR verified in `0.384 s`.
+- **Full receipts & caveats:** [`results/qwen4-basalt-uncensored-20261204/README.md`](results/qwen4-basalt-uncensored-20261204/README.md).
+
+<img src="docs/images/qwen4-basalt-uncensored-20261204.svg" alt="Basalt plus DFlash2 clears 500 plus tok/s on uncensored Qwen4-35B-A3B-NVFP4 at 400 W: 513.8 tok/s 8K calibrated, 611.1 tok/s at 251K needle, 768.6 tok/s interactive median" width="100%">
 
 ## Image-to-3D submission benchmark (2026-12-04)
 

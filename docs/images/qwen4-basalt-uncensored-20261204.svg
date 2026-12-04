@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" role="img" aria-labelledby="t d">
+<title id="t">Qwen4-35B-A3B-UNCENSORED-NVFP4 on Basalt + DFlash2 (RTX 5090, 400 W)</title>
+<desc id="d">Basalt with real DFlash2 speculative decoding clears 500 tok/s on one RTX 5090 at 400 W with 100 percent greedy parity and 262K context.</desc>
+<rect width="1600" height="1080" fill="#ffffff"/>
+<text x="60" y="74" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="38" font-weight="700" fill="#111">Basalt + DFlash2 clears 500+ tok/s on uncensored Qwen4</text>
+<text x="60" y="120" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="22" fill="#555">dealignai/Qwen4-35B-A3B-UNCENSORED-NVFP4 · single RTX 5090 32 GB · 400 W cap untouched · real acceptance</text>
+<text x="60" y="154" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="19" fill="#777">Basalt 6bd4e414 (Maxrio9 / Nipale-ai Wave-8) · all 10,240 experts resident (21.0 GiB VRAM) · 4/4 bit-exact greedy parity</text>
+<line x1="1086.5" y1="191" x2="1086.5" y2="881" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="1094.5" y="183" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#16a34a" text-anchor="start">500 tok/s goal</text>
+<text x="520" y="222" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="19" fill="#222" text-anchor="end">SGLang + DFlash2 (RadixArk)</text>
+<text x="520" y="243" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="15" fill="#666" text-anchor="end">graphs broken (prior run)</text>
+<rect x="540" y="202.0" width="13.8" height="46" fill="#c0392b" rx="4"/>
+<rect x="561.8" y="210.0" width="76" height="30" fill="#ffffff" rx="3"/>
+<text x="565.8" y="233.0" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="24" font-weight="700" fill="#111">12.6</text>
+<text x="520" y="306" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="19" fill="#222" text-anchor="end">SGLang plain (RadixArk)</text>
+<text x="520" y="327" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="15" fill="#666" text-anchor="end">graphs on (prior run)</text>
+<rect x="540" y="286.0" width="197.8" height="46" fill="#8a8984" rx="4"/>
+<rect x="745.8" y="294.0" width="76" height="30" fill="#ffffff" rx="3"/>
+<text x="749.8" y="317.0" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="24" font-weight="700" fill="#111">181.0</text>
+<text x="520" y="390" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="19" fill="#222" text-anchor="end">Basalt plain (--spec 0, --ple-io ram)</text>
+<text x="520" y="411" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="15" fill="#666" text-anchor="end">8K calibrated mean, 262K ctx</text>
+<rect x="540" y="370.0" width="359.4" height="46" fill="#5c7a99" rx="4"/>
+<rect x="907.4" y="378.0" width="76" height="30" fill="#ffffff" rx="3"/>
+<text x="911.4" y="401.0" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="24" font-weight="700" fill="#111">328.8</text>
+<text x="520" y="474" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="19" fill="#222" text-anchor="end">Basalt + DFlash2 (--ple-io direct)</text>
+<text x="520" y="495" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="15" fill="#666" text-anchor="end">8K calibrated mean, 8K ctx</text>
+<rect x="540" y="454.0" width="493.7" height="46" fill="#2a78d6" rx="4"/>
+<rect x="1041.7" y="462.0" width="76" height="30" fill="#ffffff" rx="3"/>
+<text x="1045.7" y="485.0" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="24" font-weight="700" fill="#111">451.7</text>
+<text x="520" y="558" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="19" fill="#222" text-anchor="end">Basalt + DFlash2 (--ple-io ram + vision)</text>
+<text x="520" y="579" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="15" fill="#666" text-anchor="end">8K calibrated mean, 131K ctx</text>
+<rect x="540" y="538.0" width="553.9" height="46" fill="#16a34a" rx="4"/>
+<rect x="1101.9" y="546.0" width="76" height="30" fill="#ffffff" rx="3"/>
+<text x="1105.9" y="569.0" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="24" font-weight="700" fill="#111">506.8</text>
+<text x="520" y="642" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="19" fill="#222" text-anchor="end">Basalt + DFlash2 (--ple-io ram)</text>
+<text x="520" y="663" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="15" fill="#666" text-anchor="end">8K calibrated mean, 16K ctx</text>
+<rect x="540" y="622.0" width="561.6" height="46" fill="#15803d" rx="4"/>
+<rect x="1109.6" y="630.0" width="76" height="30" fill="#ffffff" rx="3"/>
+<text x="1113.6" y="653.0" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="24" font-weight="700" fill="#111">513.8</text>
+<text x="520" y="726" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="19" fill="#222" text-anchor="end">Basalt + DFlash2 @ 251K needle</text>
+<text x="520" y="747" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="15" fill="#666" text-anchor="end">262K ctx, found=True, 15.5K pp/s</text>
+<rect x="540" y="706.0" width="668.0" height="46" fill="#0f766e" rx="4"/>
+<rect x="1216.0" y="714.0" width="76" height="30" fill="#ffffff" rx="3"/>
+<text x="1220.0" y="737.0" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="24" font-weight="700" fill="#111">611.1</text>
+<text x="520" y="810" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="19" fill="#222" text-anchor="end">Basalt + DFlash2 interactive (4/4 parity)</text>
+<text x="520" y="831" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="15" fill="#666" text-anchor="end">median short prompt (469–1,104)</text>
+<rect x="540" y="790.0" width="840.0" height="46" fill="#0d9488" rx="4"/>
+<rect x="1388.0" y="798.0" width="76" height="30" fill="#ffffff" rx="3"/>
+<text x="1392.0" y="821.0" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="24" font-weight="700" fill="#111">768.5</text>
+<line x1="540" y1="905" x2="1480" y2="905" stroke="#ccc" stroke-width="1.5"/>
+<line x1="540.0" y1="905" x2="540.0" y2="913" stroke="#ccc" stroke-width="1.5"/>
+<text x="540.0" y="935" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="17" fill="#777" text-anchor="middle">0</text>
+<line x1="649.3" y1="905" x2="649.3" y2="913" stroke="#ccc" stroke-width="1.5"/>
+<text x="649.3" y="935" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="17" fill="#777" text-anchor="middle">100</text>
+<line x1="758.6" y1="905" x2="758.6" y2="913" stroke="#ccc" stroke-width="1.5"/>
+<text x="758.6" y="935" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="17" fill="#777" text-anchor="middle">200</text>
+<line x1="867.9" y1="905" x2="867.9" y2="913" stroke="#ccc" stroke-width="1.5"/>
+<text x="867.9" y="935" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="17" fill="#777" text-anchor="middle">300</text>
+<line x1="977.2" y1="905" x2="977.2" y2="913" stroke="#ccc" stroke-width="1.5"/>
+<text x="977.2" y="935" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="17" fill="#777" text-anchor="middle">400</text>
+<line x1="1086.5" y1="905" x2="1086.5" y2="913" stroke="#ccc" stroke-width="1.5"/>
+<text x="1086.5" y="935" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="17" fill="#777" text-anchor="middle">500</text>
+<line x1="1195.8" y1="905" x2="1195.8" y2="913" stroke="#ccc" stroke-width="1.5"/>
+<text x="1195.8" y="935" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="17" fill="#777" text-anchor="middle">600</text>
+<line x1="1305.1" y1="905" x2="1305.1" y2="913" stroke="#ccc" stroke-width="1.5"/>
+<text x="1305.1" y="935" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="17" fill="#777" text-anchor="middle">700</text>
+<line x1="1414.4" y1="905" x2="1414.4" y2="913" stroke="#ccc" stroke-width="1.5"/>
+<text x="1414.4" y="935" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="17" fill="#777" text-anchor="middle">800</text>
+<text x="1010" y="965" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="19" fill="#555" text-anchor="middle">single-stream decode tokens / second (c=1)</text>
+<text x="60" y="1005" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="18" fill="#333">• 8K calibrated speed_receipt.py (code/prose/structured, 3 reps): 513.8 tok/s (16K ctx) and 506.8 tok/s (131K ctx + vision).</text>
+<text x="60" y="1035" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="18" fill="#333">• 250,724-token needle-in-a-haystack PASSED at 15,452 tok/s prefill (16.2 s TTFT) and 611.1 tok/s decode.</text>
+<text x="60" y="1065" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="18" fill="#333">• Staging the 20.3 GiB Engram/PLE table in host RAM (--ple-io ram) adds +13.8% over --ple-io direct (451.7 -> 513.8 tok/s).</text>
+</svg>

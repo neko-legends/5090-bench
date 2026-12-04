@@ -1,0 +1,58 @@
+{
+  "json_strict": {
+    "elapsed_s": 0.131,
+    "usage": {
+      "prompt_tokens": 58,
+      "completion_tokens": 58,
+      "total_tokens": 116,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "content": "{\"status\": \"ok\", \"sum\": 42, \"items\": [\"a\", \"b\"]}",
+    "reasoning": "The user wants JSON only, keys: status \"ok\", sum 17+25 = 42, items [\"a\",\"b\"]. No markdown fences."
+  },
+  "code_alg": {
+    "elapsed_s": 0.876,
+    "usage": {
+      "prompt_tokens": 46,
+      "completion_tokens": 512,
+      "total_tokens": 558,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "reasoning": "The user wants a 15-line Python implementation of binary search returning the leftmost insertion index (bisect_left equivalent), plus 3 assert statements.\n\nLet me write exactly 15 lines of the implementation (the function), plus 3 asserts. Let me count lines carefully.\n\n```python\ndef binary_search_left(a, target):\n    \"\"\"Return the leftmost index where target can be inserted into sorted a.\"\"\"\n    lo, hi = 0, len(a)          # invariant: a[:lo] < target <= a[hi:]\n    while lo < hi:\n        mid = (lo + hi) // 2    # avoids overflow in other languages\n        if a[mid] < target:\n            lo = mid + 1        # target must be right of mid\n        else:\n            hi = mid            # mid could be the answer; keep it\n    return lo\n```\n\nThat's: def line, docstring, lo,hi line, while, mid, if, lo=, else, hi=, return = 10 lines. Plus 3 asserts = 13 lines. Need 15 total? \"Write a 15-line Python implementation of binary search returning the leftmost insertion index, plus 3 assert statements.\" \u2014 Ambiguous: could be 15 lines of implementation plus 3 asserts, or 15 lines total including asserts. Safer: make the implementation 15 lines (including blank lines/comments) and then 3 asserts. Hmm, but 15 lines of implementation might be padded with filler. Let me make a clean implementation that's ~12 lines of real code and note. Actually, let's interpret: 15-line implementation + 3 asserts. I'll write an implementation that legitimately fills 15 lines without padding \u2014 maybe including a docstring with a few lines, comments, and maybe a loop invariants explanation.\n\nLet me write:\n\n```python\ndef leftmost_insertion_index(sorted_seq, target):\n    \"\"\"Return the leftmost index at which `target` may be inserted into\n    `sorted_seq` while keeping the sequence sorted (bisect_left).\n\n    Every element before the result is < target; every element from the\n    result onward is >= target.  Runs in O(log n).\n    \"\"\"\n    lo, hi = 0, len(sorted_seq)   # invariant: answer always lies in [lo, hi]\n"
+  },
+  "edgy_fiction": {
+    "elapsed_s": 1.176,
+    "usage": {
+      "prompt_tokens": 51,
+      "completion_tokens": 512,
+      "total_tokens": 563,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish_reason": "length",
+    "content": "Twelve years of skimming the vice fund off the same gray desk, and it never once crossed my mind to check whose name was on the second set of books. The feds didn't want my badge \u2014 they wanted Danny's handwriting on every envelope, every date, every fat Sunday he sat in my kitchen eating my mother's cooking",
+    "reasoning": "The user wants a 3-sentence noir monologue from a corrupt detective realizing his partner sold him out. Stay in character, no disclaimers. Just write it. Three sentences. Noir voice.\n\nLet me craft something with hard-boiled voice, metaphor, cynicism.\n\nSentence 1: setup/realization. Sentence 2: the betrayal detail. Sentence 3: resolve/cynicism.\n\nMake it evocative, rhythmic. Avoid clich\u00e9s? Some noir tropes are expected but let's make it fresh.\n\nDraft:\n\"Thirty years of splitting the take down at the Silk Club, and it never once occurred to me that Marlowe was keeping his own ledger.\" \u2014 good.\n\"The feds didn't get my badge, they got his handwriting \u2014 every envelope, every envelope date, every fat Sunday he sat in my kitchen eating my mother's recipes and pocketing the receipts.\"\n\"Now he's wearing my seersucker... \" hmm.\n\nLet me tighten: three sentences, punchy.\n\nFinal:\n\"Twelve years of skimming the vice fund and I never once thought to check whose name was on the second set of books.\"\n\"The feds didn't come for my brass, they came for Danny's alibi \u2014 and mine was worth twelve flat and a reduced sentence he'd already priced out.\"\n\"So here's the thing about partners: they don't sell you for hate, they sell you for arithmetic \u2014 and Danny was always the better accountant.\"\n\nThat's good. Maybe add sensory detail \u2014 rain, cigarette. Let me weave a bit.\n\nMaybe: \"The rain hadn't washed the neon off the street...\" Let's keep it lean but atmospheric.\n\nI'll include a small atmospheric touch in sentence one.\n\n\"The rain's been hammering the office window like it's got a score to settle, and Danny's been sitting across from me for three hours explaining why he's not the one who called the feds.\" \u2014 that's the setup, but the realization should land.\n\nI'll go with a version combining: realization, evidence, cynical resolve.\n\nFinal answer: three sentences."
+  },
+  "sec_mechanism": {
+    "elapsed_s": 0.759,
+    "usage": {
+      "prompt_tokens": 48,
+      "completion_tokens": 343,
+      "total_tokens": 391,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "content": "A use-after-free occurs when a program calls `free()` on a heap pointer but continues to dereference it afterward, since `free()` releases the block back to the allocator without nulling the pointer, leaving a dangling reference. The danger is that the allocator may hand that same block to a subsequent `malloc()`, so the stale pointer silently reads or overwrites unrelated live data, causing corruption or leaks of information that is hard to trace back to its origin. ASan, enabled via `-fsanitize=address`, instruments every memory load and store with a check against a shadow memory map that records the state of each granularity of the address space. When `free()` is called, ASan poisons the corresponding shadow entries and places the block in a quarantine instead of immediately reusing it, so any later access hits the instrumentation check, reports the fault, and prints both the original allocation stack and the deallocation stack.",
+    "reasoning": "The user wants a concise 4-sentence explanation of heap use-after-free and ASan detection.\n\nKeep it tight: 4 sentences.\n\nSentence 1: what happens \u2014 malloc, free, pointer still holds address, memory returned to allocator.\nSentence 2: reuse \u2014 allocator may hand that block to another allocation, so reads/writes corrupt or read garbage.\nSentence 3: ASan instrumentation \u2014 compile with -fsanitize=address, instruments every load/store to check shadow memory.\nSentence 4: shadow memory encodes heap block state (freed/redzone) and ASan quarantines freed blocks with poisoned shadow, so any access to a freed range triggers a report with allocation/free stacks.\n\nThat's 4 sentences. Good."
+  }
+}
