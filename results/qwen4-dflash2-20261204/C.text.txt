@@ -1,0 +1,6 @@
+The user wants a short technical note, plain prose, no lists, roughly 200 words, covering: why speculative decoding helps, the draft model, the verification step, and acceptance length.
+
+Let me write it well.
+
+Key points:
+- LLM inference is memory-bandwidth bound: generating one token requires loading all weights, so batch size 1 decode is dominated by weight loading, not compute. Verifying k toke

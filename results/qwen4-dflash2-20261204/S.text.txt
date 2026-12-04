@@ -1,0 +1,6 @@
+The user wants a short technical note, ~200 words, plain prose, no lists, covering: why speculative decoding helps, the draft model, verification step, acceptance length.
+
+Let me write it well.
+
+Key points:
+- LLM inference is memory-bound: it generates tokens sequentially, one forward pass per time step, and each pass reads a large GPU memory weight ( to a small token size) so latency is limited t

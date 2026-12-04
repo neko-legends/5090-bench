@@ -59,6 +59,40 @@ bash bench/qwen4-5090-20261203/run-benchmark-and-restore.sh
 
 The driver's restore originally named the wrong unit (`inkling-ingine.service`, not `inkling-ingine-lane.service`) and left the card idle; that is fixed, and the restore was verified by hand (health 200, real completion, 28.4 GiB).
 
+---
+
+## DFlash2: the published 512 tok/s recipe does not reproduce (2026-12-04)
+
+<p align="center">
+  <img src="docs/images/dflash2-qualification-20261204.svg" alt="Decode throughput for four arms on one fixed prompt: plain serving 181 tokens per second, no-speculation control 15.6, simulated acceptance 12.8, real acceptance 12.6, against a published claim of 512.1" width="100%">
+</p>
+
+A published recipe for `RadixArk/Qwen4-35B-A3B-NVFP4` + `Qwen4-35B-A3B-Dflash2` on SGLang claims **512.1 tok/s**. Two questions: does that come from real draft acceptance, or from `SGLANG_SIMULATE_ACC_LEN` forced acceptance?
+
+Measured answer: **neither**. Forcing acceptance adds **+1.7 %**, and the whole speculative configuration is **19 % slower** than no speculation at all on this build.
+
+| Arm | Variable | decode tok/s | TTFT |
+|---|---|---|---|
+| **C — control** | no speculative algorithm, decode graphs **off** | **15.56** | 0.111 s |
+| **R — real acceptance** | DFlash2, decode graphs **off** | **12.59** | 0.127 s |
+| **S — simulated** | DFlash2 + `SGLANG_SIMULATE_ACC_LEN=4.5`, graphs **off** | **12.80** | 0.127 s |
+| *reference* | plain serving, decode graphs **on** | *~181* | — |
+
+### Why it cannot boot as published — four defects, each from a real traceback
+
+1. `--linear-attn-decode-backend flashinfer` on SM100+ **requires** `--mamba-ssm-dtype bfloat16`, which the recipe omits: `ValueError: ... requires --mamba-ssm-dtype bfloat16, got None`.
+2. Decode CUDA-graph capture dies on an unpinned CPU tensor — **with the simulate knob unset**, so it is the DFlash verify path: `Cannot copy between CPU and CUDA tensors during CUDA graph capture unless the CPU tensor is pinned`. Worked around with `--cuda-graph-backend-decode=disabled`, which is why every arm is slow.
+3. `SGLANG_SIMULATE_ACC_LEN=4.5` with the default `match-expected` method samples only floor/ceil (4 or 5 tokens/step). Acceptance is *asserted*, so a tok/s carrying it is a designed ceiling. The S and R texts diverge (similarity 0.586) at temperature 0, which is what "forced" looks like.
+4. The FP4 KV cache cannot take DFlash's fused prefix append: `RuntimeError: copy_() does not support casting Float4_e2m1fn_x2 to different types. Source dtype is BFloat16 target dtype is Float4_e2m1fn_x2`. Booting at all required widening the KV cache to `--kv-cache-dtype fp8_e4m3` — itself a deviation from the recipe.
+
+### What this does not prove
+
+- **Not that DFlash2 is intrinsically slow.** Every arm runs with decode CUDA graphs disabled, a large handicap forced by defect 2/4. **Do not quote these numbers as DFlash2's capability** — only as "this build cannot run it properly".
+- **Not that the publisher was wrong.** 512 may be genuine on a different build or harness. It is simply not reproducible from their recipe here.
+- One fixed prompt, 3 reps, temperature 0. Directional throughput, not a statistical claim about every workload.
+
+Full receipts: [`results/qwen4-dflash2-20261204/`](results/qwen4-dflash2-20261204/) — including `run-dflash2-control.sh`, the control arm added because without it the graphs-off penalty would have been misread as DFlash's own cost.
+
 <p align="center">
   <img src="docs/images/unbound-v3-promotion.svg" alt="Why Unbound v3 plus overlay replaced Inkblot plus overlay: 25 versus 21 facts out of 25, at 389 versus 410 decode tokens per second" width="100%">
 </p>

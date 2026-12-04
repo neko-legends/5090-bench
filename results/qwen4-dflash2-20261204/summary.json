@@ -1,0 +1,22 @@
+{
+  "S": {
+    "label": "simulated acc 4.5, decode graphs off",
+    "decode_tok_s_median": 12.8,
+    "decode_tok_s_min": 12.39,
+    "decode_tok_s_max": 13.03,
+    "ttft_s_median": 0.1268
+  },
+  "R": {
+    "label": "real DFlash acceptance, decode graphs off (the build cannot capture them)",
+    "decode_tok_s_median": 12.59,
+    "decode_tok_s_min": 12.34,
+    "decode_tok_s_max": 12.71,
+    "ttft_s_median": 0.1274
+  },
+  "output_comparison": {
+    "identical": false,
+    "similarity": 0.586,
+    "S_chars": 401,
+    "R_chars": 401
+  }
+}

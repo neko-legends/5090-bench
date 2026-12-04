@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Qwen4-35B-A3B-NVFP4 with DFlash2 on one RTX 5090: decode tok/s</title>
+<desc id="d">The published 512 tok/s claim is not reproducible. Forcing acceptance length adds 1.7 percent. DFlash2 runs slower than no speculation because this build cannot capture decode CUDA graphs for it.</desc>
+<rect width="1600" height="900" fill="#ffffff"/>
+<text x="60" y="78" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="40" font-weight="700" fill="#111">The 512 tok/s recipe does not reproduce</text>
+<text x="60" y="126" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="24" fill="#555">Qwen4-35B-A3B-NVFP4 + DFlash2 on one RTX 5090 · identical greedy prompt, 3 reps, median decode tok/s</text>
+<text x="60" y="164" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="21" fill="#8a8984">Every arm below the first was forced to run with decode CUDA graphs OFF: this build cannot capture them for DFlash2.</text>
+<line x1="1401.3" y1="210" x2="1401.3" y2="704" stroke="#c0392b" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="1393.3" y="198" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#c0392b" text-anchor="end">published claim 512.1</text>
+<text x="536" y="244" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="21" fill="#333" text-anchor="end">Plain serving, decode graphs ON</text>
+<text x="536" y="268" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="21" fill="#333" text-anchor="end">(incumbent reference)</text>
+<rect x="560" y="223.0" width="297.4" height="54" fill="#2a78d6" rx="3"/>
+<text x="871.4" y="259.0" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="27" font-weight="700" fill="#111">181.0</text>
+<text x="536" y="362" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="21" fill="#333" text-anchor="end">No speculation, decode graphs OFF</text>
+<text x="536" y="386" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="21" fill="#333" text-anchor="end">(control C)</text>
+<rect x="560" y="341.0" width="25.6" height="54" fill="#8a8984" rx="3"/>
+<text x="599.6" y="377.0" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="27" font-weight="700" fill="#111">15.6</text>
+<text x="536" y="480" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="21" fill="#333" text-anchor="end">DFlash2, simulated acceptance 4.5</text>
+<text x="536" y="504" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="21" fill="#333" text-anchor="end">(arm S)</text>
+<rect x="560" y="459.0" width="21.0" height="54" fill="#c98b00" rx="3"/>
+<text x="595.0" y="495.0" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="27" font-weight="700" fill="#111">12.8</text>
+<text x="536" y="598" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="21" fill="#333" text-anchor="end">DFlash2, real acceptance</text>
+<text x="536" y="622" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="21" fill="#333" text-anchor="end">(arm R)</text>
+<rect x="560" y="577.0" width="20.7" height="54" fill="#c0392b" rx="3"/>
+<text x="594.7" y="613.0" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="27" font-weight="700" fill="#111">12.6</text>
+<line x1="560" y1="728" x2="1480" y2="728" stroke="#ccc" stroke-width="1.5"/>
+<line x1="560.0" y1="728" x2="560.0" y2="736" stroke="#ccc" stroke-width="1.5"/>
+<text x="560.0" y="760" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="18" fill="#777" text-anchor="middle">0</text>
+<line x1="724.3" y1="728" x2="724.3" y2="736" stroke="#ccc" stroke-width="1.5"/>
+<text x="724.3" y="760" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="18" fill="#777" text-anchor="middle">100</text>
+<line x1="888.6" y1="728" x2="888.6" y2="736" stroke="#ccc" stroke-width="1.5"/>
+<text x="888.6" y="760" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="18" fill="#777" text-anchor="middle">200</text>
+<line x1="1052.9" y1="728" x2="1052.9" y2="736" stroke="#ccc" stroke-width="1.5"/>
+<text x="1052.9" y="760" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="18" fill="#777" text-anchor="middle">300</text>
+<line x1="1217.1" y1="728" x2="1217.1" y2="736" stroke="#ccc" stroke-width="1.5"/>
+<text x="1217.1" y="760" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="18" fill="#777" text-anchor="middle">400</text>
+<line x1="1381.4" y1="728" x2="1381.4" y2="736" stroke="#ccc" stroke-width="1.5"/>
+<text x="1381.4" y="760" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="18" fill="#777" text-anchor="middle">500</text>
+<text x="1020" y="792" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="20" fill="#555" text-anchor="middle">decode tokens / second</text>
+<text x="60" y="844" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="21" fill="#333">• Forcing acceptance length (arm S over arm R): +1.7 %  →  the knob buys almost nothing.</text>
+<text x="60" y="878" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="21" fill="#333">• DFlash2 vs no speculation, same graphs setting: 12.6 vs 15.6 tok/s  →  a 19 % net loss.</text>
+<text x="60" y="912" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="21" fill="#333">• The gap to 512 is the missing decode CUDA graphs, not a measurement of DFlash2's own speed.</text>
+</svg>

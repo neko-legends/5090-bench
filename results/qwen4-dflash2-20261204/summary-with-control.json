@@ -1,0 +1,28 @@
+{
+  "C": {
+    "label": "no speculation, decode graphs off (control for the DFlash arms)",
+    "decode_tok_s_median": 15.56,
+    "decode_tok_s_min": 15.54,
+    "decode_tok_s_max": 15.63,
+    "ttft_s_median": 0.1113
+  },
+  "R": {
+    "label": "real DFlash acceptance, decode graphs off (the build cannot capture them)",
+    "decode_tok_s_median": 12.59,
+    "decode_tok_s_min": 12.34,
+    "decode_tok_s_max": 12.71,
+    "ttft_s_median": 0.1274
+  },
+  "S": {
+    "label": "simulated acc 4.5, decode graphs off",
+    "decode_tok_s_median": 12.8,
+    "decode_tok_s_min": 12.39,
+    "decode_tok_s_max": 13.03,
+    "ttft_s_median": 0.1268
+  },
+  "output_comparison": {
+    "S_vs_R_similarity": 0.586,
+    "C_vs_R_similarity": 0.673,
+    "C_vs_S_similarity": 0.574
+  }
+}

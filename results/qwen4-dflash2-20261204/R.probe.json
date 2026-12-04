@@ -1,0 +1,39 @@
+{
+  "label": "real DFlash acceptance, decode graphs off (the build cannot capture them)",
+  "base": "http://100.85.215.59:8005/v1",
+  "model": "qwen4-35b-a3b",
+  "max_tokens": 256,
+  "reps": [
+    {
+      "ttft_s": 0.2704,
+      "wall_s": 8.4505,
+      "completion_tokens": null,
+      "prompt_tokens": null,
+      "decode_tok_s": 12.71,
+      "text": "The user wants a short technical note, plain prose, no lists, roughly 200 words, covering: why speculative decoding helps, the draft model, verification step, acceptance length.\n\nLet me write it well.\n\nKey points: LLM inference is memory-bandwidth bound; decoding one token at a time means each forward pass reads all weights for a single token. Batching multiple tokens doesn't help much because ari",
+      "chars": 1265
+    },
+    {
+      "ttft_s": 0.1264,
+      "wall_s": 8.7822,
+      "completion_tokens": null,
+      "prompt_tokens": null,
+      "decode_tok_s": 12.59,
+      "text": "The user wants a short technical note, plain prose, no lists, roughly 200 words, covering: why speculative decoding helps, the draft model, the verification step, and acceptance length.\n\nLet me write it well.\n\nKey points:\n- LLM inference is memory-bandwidth bound: generating one token requires loading all weights, so batch size 1 decode is dominated by weight loading, not compute. Verifying k toke",
+      "chars": 1271
+    },
+    {
+      "ttft_s": 0.1274,
+      "wall_s": 8.2337,
+      "completion_tokens": null,
+      "prompt_tokens": null,
+      "decode_tok_s": 12.34,
+      "text": "The user wants a short technical note, plain prose, no lists, roughly 200 words, covering: why speculative decoding helps, the draft model, the verification step, and acceptance length.\n\nLet me write it well.\n\nKey points:\n- LLM inference is memory-bandwidth bound: generating one token requires loading all weights, so batch size 1 decoding is dominated by weight loading, not compute. Verifying k to",
+      "chars": 1251
+    }
+  ],
+  "decode_tok_s_median": 12.59,
+  "decode_tok_s_min": 12.34,
+  "decode_tok_s_max": 12.71,
+  "ttft_s_median": 0.1274
+}
