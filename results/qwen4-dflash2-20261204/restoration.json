@@ -1,0 +1,1 @@
+{"restored_inkling":true,"checked_at":"2026-12-04T03:36:53-08:00","method":"real completion RESTORE_OK finish=stop on :8003 after a manual unit start","note":"The arm driver's own trap recorded false at 03:20:22 because it health-polled while the engine was still starting; it was restored by hand and is verified serving. Trust this file over the driver's last write."}

@@ -86,6 +86,10 @@ ceiling, not a measurement of the model.
 - `R|S|C.probe.json`, `R|S|C.text.txt` — raw per-rep results and the emitted text used for the
   similarity comparison
 - `S.env.txt` — proof the simulate knob was actually in force inside the container
+- `restoration.json` — the restore receipt. Note: the driver's own trap wrote `restored_inkling:false`
+  because it health-polled while the engine was still starting. Inkling was restored by hand and
+  verified serving with a real completion (`RESTORE_OK`, finish `stop`) before this file was corrected.
+  Trust `restoration.json` over the trap's last write.
 
 ## The source, quoted
 
