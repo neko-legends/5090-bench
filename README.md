@@ -13,17 +13,17 @@
   <img alt="updated 2026-12-04" src="https://img.shields.io/badge/updated-2026--12--04-8a8984">
 </p>
 
-## Qwen4-35B-A3B-UNCENSORED-NVFP4 on Basalt + DFlash2 — 500+ tok/s verified (2026-12-04)
+## 📌 Now serving: Qwen4-35B-A3B-UNCENSORED-NVFP4 · Basalt + DFlash2 (`:8003`, 262K ctx, vision)
 
-**Verdict: Basalt breaks past 500+ tok/s on a single RTX 5090 at 400 W with real DFlash2 speculation, 4/4 bit-exact greedy parity, vision enabled, and 262K context.**
+**2026-12-04 — live default startup on RTX 5090 (`400 W` cap untouched).** Basalt breaks past **500+ tok/s** on a single RTX 5090 with real DFlash2 speculative decoding, **4/4 bit-exact greedy parity**, lossless BF16 vision/video, and **262,144-token** context — replacing Inkling-2-Mini on GPU 0 (port `8003`, boot-persistent `qwen4-basalt-5090.service`, runtime and pack under `/mnt/ai/qwen4-basalt/`).
 
-Built from [`Maxrio9/basalt`](https://github.com/Maxrio9/basalt) (`qwen4-nvfp4` @ `6bd4e414`, CUDA 13.4, `sm_120`), following the Wave-8 RTX 5090 recipes by **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`)** ([`Maxrio9/Qwen4-Basalt-NVFP4`](https://github.com/Maxrio9/Qwen4-Basalt-NVFP4)), serving **[DealignAI](https://huggingface.co/dealignai)**'s [`Qwen4-35B-A3B-UNCENSORED-NVFP4`](https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-NVFP4) (`d5c7e9e04dd7`, converted to a 42.26 GiB `.basalt` pack with lossless BF16 vision and MTP) + [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2).
+Built from [`Maxrio9/basalt`](https://github.com/Maxrio9/basalt) (`qwen4-nvfp4` @ `6bd4e414`, CUDA 13.4, `sm_120`) following the Wave-8 RTX 5090 recipes by **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`)** ([`Maxrio9/Qwen4-Basalt-NVFP4`](https://github.com/Maxrio9/Qwen4-Basalt-NVFP4)), serving **[DealignAI](https://huggingface.co/dealignai)**'s [`Qwen4-35B-A3B-UNCENSORED-NVFP4`](https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-NVFP4) (`d5c7e9e04dd7`, converted to a 42.26 GiB `.basalt` pack) + [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2).
 
 - **8K calibrated `speed_receipt.py` (`code/prose/structured`, 3 reps, `--ple-io ram`, 400 W):** **513.8 tok/s** mean (16K ctx) / **506.8 tok/s** mean (131K ctx + vision) / **491.8 tok/s** mean (262K ctx + vision) vs **328.8 tok/s** Basalt plain (`--spec 0`) and **181 tok/s** SGLang plain.
 - **Interactive short-prompt median (`c=1`, 4/4 bit-exact greedy parity vs `--spec 0`):** **768.6 tok/s** (`469–1,104 tok/s` across prose/struct/code/math).
 - **Long-context needle-in-a-haystack:** **87K** (`624.3 tok/s`), **125K** (`661.1 tok/s`), and **251K** (`611.1 tok/s` decode, `15,452 tok/s` prefill, `16.2 s` TTFT) — all **PASS**.
-- **VRAM & Vision:** **21.0 GiB** steady VRAM (all `10,240/10,240` experts resident, elastic INT8 KV up to `2 × 262K`), `--vision dynamic` OCR verified in `0.384 s`.
-- **Full receipts & caveats:** [`results/qwen4-basalt-uncensored-20261204/README.md`](results/qwen4-basalt-uncensored-20261204/README.md).
+- **VRAM & Vision:** **21.4 GiB** steady VRAM (all `10,240/10,240` experts resident, elastic INT8 KV up to `2 × 262K`), `--vision dynamic` OCR verified in `0.384 s`.
+- **Production recipe & boot script:** **[`models/qwen4-35b-a3b-uncensored/README.md`](models/qwen4-35b-a3b-uncensored/README.md)** · **[`scripts/qwen4-basalt-5090.sh`](scripts/qwen4-basalt-5090.sh)** · **Raw receipts:** [`results/qwen4-basalt-uncensored-20261204/README.md`](results/qwen4-basalt-uncensored-20261204/README.md).
 
 <img src="docs/images/qwen4-basalt-uncensored-20261204.svg" alt="Basalt plus DFlash2 clears 500 plus tok/s on uncensored Qwen4-35B-A3B-NVFP4 at 400 W: 513.8 tok/s 8K calibrated, 611.1 tok/s at 251K needle, 768.6 tok/s interactive median" width="100%">
 
@@ -113,7 +113,7 @@ Full receipts: [`results/qwen4-dflash2-20261204/`](results/qwen4-dflash2-2026120
 
 ---
 
-## 📌 Now serving: Inkling-2-Mini-Unbound v3 + overlay · `ingine` + lossless `chunk-6144`
+## 📌 Previous live (2026-11-28): Inkling-2-Mini-Unbound v3 + overlay · `ingine` + lossless `chunk-6144`
 
 **2026-11-28:** the live checkpoint is now **`nokeepai/Inkling-2-Mini-Unbound` @ `14d5c3e` + our ablation overlay**, not stock Inkling. It was the only arm in this three-way comparison to finish the long synthesis job with all 25 facts and a clean stop. The previous Inkblot + overlay returned 21/25 at the output cap; bare Unbound returned no final answer. Costs 5.1% decode and 2 hard-math items; details and receipts in [`results/unbound-v3-20261128/`](results/unbound-v3-20261128/README.md). 400K context was re-proved after the cutover (395,687-token prompt, 3/3 facts, 74.5 s).
 
@@ -136,7 +136,8 @@ One 32 GB Blackwell card. Every model we benchmark on it gets a lane, a dated co
 
 | | Lane | Status | Best verified numbers (400 W cap) | Role fit |
 | :-: | --- | --- | --- | --- |
-| 🌊 | **[nokeepai/Inkling-2-Mini-Unbound (`14d5c3e`) + overlay · `ingine` + chunk-6144](results/unbound-v3-20261128/README.md)** | 🟢 **live** since 2026-11-28 | **25/25 @ 40K synthesis with a clean stop** (incumbent 21/25, bare Unbound 0/25) · **70/71 vision** · **32/32 changed-image** · **389 tok/s c1** · 400K ctx re-proved (3/3 @ 395,687 tok) · 27.4 GiB VRAM | **Only arm in this comparison with full synthesis recall and a clean stop.** Ties vision/pairs/tools/benign, pays 5.1% decode, 2 hard-math items and one `csv2json` case. |
+| 🚀 | **[dealignai/Qwen4-35B-A3B-UNCENSORED-NVFP4 (`d5c7e9e0`) · Basalt `6bd4e414` + DFlash2](models/qwen4-35b-a3b-uncensored/README.md)** | 🟢 **live** since 2026-12-04 (`:8003`) | **513.8 tok/s** 8K calibrated (`--ple-io ram`) · **768.6 tok/s** interactive median (`469–1,104`) · **611.1 tok/s @ 251K needle** (`15,452 tok/s` prefill) · **4/4 bit-exact parity** · **0.384 s vision** · 262K × 2 ctx · 21.4 GiB VRAM | **Default RTX 5090 startup.** Clears 500+ tok/s with real DFlash2 acceptance, uncensored weights, vision/video, and 262K context; full 28-cell role-bench on the uncensored quant still pending (stock Qwen4 passed 100% builder/reviewer/batch and 2/2 40K synthesis). |
+| 🌊 | **[nokeepai/Inkling-2-Mini-Unbound (`14d5c3e`) + overlay · `ingine` + chunk-6144](results/unbound-v3-20261128/README.md)** | 🟡 **superseded** 2026-12-04 | **25/25 @ 40K synthesis with a clean stop** (incumbent 21/25, bare Unbound 0/25) · **70/71 vision** · **32/32 changed-image** · **389 tok/s c1** · 400K ctx re-proved (3/3 @ 395,687 tok) · 27.4 GiB VRAM | Previous live default on `:8003`; superseded by Basalt Qwen4 Uncensored (`500+ tok/s`). |
 | ⚡ | **[Inkling-2-Mini (abliterated) · `ingine` + chunk-6144](models/inkling-2-mini/README.md)** | 🟡 **superseded** 2026-11-28 | **431.3 tok/s c1 decode** · **11,154 / 10,911 / 9,049 tok/s** cold prefill (4K/32K/131K) · **28.9 ms TTFT** · **0.33 s vision (97.3%)** · 262K ctx · 26.5 GiB VRAM | **Private vision, Reviewer (100% @ 4.8 s), Cheap-batch (100% @ 2.4 s)**. *Not* a replacement for large MoE on long-form synthesis/builder (loops at temp 0 on 3/14 fixtures). |
 | ✅ | **[Ex0bit/Inkblot-2-mini (`fb0b924`) + overlay · `ingine` + chunk-6144](models/inkblot-2-mini/README.md)** | 🟡 **superseded** 2026-11-28 | **19/19 `csv2json`** (incumbent: empty) · **38/40 hard math** · **36/37 vision @ 0.256 s** · **409.8–410.5 tok/s** (2 boots) · thinking on by default | **Fixes the incumbent's empty-output loops on tested code while keeping the abliteration overlay.** Costs ~3.2% decode and still truncates on ~51K synthesis at a 16k budget. |
 | 🔬 | [Inkling-2-Mini · `ingine` + native FP4 MoE prefill](models/inkling-2-mini/README.md#what-we-tested-and-rejected-and-why) | 🔴 **rejected** (quality) | **14,593 / 13,918 / 10,974 tok/s** prefill (+47% / +31% / +27%) · **23.9 ms TTFT** · 4/4 needles @ 131K | **Failed role-bench quality gate** (Builder 33.3%, Reviewer 66.7%). Patches kept in repo as a cautionary receipt, disabled in production. |
@@ -250,9 +251,11 @@ With Inkling-2-Mini reading **6.48 GB/token** (FP8 dense + active NVFP4 experts 
 
 ## 🙏 Credits & Upstream
 
+- **Live Qwen4 engine & Wave-8 5090 recipes:** **Lasse (`Maxrio9` / `@lasse_ai`)** & **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)** ([`Maxrio9/Qwen4-Basalt-NVFP4`](https://github.com/Maxrio9/Qwen4-Basalt-NVFP4), [`Maxrio9/basalt`](https://github.com/Maxrio9/basalt) `qwen4-nvfp4` @ `6bd4e414`), building on [`jesdga95/basalt`](https://github.com/jesdga95/basalt) (PR `#1263`).
+- **Live Qwen4 checkpoint & drafter:** **[DealignAI](https://huggingface.co/dealignai)** ([`dealignai/Qwen4-35B-A3B-UNCENSORED-NVFP4`](https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-NVFP4) @ `d5c7e9e04dd7`) + [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2).
 - **Hill-climb methodology & harness (`scripts/bench.py`, `scripts/ceiling.py`):** adapted from [`sybil-solutions/inference-optimisation-skill`](https://github.com/sybil-solutions/inference-optimisation-skill) (MIT) — physics-ceiling-first workflow, noise-controlled interleaved A/B benchmarking, and ledger tracking.
-- **Serving engine & ablation overlay:** [`satellitedown/inkling-2-mini-abliterated-ingine`](https://github.com/satellitedown/inkling-2-mini-abliterated-ingine/tree/556acc7) (`ingine` @ `556acc7`, Blackwell `sm_120a`) and [`satellitedown/Inkling-2-Mini-abliterated-ingine`](https://huggingface.co/satellitedown/Inkling-2-Mini-abliterated-ingine).
-- **Candidate checkpoint (live):** [`nokeepai/Inkling-2-Mini-Unbound` @ `14d5c3e`](https://huggingface.co/nokeepai/Inkling-2-Mini-Unbound) + our ablation overlay.
+- **Previous Inkling engine & ablation overlay:** [`satellitedown/inkling-2-mini-abliterated-ingine`](https://github.com/satellitedown/inkling-2-mini-abliterated-ingine/tree/556acc7) (`ingine` @ `556acc7`, Blackwell `sm_120a`) and [`satellitedown/Inkling-2-Mini-abliterated-ingine`](https://huggingface.co/satellitedown/Inkling-2-Mini-abliterated-ingine).
+- **Previous Inkling checkpoint:** [`nokeepai/Inkling-2-Mini-Unbound` @ `14d5c3e`](https://huggingface.co/nokeepai/Inkling-2-Mini-Unbound) + our ablation overlay.
 
 **Candidate checkpoint (`Inkblot-2-mini`, previous):** [`Ex0bit/Inkblot-2-mini` @ `fb0b924`](https://huggingface.co/Ex0bit/Inkblot-2-mini/tree/fb0b924f46a74331e34ce4f4288177f9dc0383c8) built with [`eelbaz/Recursive-Self-Improving-Loopers`](https://github.com/eelbaz/Recursive-Self-Improving-Loopers) (`rse_looper`, Eric E., Tensorbend.ai Research).
 - **Base model:** [`thinkingmachines/Inkling-2-Mini`](https://huggingface.co/thinkingmachines/Inkling-2-Mini).
