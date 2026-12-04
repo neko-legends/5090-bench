@@ -15,7 +15,7 @@
 | **Interactive short-prompt `c=1` decode** | — | 333.0 tok/s | **768.6 tok/s median** (`469–1,104 tok/s`) | `verify_basalt.py` (prose 469, struct 585, code 952, math 1,104) |
 | **Long-context needle retrieval & decode** | — | — | **624.3** @ 87K · **661.1** @ 125K · **611.1 tok/s** @ 251K (`15,452 tok/s` prefill, 16.2 s TTFT) | All 3/3 `found=True` |
 | **Greedy parity (`--spec 8` vs `--spec 0`)** | — | Oracle | **4/4 exact** (`942/942`, `1294/1294`, `887/887`, `406/406` chars) | Matched `--answer-room 0`, 262K ctx |
-| **Vision (`--vision dynamic`)** | — | — | **Pass** (`0.384 s` OCR, pinned host RAM) | Zero steady VRAM overhead; images + video enabled |
+| **Vision (`--vision dynamic`, `ov.py` 71-item + 32 pairs)** | — | — | **71/71 (20/20 hard) & 32/32 pairs** (`0.328 s` med think ON · **`0.233 s` med / `0.245 s` cold / `0.411 s` p95** think OFF) | First lane to clear `small-1` (`056.02`); zero steady VRAM overhead |
 | **Steady VRAM** | ~29.0 GiB | ~20.5 GiB | **21.4 GiB** (`21,923 MiB / 32,607 MiB`) | All `10,240/10,240` experts resident; elastic INT8 KV up to `2 × 262K` |
 
 ## `/mnt/ai/qwen4-basalt/` Layout on `ripper`

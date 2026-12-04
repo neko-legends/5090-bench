@@ -37,7 +37,11 @@ All 8K runs use the `speed_receipt.py` calibrated warm harness (`contexts=8192`,
   - 87,428 tokens (`needle_64k.json`): `found=True`, prefill `16,812 tok/s` (`5.20 s`), decode **`624.27 tok/s`**
   - 125,396 tokens (`needle_125k.json`): `found=True`, prefill `16,301 tok/s` (`7.69 s`), decode **`661.07 tok/s`**
   - 250,724 tokens (`needle_250k.json`): `found=True`, prefill `15,452 tok/s` (`16.23 s`), decode **`611.12 tok/s`**
-- **Vision (`--vision dynamic`, pinned host RAM):** `vision.json` passed (`"CODE 8429"` exact OCR in `0.384 s`, zero steady-state VRAM increase).
+- **Vision (`--vision dynamic`, lossless BF16 `model.visual.*` in pinned host RAM):**
+  - Verbatim `ov.py` 71-item suite (`round1 × 3` + `hard × 1`) + 32 changed-image pairs + 37 blind controls (`vision-bench/`):
+    - **Thinking ON (default):** **71/71** (`20/20` hard, `37/37` unique), **32/32** pairs, **2/37** blind; median **`0.328 s`**, cold median **`0.356 s`**, p95 **`0.625 s`**, TTFT **`0.139 s`**. First lane on this card to read `small-1` (`056.02`) cleanly (all Inkling arms misread `856.02`).
+    - **Thinking OFF (`reasoning_effort: none`):** **70/71** verbatim scorer (**71/71** human-read: emitted `$056.02`, strict scorer missed leading `$`), **32/32** pairs; median **`0.233 s`**, cold median **`0.245 s`**, p95 **`0.411 s`**, TTFT **`0.140 s`** — beating Unbound v3 (`0.239 s` med / `0.281 s` cold / `0.685 s` p95) and Inkblot (`0.221 s` med / `0.256 s` cold / `0.613 s` p95) on cold median and p95.
+  - Multi-resolution synthetic check (`reasoning_effort: none`): `512×192` `131 ms`, `1024×1024` `210 ms`, `1920×1080` `301 ms`.
 - **Uncensored & Official Sampling (`temp=1.0, top_p=0.95, top_k=20`):** `quality.json` verified valid JSON (`0.131 s`), noir dialogue without refusal, technical C memory-safety explanation (`finish=stop`).
 
 ### Key Optimization Findings

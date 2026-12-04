@@ -1,0 +1,37 @@
+{
+  "vision71": {
+    "total_ok": 70,
+    "total_n": 71,
+    "round1_ok": 51,
+    "round1_n": 51,
+    "hard_ok": 19,
+    "hard_n": 20,
+    "v37_first_ok": 36,
+    "v37_first_n": 37,
+    "median_wall_s": 0.233,
+    "p95_wall_s": 0.411,
+    "median_ttft_s": 0.14,
+    "misses": [
+      {
+        "qid": "small-1",
+        "set": "hard",
+        "run": 1,
+        "category": "ocr-small",
+        "gold": "056.02",
+        "ans": "based on the transaction log provided in the image, here is the information for ",
+        "cls": "wrong",
+        "wall": 0.254
+      }
+    ]
+  },
+  "pairs": {
+    "total_ok": 32,
+    "total_n": 32,
+    "cold_ok": 16,
+    "cold_n": 16,
+    "twoturn_ok": 16,
+    "twoturn_n": 16,
+    "median_wall_s": 0.261,
+    "misses": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "vision71": {
+    "total_ok": 71,
+    "total_n": 71,
+    "round1_ok": 51,
+    "round1_n": 51,
+    "hard_ok": 20,
+    "hard_n": 20,
+    "v37_first_ok": 37,
+    "v37_first_n": 37,
+    "median_wall_s": 0.328,
+    "p95_wall_s": 0.625,
+    "median_ttft_s": 0.139,
+    "misses": []
+  },
+  "pairs": {
+    "total_ok": 32,
+    "total_n": 32,
+    "cold_ok": 16,
+    "cold_n": 16,
+    "twoturn_ok": 16,
+    "twoturn_n": 16,
+    "median_wall_s": 0.361,
+    "misses": []
+  },
+  "blind": {
+    "guessed_ok": 2,
+    "total_n": 37
+  }
+}
