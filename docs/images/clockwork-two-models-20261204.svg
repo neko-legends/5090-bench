@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620">
+<rect width="1600" height="620" fill="#0f141b"/>
+<text x="70" y="60" fill="#8ea3b8" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="19" font-weight="600" letter-spacing="2">5090-BENCH · 2026-12-04 · IMAGE-TO-3D SUBMISSION</text>
+<text x="70" y="116" fill="#f4f7fa" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="38" font-weight="700">Two models build the toy from a sheet</text>
+<text x="70" y="154" fill="#b8c7d9" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="20">Each writes every part itself from the turnaround, the landmarks and the part language. Greedy, two runs each.</text>
+<text x="70" y="186" fill="#8ea3b8" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="18">Scored by the same gates as the reference. The 70% silhouette bar is drawn on the chart.</text>
+<text x="70" y="256" fill="#e2eaf3" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="21" font-weight="600">inkling-2-mini-abliterated · run 1</text>
+<rect x="470" y="264" width="357.52" height="19" rx="4" fill="#60a5fa"/>
+<text x="837.52" y="279" fill="#dbe6f1" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="17">43.6%</text>
+<rect x="470" y="290" width="380.47999999999996" height="19" rx="4" fill="#f2cc7b"/>
+<text x="860.48" y="305" fill="#dbe6f1" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="17">46.4%</text>
+<text x="70" y="344" fill="#e2eaf3" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="21" font-weight="600">qwen4-35b-a3b · run 1</text>
+<rect x="470" y="352" width="397.7" height="19" rx="4" fill="#60a5fa"/>
+<text x="877.7" y="367" fill="#dbe6f1" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="17">48.5%</text>
+<rect x="470" y="378" width="380.47999999999996" height="19" rx="4" fill="#f2cc7b"/>
+<text x="860.48" y="393" fill="#dbe6f1" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="17">46.4%</text>
+<text x="70" y="432" fill="#e2eaf3" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="21" font-weight="600">qwen4-35b-a3b · run 2</text>
+<rect x="470" y="440" width="361.62" height="19" rx="4" fill="#60a5fa"/>
+<text x="841.62" y="455" fill="#dbe6f1" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="17">44.1%</text>
+<rect x="470" y="466" width="380.47999999999996" height="19" rx="4" fill="#f2cc7b"/>
+<text x="860.48" y="481" fill="#dbe6f1" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="17">46.4%</text>
+<line x1="1044.0" y1="236" x2="1044.0" y2="504" stroke="#f58a8a" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="1052.0" y="252" fill="#f58a8a" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="17" font-weight="700">70% bar</text>
+<text x="70" y="538" fill="#7ce09b" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="21" font-weight="700">Qwen leads on both runs (48.5, 44.1 vs 43.6) and still misses the bar.</text>
+<text x="70" y="568" fill="#b7c5d3" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="19">Both arms pass contact, connectivity, scale and lint; both fail only silhouette. Hand-authored reference: 65.5.</text>
+<text x="70" y="602" fill="#7f93a8" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="17">Receipts: bench/clockwork-toy-20261204/out/submissions/*/transcript.json</text>
+</svg>

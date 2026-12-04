@@ -1,0 +1,21 @@
+{
+  "warning": "TEXTURE DOES NOT MATCH: front 79.3 (below 80). Look at those views in the review sheet and fix them before exporting.",
+  "style": "reference",
+  "size": 2048,
+  "lighting": "dynamic",
+  "options": {
+    "style": "reference",
+    "size": 2048,
+    "lighting": "dynamic"
+  },
+  "coverage": 76.1,
+  "guessed": 0,
+  "spec": "9b8f601967e6",
+  "match": {
+    "top": 80.2,
+    "front": 79.3,
+    "side_left": 84.4,
+    "back": 83.6
+  },
+  "at": "2026-12-04T08:57:24.782Z"
+}

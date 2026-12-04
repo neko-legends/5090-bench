@@ -17,11 +17,11 @@
 
 A real modelling job, not a demo: a serving model is given a generated turnaround sheet and writes the whole part spec itself, then the same independent gates score it. See [bench/clockwork-toy-20261204](bench/clockwork-toy-20261204/README.md).
 
-Inkling scores **43.6** with **46.4% worst-view silhouette** against a 70% bar; the hand-authored reference is 65.5 at the same silhouette. Contact, connectivity, scale and lint pass. No arm clears the bar yet, which is the finding.
+Qwen scores **48.5** and **44.1**, Inkling **43.6**, all at **46.4% worst-view silhouette** against a 70% bar; hand work is 65.5. Contact, connectivity, scale and lint pass everywhere. **No arm clears the bar**, which is the finding.
 
-<img src="docs/images/clockwork-submission-20261204.svg" alt="Inkling submission: 43.6 percent score, 46.4 percent worst-view silhouette, contact connectivity scale lint all pass" width="100%">
+<img src="docs/images/clockwork-two-models-20261204.svg" alt="Qwen submission 48.5 and 44.1, Inkling 43.6, all 46.4 percent worst-view silhouette against a 70 percent bar" width="100%">
 
-<img src="docs/images/clockwork-front-compare-20261204.png" alt="Front view comparison: reference, hand-authored model, model submission" width="100%">
+<img src="docs/images/clockwork-front-compare-20261204.png" alt="Front view comparison: reference, hand-authored model, Inkling submission, Qwen submission" width="100%">
 
 ## Qwen4-35B-A3B-NVFP4 vs the incumbent (2026-12-04)
 
