@@ -1,0 +1,4 @@
+{
+  "lagoon": {"radius_start": 10.0, "radius_end": 4.2, "turns": 1.23, "theta_start": -1.7, "z_start": 1.1, "rise": 5.1, "width": 1.85, "beacon_count": 11},
+  "spring_tide": {"radius_start": 13.0, "radius_end": 5.5, "turns": 1.52, "theta_start": 0.42, "z_start": 1.35, "rise": 7.0, "width": 2.25, "beacon_count": 15}
+}

@@ -139,8 +139,13 @@ With Inkling-2-Mini reading **6.48 GB/token** (FP8 dense + active NVFP4 experts 
 
 ---
 
+## 🎨 Real-work 3D benchmarks
+
+- **[Tidal Observatory — procedural 3D](benchmarks/procedural-3d/README.md):** text-to-Blender scene code, no modeler or imported assets. Checks swept geometry, equal arc-length placement and animated motion on two parameter sets. A blind render review scores visual quality separately. Calibration is not a model result.
+
 ## 📂 Repo layout
 
+- `benchmarks/` — real-work prompts, runners, scoring rubrics, and calibration fixtures
 - `models/<model>/README.md` — production recipe, flags, build commands, and verdict
 - `models/<model>/JOURNAL.md` — dated engineering log of every experiment and dead end
 - `models/<model>/configs/` — reproducible serving env + JSON profile
