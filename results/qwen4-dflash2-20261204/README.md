@@ -47,7 +47,7 @@ ceiling, not a measurement of the model.
 3. **`SGLANG_SIMULATE_ACC_LEN=4.5` does not measure anything real.** With the default
    `SGLANG_SIMULATE_ACC_METHOD=match-expected` it samples only floor/ceil (4 or 5 accepted
    tokens per step). Acceptance length is *asserted*, so any tok/s carrying this knob is a
-   designed ceiling.
+   designed ceiling. Upstream's own comment says so — see **The source, quoted** below.
 4. **The FP4 KV cache cannot take DFlash's fused prefix append:**
    `RuntimeError: copy_() does not support casting Float4_e2m1fn_x2 to different types. Source dtype is BFloat16 target dtype is Float4_e2m1fn_x2`
    The checkpoint resolves to `kv_cache_dtype: fp4_e4m3_block16`; the fused append is required
@@ -77,3 +77,40 @@ ceiling, not a measurement of the model.
 - `R|S|C.probe.json`, `R|S|C.text.txt` — raw per-rep results and the emitted text used for the
   similarity comparison
 - `S.env.txt` — proof the simulate knob was actually in force inside the container
+
+## The source, quoted
+
+Verbatim from `lmsysorg/sglang:qwen4`, `python/sglang/srt/speculative/spec_utils.py:624-644`:
+
+```python
+    elif simulate_acc_method == "match-expected":
+        # multinomial sampling does not match the expected length
+        # we keep it for the sake of compatibility of existing tests
+        # but it's better to use "match-expected" for the cases that need to
+        # match the expected length, One caveat is that this will only sample
+        # either round down or round up of the expected length
+        simulate_acc_len = max(1.0, min(max_len, simulate_acc_len))
+        lower = int(simulate_acc_len // 1)
+        upper = lower + 1 if lower < max_len else lower
+        if lower == upper:
+            simulate_acc_len = lower
+        else:
+            weight_upper = simulate_acc_len - lower
+            weight_lower = 1.0 - weight_upper
+            probs = torch.tensor([weight_lower, weight_upper], device="cpu")
+            sampled_index = torch.multinomial(probs, num_samples=1, generator=generator)
+            simulate_acc_len = lower if sampled_index == 0 else upper
+```
+
+And the default, from `python/sglang/srt/environ.py:572`:
+
+```python
+    SGLANG_SIMULATE_ACC_LEN = EnvStr(...)   # 4.5 in this test
+    SGLANG_SIMULATE_ACC_METHOD = EnvStr("match-expected")
+```
+
+Three things fall out of this directly, none of them inference:
+
+1. **The upstream comment admits the defect:** *"One caveat is that this will only sample either round down or round up of the expected length."* With 4.5 set, acceptance is drawn from exactly {4, 5}, weighted 50/50. It is a designed value, not a measured one.
+2. **`device="cpu"` is in the sampler.** That is a CPU tensor built per step, and it is one of the unpinned tensors that make decode-graph capture fail. `multinomial` also runs there.
+3. `match-expected` is only the default, so a published recipe that sets `SGLANG_SIMULATE_ACC_LEN` without setting `SGLANG_SIMULATE_ACC_METHOD` gets this path — which is what happened here.
