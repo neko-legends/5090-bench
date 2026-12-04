@@ -35,7 +35,7 @@ S-vs-R emitted text differs (similarity **0.586**) on an identical greedy prompt
 acceptance changes the trajectory, not just the timing. A tok/s measured that way is a
 ceiling, not a measurement of the model.
 
-## Why it cannot run as published — four defects, each from a real traceback
+## Why it cannot run as published — four defects, each from a real traceback, plus my own harness bug
 
 1. **Missing `--mamba-ssm-dtype bfloat16`.** `--linear-attn-decode-backend flashinfer` on
    SM100+ refuses to start without it:
@@ -54,6 +54,15 @@ ceiling, not a measurement of the model.
    at startup, so this is fatal for the whole speculative path. Booting at all required
    widening the KV cache to `--kv-cache-dtype fp8_e4m3`, which is itself a deviation from the
    published recipe.
+
+5. **My own harness killed five runs before they could boot.** Every `eva-job.sh` run inherits
+   `TimeoutStartUSec=1min 30s`, but an SGLang boot here takes ~12 minutes (autotune plus graph
+   capture). systemd killed the launcher mid-boot and the driver's EXIT trap then removed the
+   container, which is what the repeated `container died during startup` line actually meant.
+   The log line `kill_process_tree called: parent_pid=1` is systemd, **not** an OOM. Fixed by
+   launching with `systemd-run --property=TimeoutStartSec=0`. Anyone re-running this on a
+   similar harness should set that first, or they will chase the model for an environment bug
+   exactly as I did.
 
 ## What this does and does not establish
 
