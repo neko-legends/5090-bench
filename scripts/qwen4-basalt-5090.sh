@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # qwen4-basalt-5090.sh — durable boot entrypoint & operator CLI for the RTX 5090
 # production lane on ripper: Qwen4-35B-A3B-UNCENSORED-NVFP4 on Basalt + DFlash2
-# (port 8003, 262,144 context x 2 slots, --ple-io ram, --vision dynamic, 400 W cap).
+# (port 8003, 262,144 context x 4 slots, --ple-io ram, --vision dynamic, 400 W cap).
 #
 # Runs ON ripper (the 5090 host).
 #
@@ -21,7 +21,7 @@ HOST="${BASALT_HOST:-0.0.0.0}"
 PORT="${BASALT_PORT:-8003}"
 GPU="${BASALT_GPU:-0}"
 CTX="${BASALT_CTX:-262144}"
-MAX_RUNNING="${BASALT_MAX_RUNNING:-2}"
+MAX_RUNNING="${BASALT_MAX_RUNNING:-4}"
 PROBE_HOST="${BASALT_PROBE_HOST:-127.0.0.1}"
 
 say() { printf '%s\n' "$*"; }

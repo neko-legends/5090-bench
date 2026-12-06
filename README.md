@@ -7,19 +7,19 @@
 
 <p align="center">
   <img alt="GPU: RTX 5090 32 GB (400 W)" src="https://img.shields.io/badge/GPU-RTX%205090%2032%20GB%20(400%20W)-76b900">
-  <img alt="live: Qwen4-35B-A3B-UNCENSORED-NVFP4 (Basalt + DFlash2)" src="https://img.shields.io/badge/live-Qwen4--35B--UNCENSORED%20(Basalt%20%2B%20DFlash2)-16a34a">
-  <img alt="decode: 507–769 tok/s c1 + 262K ctx" src="https://img.shields.io/badge/decode-507–769%20tok%2Fs%20c1%20%2B%20262K%20ctx-f59e0b">
+  <img alt="live: Qwen4-35B-A3B-UNCENSORED-NVFP4 (Basalt 96d5198d + DFlash2)" src="https://img.shields.io/badge/live-Qwen4--35B--UNCENSORED%20(Basalt%2096d5198d)-16a34a">
+  <img alt="decode: 486–1,283 tok/s c1 · 1,053 tok/s c4" src="https://img.shields.io/badge/decode-486–1%2C283%20c1%20%C2%B7%201%2C053%20c4%20tok%2Fs-f59e0b">
   <img alt="prefill: 15,452 tok/s @251K" src="https://img.shields.io/badge/prefill-15%2C452%20tok%2Fs%20%40251K-2a78d6">
-  <img alt="updated 2026-12-04" src="https://img.shields.io/badge/updated-2026--12--04-8a8984">
+  <img alt="updated 2026-12-06" src="https://img.shields.io/badge/updated-2026--12--06-8a8984">
 </p>
 
 ## 🧭 Lanes
 
-One 32 GB Blackwell card (`400 W` cap untouched). Click any lane to jump to its collapsed details below.
+One 32 GB Blackwell card (`400 W` cap untouched). Click any lane to jump to its details below.
 
 | | Lane | Status | Best verified numbers (400 W cap) | Role fit |
 | :-: | --- | --- | --- | --- |
-| 🚀 | **[Qwen4-35B-A3B-UNCENSORED-NVFP4 (`d5c7e9e0`) · Basalt `6bd4e414` + DFlash2](#lane-qwen4-basalt)** | 🟢 **live** since 2026-12-04 (`:8003`) | **513.8 tok/s** 8K calibrated (`--ple-io ram`) · **768.6 tok/s** interactive median (`469–1,104`) · **611.1 tok/s @ 251K needle** (`15,452 tok/s` prefill) · **4/4 bit-exact parity** · **71/71 vision (20/20 hard) & 32/32 pairs** (`0.328 s` think ON / `0.233 s` think OFF) · 262K × 2 ctx · 21.4 GiB VRAM | **Default RTX 5090 startup.** Clears 500+ tok/s with real DFlash2 acceptance, uncensored weights, 100% vision suite pass, and 262K context; full 28-cell text role-bench on the uncensored quant still pending. |
+| 🚀 | **[Qwen4-35B-A3B-UNCENSORED-NVFP4 (`d5c7e9e0`) · Basalt `96d5198d` + DFlash2](#lane-qwen4-basalt)** | 🟢 **live** upgraded 2026-12-06 (`:8003`) | **1,283.2 tok/s** file-edit (`1,037.0` E2E) · **1,052.7 tok/s** 4-way code batch (`805.3` c4 prose, `+23.9%`) · **486 / 793 / 846 tok/s** prose/code/JSON (`+4–8%` vs `6bd4e414`) · **513.8 tok/s** 8K calibrated & **611.1 tok/s @ 251K** (`15,452` prefill) · **71/71 vision & 32/32 pairs** · 262K × 4 ctx · 21.6 GiB VRAM | **Default RTX 5090 startup.** Clears **1,000+ tok/s E2E** on both real-file edits and 4-way code batching with real DFlash2 acceptance, uncensored weights, 100% vision suite pass, and 262K context. |
 | ⚖️ | **[Qwen4-35B-A3B-NVFP4 (`RadixArk`) · SGLang + DFlash2 audit](#lane-qwen4-sglang)** | 🟡 **superseded** 2026-12-04 | **100% builder/reviewer/batch · 2/2 40K synthesis · 3.92/4 IF** · ~181 tok/s plain (graphs on) · 12.6 tok/s SGLang DFlash2 (graphs broken) · ~28 GiB VRAM | Proved Qwen4's quality ceiling and disproved the 512 tok/s SGLang DFlash2 recipe; superseded on speed by the Basalt lane above. |
 | 🌊 | **[Inkling-2-Mini-Unbound v3 (`14d5c3e`) + overlay · `ingine` + chunk-6144](#lane-unbound-v3)** | 🟡 **superseded** 2026-12-04 | **25/25 @ 40K synthesis with a clean stop** · **70/71 vision** · **32/32 changed-image** · **389 tok/s c1** · 400K ctx re-proved (3/3 @ 395,687 tok) · 27.4 GiB VRAM | Previous live default on `:8003`; superseded by Basalt Qwen4 Uncensored (`500+ tok/s`). |
 | ✅ | **[Ex0bit/Inkblot-2-mini (`fb0b924`) + overlay · `ingine` + chunk-6144](#lane-inkblot-2-mini)** | 🟡 **superseded** 2026-11-28 | **19/19 `csv2json`** · **38/40 hard math** · **36/37 vision @ 0.256 s** · **409.8–410.5 tok/s** · 400K ctx qualified | Fixed empty-output loops on tested code while keeping the ablation overlay; still truncated ~51K synthesis at 16K budget. |
@@ -35,19 +35,26 @@ One 32 GB Blackwell card (`400 W` cap untouched). Click any lane to jump to its 
 
 <a id="lane-qwen4-basalt"></a>
 
-<details>
-<summary><strong>🚀 LIVE — Qwen4-35B-A3B-UNCENSORED-NVFP4 · Basalt + DFlash2 (<code>:8003</code>, 500+ tok/s, 262K ctx, vision)</strong></summary>
+<details open>
+<summary><strong>🚀 LIVE — Qwen4-35B-A3B-UNCENSORED-NVFP4 · Basalt <code>96d5198d</code> + DFlash2 (<code>:8003</code>, 1,053–1,283 tok/s, 262K × 4 ctx, vision)</strong></summary>
 
-**2026-12-04 — live default startup on RTX 5090 (`400 W` cap untouched).** Basalt breaks past **500+ tok/s** on a single RTX 5090 with real DFlash2 speculative decoding, **4/4 bit-exact greedy parity**, lossless BF16 vision/video, and **262,144-token** context — replacing Inkling-2-Mini on GPU 0 (port `8003`, boot-persistent `qwen4-basalt-5090.service`, runtime and pack under `/mnt/ai/qwen4-basalt/`).
+**2026-12-06 — upgraded live RTX 5090 lane (`6bd4e414` → `96d5198d`, `qwen4-nvfp4-rtx5090`, `--max-running 4`, `400 W` cap untouched).** Rebuilt from [`Maxrio9/basalt`](https://github.com/Maxrio9/basalt) `qwen4-nvfp4-rtx5090` @ `96d5198d` (bringing `sm_120 c=1` decode fusion, async PLE staging, fused DFlash2 commit+draft graph, lossless `q80p_center_seed` + `batch_vhead_screen`, and `df2_c4_cap=16` on 170-SM cards) serving the exact same **[DealignAI](https://huggingface.co/dealignai)** [`Qwen4-35B-A3B-UNCENSORED-NVFP4`](https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-NVFP4) pack (`d5c7e9e04dd7`, `42.26 GiB`) + [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2).
 
-Built from [`Maxrio9/basalt`](https://github.com/Maxrio9/basalt) (`qwen4-nvfp4` @ `6bd4e414`, CUDA 13.4, `sm_120`) following the Wave-8 RTX 5090 recipes by **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`)** ([`Maxrio9/Qwen4-Basalt-NVFP4`](https://github.com/Maxrio9/Qwen4-Basalt-NVFP4)), serving **[DealignAI](https://huggingface.co/dealignai)**'s [`Qwen4-35B-A3B-UNCENSORED-NVFP4`](https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-NVFP4) (`d5c7e9e04dd7`, converted to a 42.26 GiB `.basalt` pack) + [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2).
+- **2026-12-06 apples-to-apples A/B (`6bd4e414` `max-running=2` → `96d5198d` `max-running=4`, `temp=0`, thinking OFF):**
+  - Prose (`256 tok`): `449.3 → 485.5 tok/s` (**+8.1%**) · Code (`320 tok`): `754.0 → 792.7 tok/s` (**+5.1%**) · JSON (`320 tok`): `813.2 → 846.1 tok/s` (**+4.0%**)
+  - Real-file edit (`2,070 tok` script rewrite): `1,195.5 →` **`1,283.2 tok/s` decode (`1,037.0 tok/s` E2E, `1.996 s` wall, +7.3%)**
+  - 4-way concurrent batch: prose `650.2 →` **`805.3 tok/s` agg (+23.9%)** · **4-way code batch: `1,052.7 tok/s` agg (`315.2 tok/s/stream`, `1,280 tok` in `1.22 s`)**
+  - 5.6K cold prefill: **`12,017 tok/s`** (`538.8 → 567.9 tok/s` post-prefill decode, **+5.4%**) · Vision sanity: **`0.416 s` wall (`513.0 tok/s`)** · VRAM: **`21.6 GiB` steady** (`9.8+ GiB` free).
+- **2026-12-06 upgrade receipts:** **[`results/qwen4-basalt-96d5198d-20261206/README.md`](results/qwen4-basalt-96d5198d-20261206/README.md)** · [`bench_qwen4.py`](results/qwen4-basalt-96d5198d-20261206/bench_qwen4.py).
 
+<img src="docs/images/qwen4-basalt-96d5198d-upgrade-20261206.svg" alt="Basalt 96d5198d upgrade on RTX 5090 at 400 W: 485.5 tok/s prose (+8.1%), 792.7 tok/s code (+5.1%), 846.1 tok/s JSON (+4.0%), 805.3 tok/s c4 prose (+23.9%), 1,052.7 tok/s c4 code, and 1,283.2 tok/s real-file edit (+7.3%)" width="100%">
+
+**Prior 2026-12-04 baseline (`6bd4e414`, same checkpoint & pack):**
 - **8K calibrated `speed_receipt.py` (`code/prose/structured`, 3 reps, `--ple-io ram`, 400 W):** **513.8 tok/s** mean (16K ctx) / **506.8 tok/s** mean (131K ctx + vision) / **491.8 tok/s** mean (262K ctx + vision) vs **328.8 tok/s** Basalt plain (`--spec 0`) and **181 tok/s** SGLang plain.
 - **Interactive short-prompt median (`c=1`, 4/4 bit-exact greedy parity vs `--spec 0`):** **768.6 tok/s** (`469–1,104 tok/s` across prose/struct/code/math).
 - **Long-context needle-in-a-haystack:** **87K** (`624.3 tok/s`), **125K** (`661.1 tok/s`), and **251K** (`611.1 tok/s` decode, `15,452 tok/s` prefill, `16.2 s` TTFT) — all **PASS**.
 - **Vision suite (`ov.py` 71-item + 32 changed-image pairs + 37 blind, `--vision dynamic`):** **71/71 (20/20 hard, 37/37 unique)** and **32/32 pairs** with thinking ON (`0.328 s` median / `0.356 s` cold / `0.625 s` p95; first lane to pass `small-1` `056.02`), and **70/71** scorer / **71/71** human-read (`$056.02`) + **32/32 pairs** with thinking OFF (**`0.233 s` median / `0.245 s` cold / `0.411 s` p95** — faster than Unbound v3's `0.281 s` cold / `0.685 s` p95).
-- **VRAM:** **21.4 GiB** steady VRAM (all `10,240/10,240` experts resident, elastic INT8 KV up to `2 × 262K`; 841 MiB BF16 vision projector staged in pinned host RAM).
-- **Production recipe & boot script:** **[`models/qwen4-35b-a3b-uncensored/README.md`](models/qwen4-35b-a3b-uncensored/README.md)** · **[`scripts/qwen4-basalt-5090.sh`](scripts/qwen4-basalt-5090.sh)** · **Raw receipts:** [`results/qwen4-basalt-uncensored-20261204/README.md`](results/qwen4-basalt-uncensored-20261204/README.md).
+- **Production recipe & boot script:** **[`models/qwen4-35b-a3b-uncensored/README.md`](models/qwen4-35b-a3b-uncensored/README.md)** · **[`scripts/qwen4-basalt-5090.sh`](scripts/qwen4-basalt-5090.sh)** · **2026-12-04 receipts:** [`results/qwen4-basalt-uncensored-20261204/README.md`](results/qwen4-basalt-uncensored-20261204/README.md).
 
 <img src="docs/images/qwen4-basalt-uncensored-20261204.svg" alt="Basalt plus DFlash2 clears 500 plus tok/s on uncensored Qwen4-35B-A3B-NVFP4 at 400 W: 513.8 tok/s 8K calibrated, 611.1 tok/s at 251K needle, 768.6 tok/s interactive median" width="100%">
 
